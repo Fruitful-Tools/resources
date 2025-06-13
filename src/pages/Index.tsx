@@ -3,6 +3,7 @@ import React from 'react';
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import ToolsSection from '@/components/ToolsSection';
+import ApostlesCreedSection from '@/components/ApostlesCreedSection';
 import Footer from '@/components/Footer';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
@@ -14,6 +15,7 @@ const Index = () => {
       <main>
         <HeroSection />
         <ToolsSection />
+        <ApostlesCreedSection />
       </main>
       <Footer />
     </div>
