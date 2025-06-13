@@ -27,67 +27,57 @@ const ApostlesCreedSection = () => {
   };
 
   return (
-    <section className="min-h-screen py-20 px-6 bg-gradient-to-br from-green-50 via-white to-emerald-50 flex flex-col justify-center">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-green-800 mb-8">
-            點擊查看我們的信仰
-          </h2>
-          
-          {/* Christian Cross with Golden Background */}
-          <div className="flex justify-center mb-6">
-            <button
-              onClick={handleCrossClick}
-              className="group relative p-8 bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-500 hover:from-yellow-400 hover:via-yellow-500 hover:to-yellow-600 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95"
-              aria-label="Display Apostles' Creed"
-            >
-              {/* CSS Christian Cross - Green Color */}
-              <div className="relative w-12 h-12">
-                {/* Vertical beam */}
-                <div className="absolute left-1/2 top-0 w-1.5 h-12 bg-green-700 transform -translate-x-1/2 rounded-full"></div>
-                {/* Horizontal beam */}
-                <div className="absolute top-3 left-1/2 w-8 h-1.5 bg-green-700 transform -translate-x-1/2 rounded-full"></div>
-              </div>
-            </button>
+    <section className="py-20 px-4 bg-gradient-to-b from-white to-emerald-50">
+      <div className="max-w-4xl mx-auto">
+        <div className="flex flex-col items-center gap-8">
+          {/* Christian Cross with Golden Glow */}
+          <div className="flex-shrink-0 transition-all duration-500 cursor-pointer relative" onClick={handleCrossClick}>
+            {/* Golden glow background */}
+            <div className="absolute inset-0 bg-yellow-300 rounded-full blur-lg opacity-30 animate-pulse scale-150"></div>
+            
+            {/* Cross container with hover effect */}
+            <div className="relative w-24 h-24 hover:scale-110 transition-all duration-300 drop-shadow-lg">
+              {/* Vertical beam */}
+              <div className="absolute left-1/2 top-0 w-3 h-24 bg-emerald-600 transform -translate-x-1/2 rounded-sm"></div>
+              {/* Horizontal beam */}
+              <div className="absolute top-1/3 left-1/2 w-12 h-3 bg-emerald-600 transform -translate-x-1/2 -translate-y-1/2 rounded-sm"></div>
+            </div>
           </div>
           
           {/* Bouncing Arrow with Label */}
-          <div className="flex justify-center items-center space-x-3">
-            <span className="text-green-700 font-medium text-lg">點擊查看我們的信仰</span>
+          <div className="flex flex-col items-center gap-2 animate-bounce cursor-pointer" onClick={handleCrossClick}>
             <ChevronDown 
-              className={`w-8 h-8 text-green-600 transition-all duration-300 ${
-                isExpanded ? 'rotate-180' : 'animate-pulse'
+              className={`w-6 h-6 text-emerald-600 transition-all duration-300 ${
+                isExpanded ? 'rotate-180' : ''
               }`}
-              style={{
-                animation: isExpanded ? 'none' : 'bounce 3s ease-in-out infinite'
-              }}
             />
+            <p className="text-sm text-emerald-600 font-medium">點擊查看我們的信仰</p>
           </div>
-        </div>
-        
-        {/* Apostle's Creed Text */}
-        <div className={`transition-all duration-500 overflow-hidden ${
-          isExpanded ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
-        }`}>
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="text-green-800 leading-relaxed space-y-4">
-              {creedLines.map((line, index) => (
-                <div
-                  key={index}
-                  className={`transition-all duration-700 ease-out ${
-                    isExpanded 
-                      ? 'opacity-100 transform translate-y-0' 
-                      : 'opacity-0 transform translate-y-8'
-                  }`}
-                  style={{
-                    transitionDelay: isExpanded ? `${index * 150}ms` : '0ms'
-                  }}
-                >
-                  <p className="text-lg md:text-xl font-medium">
-                    {line}
-                  </p>
-                </div>
-              ))}
+          
+          {/* Apostle's Creed Text */}
+          <div className={`w-full transition-all duration-500 overflow-hidden ${
+            isExpanded ? 'opacity-100 h-auto' : 'opacity-0 h-0'
+          }`}>
+            <div className="text-center max-w-4xl mx-auto">
+              <div className="text-emerald-800 leading-relaxed space-y-4">
+                {creedLines.map((line, index) => (
+                  <div
+                    key={index}
+                    className={`transition-all duration-700 ease-out ${
+                      isExpanded 
+                        ? 'opacity-100 transform translate-y-0' 
+                        : 'opacity-0 transform translate-y-8'
+                    }`}
+                    style={{
+                      transitionDelay: isExpanded ? `${index * 150}ms` : '0ms'
+                    }}
+                  >
+                    <p className="text-lg md:text-xl font-medium">
+                      {line}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
