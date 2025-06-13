@@ -9,7 +9,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50 relative overflow-hidden">
+    <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-green-50 relative overflow-hidden">
       <Header />
       <LanguageSwitcher />
       <main>

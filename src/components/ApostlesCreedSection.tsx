@@ -14,11 +14,11 @@ const ApostlesCreedSection = () => {
   };
 
   return (
-    <section className="py-20 px-4 bg-gradient-to-b from-white to-emerald-50">
+    <section className="py-20 px-4 bg-linear-to-b from-white to-emerald-50">
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-col items-center gap-8">
           {/* Christian Cross with Golden Glow */}
-          <div className="flex-shrink-0 transition-all duration-500 cursor-pointer relative" onClick={handleCrossClick}>
+          <div className="shrink-0 transition-all duration-500 cursor-pointer relative" onClick={handleCrossClick}>
             {/* Golden glow background */}
             <div className="absolute inset-0 bg-yellow-300 rounded-full blur-lg opacity-30 animate-pulse scale-150"></div>
             

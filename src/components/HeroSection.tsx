@@ -17,11 +17,11 @@ const HeroSection = () => {
 
   return (
     <section className="hero-container relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-400/20 via-green-300/10 to-blue-400/20"></div>
+      <div className="absolute inset-0 bg-linear-to-br from-emerald-400/20 via-green-300/10 to-blue-400/20"></div>
       <InteractiveDots />
       <div className="relative z-10 text-center max-w-4xl mx-auto">
         <div className="animate-fade-in">
-          <h1 className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-emerald-600 via-green-500 to-emerald-700 bg-clip-text text-transparent mb-6">
+          <h1 className="text-6xl md:text-8xl font-bold bg-linear-to-r from-emerald-600 via-green-500 to-emerald-700 bg-clip-text text-transparent mb-6">
             {t('companyName')}
           </h1>
           <p className="text-xl md:text-2xl text-gray-700 mb-8 leading-relaxed">
@@ -29,7 +29,7 @@ const HeroSection = () => {
           </p>
           <Button 
             onClick={scrollToTools}
-            className="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            className="bg-linear-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
           >
             {t('exploreTools')}
             <ArrowDown className="ml-2 h-5 w-5 animate-bounce" />

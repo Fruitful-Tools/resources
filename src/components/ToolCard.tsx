@@ -23,23 +23,23 @@ const ToolCard: React.FC<ToolCardProps> = ({
 }) => {
   const colorClasses = {
     purple: {
-      bg: 'bg-gradient-to-br from-purple-50 to-purple-100',
-      button: 'bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700',
+      bg: 'bg-linear-to-br from-purple-50 to-purple-100',
+      button: 'bg-linear-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700',
       text: 'text-purple-600'
     },
     blue: {
-      bg: 'bg-gradient-to-br from-blue-50 to-cyan-100',
-      button: 'bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600',
+      bg: 'bg-linear-to-br from-blue-50 to-cyan-100',
+      button: 'bg-linear-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600',
       text: 'text-blue-600'
     },
     orange: {
-      bg: 'bg-gradient-to-br from-orange-50 to-orange-100',
-      button: 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700',
+      bg: 'bg-linear-to-br from-orange-50 to-orange-100',
+      button: 'bg-linear-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700',
       text: 'text-orange-600'
     },
     red: {
-      bg: 'bg-gradient-to-br from-red-50 to-pink-100',
-      button: 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600',
+      bg: 'bg-linear-to-br from-red-50 to-pink-100',
+      button: 'bg-linear-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600',
       text: 'text-red-600'
     }
   };
@@ -51,7 +51,7 @@ const ToolCard: React.FC<ToolCardProps> = ({
       <CardContent className="p-8 h-full flex flex-col">
         <div className="text-4xl mb-6">{icon}</div>
         <h3 className={`text-2xl font-bold mb-4 ${colors.text}`}>{title}</h3>
-        <p className="text-gray-700 mb-8 leading-relaxed flex-grow">{description}</p>
+        <p className="text-gray-700 mb-8 leading-relaxed grow">{description}</p>
         <Button 
           className={`${colors.button} text-white w-full py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 mt-auto`}
           onClick={() => window.open(url, '_blank')}
