@@ -8,8 +8,8 @@ const resources = {
       companyName: "Fruitful Tools",
       tagline: "Faithful and Reverent",
       exploreTools: "Explore Our Tools",
-      footerDescription: "Nurturing meaningful digital solutions",
-      footerCopyright: "© 2025 Fruitful Tools, crafted with care for the digital world.",
+      footerDescription: "Cultivating digital solutions that make a difference",
+      footerCopyright: "© 2025 Fruitful Tools. Crafted with care for the digital world.",
       tools: {
         chabod: {
           title: "Chabod",
@@ -36,7 +36,7 @@ const resources = {
       tagline: "多果數位，忠心敬畏",
       exploreTools: "探索我們的工具",
       footerDescription: "培育有意義的數位解決方案",
-      footerCopyright: "© 2025 多果數位，為數位世界精心製作。",
+      footerCopyright: "© 2025 多果數位．為數位世界精心製作．",
       tools: {
         chabod: {
           title: "查博德",
