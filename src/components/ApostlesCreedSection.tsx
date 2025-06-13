@@ -1,26 +1,13 @@
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
 
 const ApostlesCreedSection = () => {
+  const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const creedLines = [
-    "我信上帝，全能的父，創造天地的主。",
-    "我信耶穌基督，上帝的獨生子，我們的主；",
-    "因著聖靈成孕，從童女馬利亞所生；",
-    "在本丟彼拉多手下遇難，被釘在十字架上，死了，葬了；",
-    "下到陰間；",
-    "第三天從死裏復活；",
-    "後升天，坐在無所不能的父上帝的右邊；",
-    "將來要從那裏降臨，審判活人、死人。",
-    "我信聖靈；",
-    "一聖基督教會，聖徒相通；",
-    "罪得赦免；",
-    "肉身復活；",
-    "並且永生。",
-    "阿們。"
-  ];
+  const creedLines = t('apostlesCreed.lines', { returnObjects: true }) as string[];
 
   const handleCrossClick = () => {
     setIsExpanded(!isExpanded);
@@ -51,7 +38,7 @@ const ApostlesCreedSection = () => {
                 isExpanded ? 'rotate-180' : ''
               }`}
             />
-            <p className="text-sm text-emerald-600 font-medium">點擊查看我們的信仰</p>
+            <p className="text-sm text-emerald-600 font-medium">{t('clickToSeeOurFaith')}</p>
           </div>
           
           {/* Apostle's Creed Text */}

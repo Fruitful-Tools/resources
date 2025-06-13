@@ -10,22 +10,52 @@ const resources = {
       exploreTools: "Explore Our Tools",
       footerDescription: "Cultivating digital solutions that make a difference",
       footerCopyright: "© 2025 Fruitful Tools. Crafted with care for the digital world.",
+      ourGarden: "Our Garden",
+      gardenDescription: "Each tool is designed to serve churches and faith communities.",
+      clickToSeeOurFaith: "Click to see our faith",
+      apostlesCreed: {
+        title: "The Apostles' Creed",
+        lines: [
+          "I believe in God, the Father almighty, creator of heaven and earth.",
+          "I believe in Jesus Christ, his only Son, our Lord,",
+          "who was conceived by the Holy Spirit",
+          "and born of the virgin Mary.",
+          "He suffered under Pontius Pilate,",
+          "was crucified, died, and was buried;",
+          "he descended to hell.",
+          "The third day he rose again from the dead.",
+          "He ascended to heaven",
+          "and is seated at the right hand of God the Father almighty.",
+          "From there he will come to judge the living and the dead.",
+          "I believe in the Holy Spirit,",
+          "the holy catholic church,",
+          "the communion of saints,",
+          "the forgiveness of sins,",
+          "the resurrection of the body,",
+          "and the life everlasting.",
+          "Amen."
+        ]
+      },
       tools: {
         chabod: {
           title: "Chabod",
-          description: "A comprehensive management platform designed for the modern church — preserving digital assets and streamlining administrative tasks."
+          description: "A comprehensive management platform designed for the modern church — preserving digital assets and streamlining administrative tasks.",
+          buttonText: "Visit Chabod"
         },
         prayer: {
           title: "Prayer",
-          description: "A spiritual companion app that helps you maintain your prayer routine."
+          description: "A spiritual companion app that helps you maintain your prayer routine.",
+          buttonText: "Visit Prayer"
         },
         bibleReading: {
           title: "2025 Bible Reading",
-          description: "A structured Bible reading plan to guide you through Scripture in 2025, helping you stay consistent in your daily devotions."
+          description: "A structured Bible reading plan to guide you through Scripture in 2025, helping you stay consistent in your daily devotions.",
+          buttonText: "Visit Bible Reading"
         },
         linkAlchemy: {
           title: "Link Alchemy",
-          description: "Transform long URLs into short, shareable links with QR code generation for easy access and sharing."
+          description: "Transform long URLs into short, shareable links with QR code generation for easy access and sharing.",
+          buttonText: "Visit Link Generator"
         }
       }
     }
@@ -37,22 +67,48 @@ const resources = {
       exploreTools: "探索我們的工具",
       footerDescription: "培育有意義的數位解決方案",
       footerCopyright: "© 2025 多果數位．為數位世界精心製作．",
+      ourGarden: "我們的花園",
+      gardenDescription: "每個工具都為了教會和信仰社群服務。",
+      clickToSeeOurFaith: "點擊查看我們的信仰",
+      apostlesCreed: {
+        title: "使徒信經",
+        lines: [
+          "我信上帝，全能的父，創造天地的主。",
+          "我信耶穌基督，上帝的獨生子，我們的主；",
+          "因著聖靈成孕，從童女馬利亞所生；",
+          "在本丟彼拉多手下遇難，被釘在十字架上，死了，葬了；",
+          "下到陰間；",
+          "第三天從死裏復活；",
+          "後升天，坐在無所不能的父上帝的右邊；",
+          "將來要從那裏降臨，審判活人、死人。",
+          "我信聖靈；",
+          "一聖基督教會，聖徒相通；",
+          "罪得赦免；",
+          "肉身復活；",
+          "並且永生。",
+          "阿們。"
+        ]
+      },
       tools: {
         chabod: {
           title: "Chabod",
-          description: "專為現代教會設計的全方位管理平台，傳承數位資產，簡化行政工作。"
+          description: "專為現代教會設計的全方位管理平台，傳承數位資產，簡化行政工作。",
+          buttonText: "造訪 Chabod"
         },
         prayer: {
           title: "禱告",
-          description: "幫助您維持禱告習慣。"
+          description: "幫助您維持禱告習慣。",
+          buttonText: "造訪禱告"
         },
         bibleReading: {
           title: "2025 聖經閱讀",
-          description: "結構化的讀經計畫，引導您在2025年讀完聖經，幫助您維持每日靈修習慣。"
+          description: "結構化的讀經計畫，引導您在2025年讀完聖經，幫助您維持每日靈修習慣。",
+          buttonText: "造訪讀經計畫"
         },
         linkAlchemy: {
           title: "QR Code/短網址產生器",
-          description: "將長網址轉換為短網址，並生成QR碼，方便存取和分享。"
+          description: "將長網址轉換為短網址，並生成QR碼，方便存取和分享。",
+          buttonText: "造訪短網址產生器"
         }
       }
     }

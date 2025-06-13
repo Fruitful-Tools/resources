@@ -1,38 +1,41 @@
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import ToolCard from './ToolCard';
 
 const ToolsSection = () => {
+  const { t } = useTranslation();
+
   const tools = [
     {
       icon: '🚀',
-      title: 'Chabod',
-      description: '專為現代教會設計的全方位管理平台，傳承數位資產，簡化行政工作。',
-      buttonText: '造訪 Chabod',
+      title: t('tools.chabod.title'),
+      description: t('tools.chabod.description'),
+      buttonText: t('tools.chabod.buttonText'),
       url: 'https://chabod.fruitful-tools.com/',
       colorScheme: 'purple' as const
     },
     {
       icon: '🙏',
-      title: '禱告Web App',
-      description: '幫助您維持禱告習慣。',
-      buttonText: '造訪禱告',
+      title: t('tools.prayer.title'),
+      description: t('tools.prayer.description'),
+      buttonText: t('tools.prayer.buttonText'),
       url: 'http://prayer.fruitful-tools.com/',
       colorScheme: 'blue' as const
     },
     {
       icon: '📖',
-      title: '2025讀經計畫',
-      description: '結構化的讀經計畫，引導您在2025年讀完聖經，幫助您維持每日靈修習慣。',
-      buttonText: '造訪讀經計畫',
+      title: t('tools.bibleReading.title'),
+      description: t('tools.bibleReading.description'),
+      buttonText: t('tools.bibleReading.buttonText'),
       url: 'https://2025-bible-reading.fruitful-tools.com/',
       colorScheme: 'orange' as const
     },
     {
       icon: '🔗',
-      title: 'QR Code/短網址產生器',
-      description: '將長網址轉換為短網址，並生成QR碼，方便存取和分享。',
-      buttonText: '造訪短網址產生器',
+      title: t('tools.linkAlchemy.title'),
+      description: t('tools.linkAlchemy.description'),
+      buttonText: t('tools.linkAlchemy.buttonText'),
       url: 'https://link-alchemy.fruitful-tools.com/',
       colorScheme: 'red' as const
     }
@@ -43,10 +46,10 @@ const ToolsSection = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            我們的花園
+            {t('ourGarden')}
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            每個工具都為了教會和信仰社群服務。
+            {t('gardenDescription')}
           </p>
         </div>
         
