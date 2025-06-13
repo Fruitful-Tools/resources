@@ -18,14 +18,20 @@ const InteractiveDots = () => {
   const animationRef = useRef<number>();
   const mousePos = useRef({ x: 0, y: 0 });
 
-  // Darker green color variations
+  // Enhanced green color variations with more diversity
   const greenColors = [
-    'rgba(21, 128, 61, 0.7)',   // green-700
-    'rgba(22, 101, 52, 0.6)',   // green-800
-    'rgba(20, 83, 45, 0.8)',    // green-900
-    'rgba(5, 150, 105, 0.6)',   // emerald-600
-    'rgba(4, 120, 87, 0.7)',    // emerald-700
-    'rgba(6, 95, 70, 0.5)',     // emerald-800
+    'rgba(34, 197, 94, 0.8)',    // green-500
+    'rgba(21, 128, 61, 0.7)',    // green-700
+    'rgba(22, 101, 52, 0.6)',    // green-800
+    'rgba(20, 83, 45, 0.9)',     // green-900
+    'rgba(5, 150, 105, 0.7)',    // emerald-600
+    'rgba(4, 120, 87, 0.8)',     // emerald-700
+    'rgba(6, 95, 70, 0.6)',      // emerald-800
+    'rgba(16, 185, 129, 0.6)',   // emerald-500
+    'rgba(52, 211, 153, 0.5)',   // emerald-400
+    'rgba(110, 231, 183, 0.7)',  // emerald-300
+    'rgba(34, 197, 94, 0.5)',    // green-500 lighter
+    'rgba(74, 222, 128, 0.6)',   // green-400
   ];
 
   useEffect(() => {
@@ -35,8 +41,8 @@ const InteractiveDots = () => {
     const rect = container.getBoundingClientRect();
     const newDots: Dot[] = [];
 
-    // Create dots
-    for (let i = 0; i < 20; i++) {
+    // Create more dots with greater size variation
+    for (let i = 0; i < 30; i++) {
       const x = Math.random() * rect.width;
       const y = Math.random() * rect.height;
       newDots.push({
@@ -45,7 +51,7 @@ const InteractiveDots = () => {
         y,
         vx: (Math.random() - 0.5) * 0.5,
         vy: (Math.random() - 0.5) * 0.5,
-        size: Math.random() * 8 + 4,
+        size: Math.random() * 12 + 3, // Size range from 3 to 15
         color: greenColors[Math.floor(Math.random() * greenColors.length)],
         originalX: x,
         originalY: y,
@@ -146,7 +152,7 @@ const InteractiveDots = () => {
   return (
     <div 
       ref={containerRef}
-      className="absolute inset-0 bg-gradient-to-br from-emerald-600/30 via-green-500/20 to-green-700/25 overflow-hidden"
+      className="absolute inset-0 overflow-hidden"
     >
       {dots.map(dot => (
         <div

@@ -16,7 +16,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative">
+    <section className="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-emerald-100 via-green-50 to-emerald-200">
       <InteractiveDots />
       <div className="text-center animate-fade-in relative z-10">
         <h1 className="text-6xl md:text-8xl font-bold text-green-700 mb-6">
