@@ -18,7 +18,7 @@ const InteractiveDots = () => {
   const animationRef = useRef<number>();
   const mousePos = useRef({ x: 0, y: 0 });
 
-  // Updated color palette to match the reference
+  // Updated color palette with better harmony
   const greenColors = [
     'bg-emerald-400',
     'bg-emerald-200',
@@ -35,20 +35,25 @@ const InteractiveDots = () => {
     const rect = container.getBoundingClientRect();
     const newDots: Dot[] = [];
 
-    // Create 12 dots similar to the reference
+    // Create 12 dots with initial movement
     for (let i = 0; i < 12; i++) {
       const x = Math.random() * rect.width;
       const y = Math.random() * rect.height;
       
-      // Size range from 6 to 15px like in the reference
-      const size = Math.random() * 9 + 6;
+      // Varied sizes with some larger dots
+      const isLarge = Math.random() < 0.3; // 30% chance for larger dots
+      const size = isLarge ? Math.random() * 8 + 12 : Math.random() * 6 + 6;
+      
+      // Give initial velocity for movement on load
+      const initialSpeed = 2;
+      const angle = Math.random() * Math.PI * 2;
       
       newDots.push({
         id: i,
         x,
         y,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
+        vx: Math.cos(angle) * initialSpeed * (0.5 + Math.random() * 0.5),
+        vy: Math.sin(angle) * initialSpeed * (0.5 + Math.random() * 0.5),
         size: size,
         color: greenColors[Math.floor(Math.random() * greenColors.length)],
         originalX: x,
