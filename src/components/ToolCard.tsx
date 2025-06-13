@@ -47,13 +47,13 @@ const ToolCard: React.FC<ToolCardProps> = ({
   const colors = colorClasses[colorScheme];
 
   return (
-    <Card className={`${colors.bg} border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2`}>
-      <CardContent className="p-8">
+    <Card className={`${colors.bg} border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 h-80`}>
+      <CardContent className="p-8 h-full flex flex-col">
         <div className="text-4xl mb-6">{icon}</div>
         <h3 className={`text-2xl font-bold mb-4 ${colors.text}`}>{title}</h3>
-        <p className="text-gray-700 mb-8 leading-relaxed">{description}</p>
+        <p className="text-gray-700 mb-8 leading-relaxed flex-grow">{description}</p>
         <Button 
-          className={`${colors.button} text-white w-full py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all duration-300`}
+          className={`${colors.button} text-white w-full py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 mt-auto`}
           onClick={() => window.open(url, '_blank')}
         >
           {buttonText}
