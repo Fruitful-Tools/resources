@@ -1,0 +1,67 @@
+
+import React from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { ExternalLink } from 'lucide-react';
+
+interface ToolCardProps {
+  icon: string;
+  title: string;
+  description: string;
+  buttonText: string;
+  url: string;
+  colorScheme: 'purple' | 'blue' | 'orange' | 'red';
+}
+
+const ToolCard: React.FC<ToolCardProps> = ({ 
+  icon, 
+  title, 
+  description, 
+  buttonText, 
+  url, 
+  colorScheme 
+}) => {
+  const colorClasses = {
+    purple: {
+      bg: 'bg-gradient-to-br from-purple-50 to-purple-100',
+      button: 'bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700',
+      text: 'text-purple-600'
+    },
+    blue: {
+      bg: 'bg-gradient-to-br from-blue-50 to-cyan-100',
+      button: 'bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600',
+      text: 'text-blue-600'
+    },
+    orange: {
+      bg: 'bg-gradient-to-br from-orange-50 to-orange-100',
+      button: 'bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700',
+      text: 'text-orange-600'
+    },
+    red: {
+      bg: 'bg-gradient-to-br from-red-50 to-pink-100',
+      button: 'bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600',
+      text: 'text-red-600'
+    }
+  };
+
+  const colors = colorClasses[colorScheme];
+
+  return (
+    <Card className={`${colors.bg} border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2`}>
+      <CardContent className="p-8">
+        <div className="text-4xl mb-6">{icon}</div>
+        <h3 className={`text-2xl font-bold mb-4 ${colors.text}`}>{title}</h3>
+        <p className="text-gray-700 mb-8 leading-relaxed">{description}</p>
+        <Button 
+          className={`${colors.button} text-white w-full py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all duration-300`}
+          onClick={() => window.open(url, '_blank')}
+        >
+          {buttonText}
+          <ExternalLink className="ml-2 h-5 w-5" />
+        </Button>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default ToolCard;
