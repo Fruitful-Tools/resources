@@ -3,6 +3,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { ChevronDown } from 'lucide-react';
+import InteractiveDots from './InteractiveDots';
 
 const HeroSection = () => {
   const { t } = useTranslation();
@@ -16,7 +17,8 @@ const HeroSection = () => {
 
   return (
     <section className="min-h-screen flex items-center justify-center relative">
-      <div className="text-center animate-fade-in">
+      <InteractiveDots />
+      <div className="text-center animate-fade-in relative z-10">
         <h1 className="text-6xl md:text-8xl font-bold text-fruitful-green mb-6">
           {t('companyName')}
         </h1>
