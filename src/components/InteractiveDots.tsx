@@ -41,17 +41,22 @@ const InteractiveDots = () => {
     const rect = container.getBoundingClientRect();
     const newDots: Dot[] = [];
 
-    // Create more dots with greater size variation
-    for (let i = 0; i < 30; i++) {
+    // Create fewer dots with larger size variations
+    for (let i = 0; i < 20; i++) {
       const x = Math.random() * rect.width;
       const y = Math.random() * rect.height;
+      
+      // Create some larger dots (20% chance for large dot)
+      const isLarge = Math.random() < 0.2;
+      const size = isLarge ? Math.random() * 20 + 15 : Math.random() * 10 + 3;
+      
       newDots.push({
         id: i,
         x,
         y,
         vx: (Math.random() - 0.5) * 0.5,
         vy: (Math.random() - 0.5) * 0.5,
-        size: Math.random() * 12 + 3, // Size range from 3 to 15
+        size: size, // Size range from 3-13 for small, 15-35 for large
         color: greenColors[Math.floor(Math.random() * greenColors.length)],
         originalX: x,
         originalY: y,
