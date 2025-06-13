@@ -6,26 +6,26 @@ const resources = {
   en: {
     translation: {
       companyName: "Fruitful Tools",
-      tagline: "Faithful and Reverent",
+      tagline: "Fruitful tools for faithful works.",
       exploreTools: "Explore Our Tools",
       footerDescription: "Cultivating digital solutions that make a difference",
       footerCopyright: "© 2025 Fruitful Tools. Crafted with care for the digital world.",
       tools: {
         chabod: {
           title: "Chabod",
-          description: "Digital discipleship tools for spiritual growth"
+          description: "A comprehensive management platform designed for the modern church — preserving digital assets and streamlining administrative tasks."
         },
         prayer: {
           title: "Prayer",
-          description: "Interactive prayer companion and tracker"
+          description: "A spiritual companion app that helps you maintain your prayer routine."
         },
         bibleReading: {
           title: "2025 Bible Reading",
-          description: "Structured Bible reading plan for the year"
+          description: "A structured Bible reading plan to guide you through Scripture in 2025, helping you stay consistent in your daily devotions."
         },
         linkAlchemy: {
           title: "Link Alchemy",
-          description: "Transform and optimize your link management"
+          description: "Transform long URLs into short, shareable links with QR code generation for easy access and sharing."
         }
       }
     }
@@ -39,20 +39,20 @@ const resources = {
       footerCopyright: "© 2025 多果數位．為數位世界精心製作．",
       tools: {
         chabod: {
-          title: "查博德",
-          description: "數位門徒訓練工具，促進靈性成長"
+          title: "Chabod",
+          description: "專為現代教會設計的全方位管理平台，傳承數位資產，簡化行政工作。"
         },
         prayer: {
           title: "禱告",
-          description: "互動式禱告伴侶和追蹤器"
+          description: "幫助您維持禱告習慣。"
         },
         bibleReading: {
           title: "2025 聖經閱讀",
-          description: "年度結構化聖經閱讀計劃"
+          description: "結構化的讀經計畫，引導您在2025年讀完聖經，幫助您維持每日靈修習慣。"
         },
         linkAlchemy: {
-          title: "連結煉金術",
-          description: "轉換和優化您的連結管理"
+          title: "QR Code/短網址產生器",
+          description: "將長網址轉換為短網址，並生成QR碼，方便存取和分享。"
         }
       }
     }
