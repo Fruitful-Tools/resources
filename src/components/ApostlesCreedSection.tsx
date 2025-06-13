@@ -34,29 +34,33 @@ const ApostlesCreedSection = () => {
             點擊查看我們的信仰
           </h2>
           
-          {/* Christian Cross */}
+          {/* Christian Cross with Golden Background */}
           <div className="flex justify-center mb-6">
             <button
               onClick={handleCrossClick}
-              className="group relative p-8 bg-green-600 hover:bg-green-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95"
+              className="group relative p-8 bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-500 hover:from-yellow-400 hover:via-yellow-500 hover:to-yellow-600 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95"
               aria-label="Display Apostles' Creed"
             >
-              {/* CSS Christian Cross */}
+              {/* CSS Christian Cross - Green Color */}
               <div className="relative w-12 h-12">
                 {/* Vertical beam */}
-                <div className="absolute left-1/2 top-0 w-1.5 h-12 bg-white transform -translate-x-1/2 rounded-full"></div>
+                <div className="absolute left-1/2 top-0 w-1.5 h-12 bg-green-700 transform -translate-x-1/2 rounded-full"></div>
                 {/* Horizontal beam */}
-                <div className="absolute top-3 left-1/2 w-8 h-1.5 bg-white transform -translate-x-1/2 rounded-full"></div>
+                <div className="absolute top-3 left-1/2 w-8 h-1.5 bg-green-700 transform -translate-x-1/2 rounded-full"></div>
               </div>
             </button>
           </div>
           
-          {/* Bouncing Arrow */}
-          <div className="flex justify-center">
+          {/* Bouncing Arrow with Label */}
+          <div className="flex justify-center items-center space-x-3">
+            <span className="text-green-700 font-medium text-lg">點擊查看我們的信仰</span>
             <ChevronDown 
               className={`w-8 h-8 text-green-600 transition-all duration-300 ${
-                isExpanded ? 'rotate-180' : 'animate-bounce'
-              }`} 
+                isExpanded ? 'rotate-180' : 'animate-pulse'
+              }`}
+              style={{
+                animation: isExpanded ? 'none' : 'bounce 3s ease-in-out infinite'
+              }}
             />
           </div>
         </div>
