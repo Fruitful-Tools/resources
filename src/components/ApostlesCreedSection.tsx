@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { Cross } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 const ApostlesCreedSection = () => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -27,52 +27,56 @@ const ApostlesCreedSection = () => {
   };
 
   return (
-    <section className="py-20 px-6 bg-gradient-to-br from-green-50 via-white to-emerald-50">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-green-800 mb-4">
+    <section className="min-h-screen py-20 px-6 bg-gradient-to-br from-green-50 via-white to-emerald-50 flex flex-col justify-center">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-green-800 mb-8">
             點擊查看我們的信仰
           </h2>
-        </div>
-        
-        <div className="flex items-center justify-center">
-          <div 
-            className={`transition-all duration-700 ease-in-out ${
-              isExpanded 
-                ? 'transform -translate-x-8 md:-translate-x-16' 
-                : 'transform translate-x-0'
-            }`}
-          >
+          
+          {/* Christian Cross */}
+          <div className="flex justify-center mb-6">
             <button
               onClick={handleCrossClick}
-              className="group p-6 bg-green-600 hover:bg-green-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95"
+              className="group relative p-8 bg-green-600 hover:bg-green-700 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95"
               aria-label="Display Apostles' Creed"
             >
-              <Cross 
-                size={48} 
-                className="text-white transition-transform duration-300 group-hover:rotate-12" 
-              />
+              {/* CSS Christian Cross */}
+              <div className="relative w-12 h-12">
+                {/* Vertical beam */}
+                <div className="absolute left-1/2 top-0 w-1.5 h-12 bg-white transform -translate-x-1/2 rounded-full"></div>
+                {/* Horizontal beam */}
+                <div className="absolute top-3 left-1/2 w-8 h-1.5 bg-white transform -translate-x-1/2 rounded-full"></div>
+              </div>
             </button>
           </div>
           
-          <div 
-            className={`ml-8 transition-all duration-500 ${
-              isExpanded 
-                ? 'opacity-100 max-w-3xl' 
-                : 'opacity-0 max-w-0 overflow-hidden'
-            }`}
-          >
-            <div className="text-green-800 leading-relaxed">
+          {/* Bouncing Arrow */}
+          <div className="flex justify-center">
+            <ChevronDown 
+              className={`w-8 h-8 text-green-600 transition-all duration-300 ${
+                isExpanded ? 'rotate-180' : 'animate-bounce'
+              }`} 
+            />
+          </div>
+        </div>
+        
+        {/* Apostle's Creed Text */}
+        <div className={`transition-all duration-500 overflow-hidden ${
+          isExpanded ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
+        }`}>
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="text-green-800 leading-relaxed space-y-4">
               {creedLines.map((line, index) => (
                 <div
                   key={index}
-                  className={`mb-2 transition-all duration-500 ${
+                  className={`transition-all duration-700 ease-out ${
                     isExpanded 
                       ? 'opacity-100 transform translate-y-0' 
-                      : 'opacity-0 transform translate-y-4'
+                      : 'opacity-0 transform translate-y-8'
                   }`}
                   style={{
-                    transitionDelay: isExpanded ? `${index * 200}ms` : '0ms'
+                    transitionDelay: isExpanded ? `${index * 150}ms` : '0ms'
                   }}
                 >
                   <p className="text-lg md:text-xl font-medium">
