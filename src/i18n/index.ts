@@ -56,6 +56,11 @@ const resources = {
           title: "Link Alchemy",
           description: "Transform long URLs into short, shareable links with QR code generation for easy access and sharing.",
           buttonText: "Visit Link Generator"
+        },
+        simPrayer: {
+          title: "SIM Weekly Prayer",
+          description: "Join us in praying for nations around the world, following current events and global needs.",
+          buttonText: "Visit SIM Prayer"
         }
       }
     }
@@ -109,6 +114,11 @@ const resources = {
           title: "QR Code/短網址產生器",
           description: "將長網址轉換為短網址，並生成QR碼，方便存取和分享。",
           buttonText: "造訪短網址產生器"
+        },
+        simPrayer: {
+          title: "SIM每週為萬國禱告",
+          description: "跟著時事脈動，與我們同為世界萬國禱告",
+          buttonText: "造訪SIM禱告"
         }
       }
     }

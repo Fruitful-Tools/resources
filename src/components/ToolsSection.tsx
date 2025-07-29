@@ -38,6 +38,14 @@ const ToolsSection = () => {
       buttonText: t('tools.linkAlchemy.buttonText'),
       url: 'https://link-alchemy.fruitful-tools.com/',
       colorScheme: 'red' as const
+    },
+    {
+      icon: '🌍',
+      title: t('tools.simPrayer.title'),
+      description: t('tools.simPrayer.description'),
+      buttonText: t('tools.simPrayer.buttonText'),
+      url: 'http://prayer.simtaiwan.org/',
+      colorScheme: 'green' as const
     }
   ];
 
