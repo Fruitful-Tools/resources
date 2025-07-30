@@ -72,7 +72,6 @@ const InteractiveDots = () => {
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      e.preventDefault();
       const rect = container.getBoundingClientRect();
       const touch = e.touches[0];
       mousePos.current = {
@@ -82,7 +81,7 @@ const InteractiveDots = () => {
     };
 
     container.addEventListener('mousemove', handleMouseMove);
-    container.addEventListener('touchmove', handleTouchMove, { passive: false });
+    container.addEventListener('touchmove', handleTouchMove, { passive: true });
 
     return () => {
       container.removeEventListener('mousemove', handleMouseMove);
