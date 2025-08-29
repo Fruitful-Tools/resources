@@ -46,6 +46,14 @@ const ToolsSection = () => {
       buttonText: t('tools.simPrayer.buttonText'),
       url: 'http://prayer.simtaiwan.org/',
       colorScheme: 'green' as const
+    },
+    {
+      icon: '🎵',
+      title: t('tools.hymns.title'),
+      description: t('tools.hymns.description'),
+      buttonText: t('tools.hymns.buttonText'),
+      url: 'https://hymns.fruitful-tools.com/',
+      colorScheme: 'teal' as const
     }
   ];
 

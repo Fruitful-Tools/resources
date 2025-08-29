@@ -61,6 +61,11 @@ const resources = {
           title: "SIM Weekly Prayer",
           description: "Join us in praying for nations around the world, following current events and global needs.",
           buttonText: "Visit SIM Prayer"
+        },
+        hymns: {
+          title: "Hymns Search",
+          description: "Search and discover beautiful hymns for worship and inspiration",
+          buttonText: "Search Hymns"
         }
       }
     }
@@ -119,6 +124,11 @@ const resources = {
           title: "SIM每週為萬國禱告",
           description: "跟著時事脈動，與我們同為世界萬國禱告",
           buttonText: "造訪SIM禱告"
+        },
+        hymns: {
+          title: "詩歌查詢系統",
+          description: "搜尋和探索美好的詩歌，用於敬拜和靈感激勵",
+          buttonText: "搜尋詩歌"
         }
       }
     }
