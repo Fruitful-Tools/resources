@@ -71,6 +71,11 @@ const resources = {
           title: "Prophets & Kings Chronicle",
           description: "Explore the timeline connections between prophets and kings through interactive charts and scrollable timelines.",
           buttonText: "View Chronicle"
+        },
+        bibleReading2026: {
+          title: "2026 Bible Reading",
+          description: "A structured Bible reading plan to guide you through the New Testament in 2025, helping you stay consistent in your daily devotions.",
+          buttonText: "Start Reading"
         }
       }
     }
@@ -139,6 +144,11 @@ const resources = {
           title: "先知列王圖解",
           description: "用時間捲軸以及互動式圖表探索先知與列王時間線關聯與介紹",
           buttonText: "查看圖解"
+        },
+        bibleReading2026: {
+          title: "2026 聖經閱讀",
+          description: "引導您在2025年讀完新約聖經，幫助您維持每日靈修習慣。",
+          buttonText: "開始閱讀"
         }
       }
     }
