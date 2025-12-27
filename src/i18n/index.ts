@@ -66,6 +66,11 @@ const resources = {
           title: "Hymns Search",
           description: "Search and discover beautiful hymns for worship and inspiration",
           buttonText: "Search Hymns"
+        },
+        chronicle: {
+          title: "Prophets & Kings Chronicle",
+          description: "Explore the timeline connections between prophets and kings through interactive charts and scrollable timelines.",
+          buttonText: "View Chronicle"
         }
       }
     }
@@ -129,6 +134,11 @@ const resources = {
           title: "詩歌查詢系統",
           description: "搜尋和探索美好的詩歌，用於敬拜和靈感激勵",
           buttonText: "搜尋詩歌"
+        },
+        chronicle: {
+          title: "先知列王圖解",
+          description: "用時間捲軸以及互動式圖表探索先知與列王時間線關聯與介紹",
+          buttonText: "查看圖解"
         }
       }
     }

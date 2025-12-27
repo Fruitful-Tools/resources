@@ -10,7 +10,7 @@ interface ToolCardProps {
   description: string;
   buttonText: string;
   url: string;
-  colorScheme: 'purple' | 'blue' | 'orange' | 'red' | 'green' | 'teal';
+  colorScheme: 'purple' | 'blue' | 'orange' | 'red' | 'green' | 'teal' | 'amber';
 }
 
 const ToolCard: React.FC<ToolCardProps> = ({ 
@@ -51,6 +51,11 @@ const ToolCard: React.FC<ToolCardProps> = ({
       bg: 'bg-linear-to-br from-teal-50 to-teal-100',
       button: 'bg-linear-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700',
       text: 'text-teal-600'
+    },
+    amber: {
+      bg: 'bg-linear-to-br from-amber-50 to-amber-100',
+      button: 'bg-linear-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700',
+      text: 'text-amber-600'
     }
   };
 
