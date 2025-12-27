@@ -74,7 +74,7 @@ const resources = {
         },
         bibleReading2026: {
           title: "2026 Bible Reading",
-          description: "A structured Bible reading plan to guide you through the New Testament in 2025, helping you stay consistent in your daily devotions.",
+          description: "A structured Bible reading plan to guide you through the New Testament in 2026, helping you stay consistent in your daily devotions.",
           buttonText: "Start Reading"
         }
       }
@@ -147,7 +147,7 @@ const resources = {
         },
         bibleReading2026: {
           title: "2026 聖經閱讀",
-          description: "引導您在2025年讀完新約聖經，幫助您維持每日靈修習慣。",
+          description: "引導您在2026年讀完新約聖經，幫助您維持每日靈修習慣。",
           buttonText: "開始閱讀"
         }
       }
