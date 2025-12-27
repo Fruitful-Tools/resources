@@ -54,6 +54,14 @@ const ToolsSection = () => {
       buttonText: t('tools.hymns.buttonText'),
       url: 'https://hymns.fruitful-tools.com/',
       colorScheme: 'teal' as const
+    },
+    {
+      icon: '📜',
+      title: t('tools.chronicle.title'),
+      description: t('tools.chronicle.description'),
+      buttonText: t('tools.chronicle.buttonText'),
+      url: 'https://chronicle.fruitful-tools.com/',
+      colorScheme: 'amber' as const
     }
   ];
 
