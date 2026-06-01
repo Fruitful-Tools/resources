@@ -68,7 +68,7 @@ const ToolsSection = () => {
       title: t('tools.bibleReading2026.title'),
       description: t('tools.bibleReading2026.description'),
       buttonText: t('tools.bibleReading2026.buttonText'),
-      url: 'https://home.fruitful-tools.com/',
+      url: 'https://2026-bible-reading.fruitful-tools.com/',
       colorScheme: 'indigo' as const
     }
   ];
