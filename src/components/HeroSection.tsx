@@ -27,7 +27,7 @@ const HeroSection = () => {
               {t('tagline')}
             </span>
           </h1>
-          <p className="sr-only">{t('tagline')}</p>
+          
           <Button 
             onClick={scrollToTools}
             className="bg-linear-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
