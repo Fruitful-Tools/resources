@@ -23,10 +23,11 @@ const HeroSection = () => {
         <div className="animate-fade-in">
           <h1 className="text-6xl md:text-8xl font-bold bg-linear-to-r from-emerald-600 via-green-500 to-emerald-700 bg-clip-text text-transparent mb-6">
             {t('companyName')}
+            <span className="block text-2xl md:text-3xl font-medium mt-4 text-emerald-800 bg-none [-webkit-text-fill-color:initial]">
+              {t('tagline')}
+            </span>
           </h1>
-          <p className="text-xl md:text-2xl text-gray-700 mb-8 leading-relaxed">
-            {t('tagline')}
-          </p>
+          <p className="sr-only">{t('tagline')}</p>
           <Button 
             onClick={scrollToTools}
             className="bg-linear-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
