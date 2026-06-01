@@ -1,0 +1,1 @@
+Update the 2026 Bible Reading tool URL in `src/components/ToolsSection.tsx` from `https://home.fruitful-tools.com/` to `https://2026-bible-reading.fruitful-tools.com/`.
