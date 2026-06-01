@@ -11,7 +11,7 @@ const Footer = () => {
         <h3 className="text-2xl font-bold mb-4">{t('companyName')}</h3>
         <p className="text-lg mb-8">{t('footerDescription')}</p>
         <div className="border-t border-white/20 pt-8">
-          <p className="text-sm opacity-80">
+          <p className="text-sm opacity-90">
             {t('footerCopyright')}
           </p>
         </div>
