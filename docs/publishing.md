@@ -1,6 +1,6 @@
 # Publishing and recovery
 
-The site is served at [resources.fruitful-tools.com](https://resources.fruitful-tools.com/) by Cloudflare Worker `fruitful-tools-resources`. The production source is this repository. [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) is the only validation, publishing and rollback entry point and calls [publishing-workflows](https://github.com/schwannden/publishing-workflows) at the reviewed commit `16d2f184e40d6f22f7f417ca4b5e8a2b0b1b99a9`. Update all three references together after reviewing the workflow and its fixtures.
+The site is served at [resources.fruitful-tools.com](https://resources.fruitful-tools.com/) by Cloudflare Worker `fruitful-tools-resources`. The production source is this repository. [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) is the only validation, publishing and rollback entry point and calls [publishing-workflows](https://github.com/schwannden/publishing-workflows) at the reviewed commit `ed77b11b8d6599d98079d6de31b417e72bef3b76`. Update all five references together after reviewing the workflow and its fixtures.
 
 ## Release
 
@@ -12,7 +12,7 @@ The site is served at [resources.fruitful-tools.com](https://resources.fruitful-
 
 ## Verification
 
-Inspect the Actions summary for the source commit, workflow commit, manifest digest, previous and requested versions, active deployment, HTTPS result and recovery outcome. Keep the run ID and verified version together. Locally, `npm run validate` covers formatting, types, unit checks, build inspection by the reusable workflow and browser behavior; verify the deployed hostname over HTTPS after release.
+Inspect the Actions summary for the source commit, workflow commit, manifest digest, previous and requested versions, active deployment, HTTPS result and recovery outcome. Keep the run ID and verified version together. Locally, `npm run validate` covers formatting, types, unit checks, build inspection by the reusable workflow and browser behavior; verify the deployed hostname over HTTPS after release. After a verified release or restore, the `record` and `record-restore` jobs record a GitHub deployment in the `production` environment with the site link and run log link; those jobs have `deployments: write` and no Cloudflare secrets.
 
 ## Restore a verified Worker version
 
