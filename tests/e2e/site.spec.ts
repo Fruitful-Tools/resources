@@ -50,6 +50,11 @@ test('pre-hydration HTML is visible with h1, canonical and eight HTTPS links', a
   const heading = await page.locator('h1').boundingBox();
   expect(heading?.height ?? 0).toBeGreaterThan(0);
   await page.screenshot({ path: testInfo.outputPath('pre-hydration.png'), fullPage: true });
+  const fragmentLink = page.locator('a[href="#tools-section"]');
+  await expect(fragmentLink).toHaveCount(1);
+  await fragmentLink.click();
+  const toolsTarget = await page.locator('#tools-section').boundingBox();
+  expect(Math.abs(toolsTarget?.y ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(1);
   await context.close();
 });
 
@@ -123,6 +128,29 @@ test('homepage keeps one canonical, visible h1, metadata and eight HTTPS tool li
   await page.screenshot({ path: testInfo.outputPath('zh-home.png'), fullPage: true });
   expect(errors).toEqual([]);
   expect(failed).toEqual([]);
+});
+
+test('direct #tools-section fragment aligns and focuses after hydration', async ({ page }) => {
+  const response = await gotoHydrated(page, '/?source=review#tools-section');
+  expect(response?.status()).toBe(200);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+
+  await expect(page.locator('#tools-section')).toBeFocused();
+  const position = await page.evaluate(() => {
+    const section = document.getElementById('tools-section')!;
+    return {
+      search: window.location.search,
+      hash: window.location.hash,
+      scrollY: window.scrollY,
+      top: section.getBoundingClientRect().top,
+    };
+  });
+  expect(position.search).toBe('?source=review');
+  expect(position.hash).toBe('#tools-section');
+  expect(position.scrollY).toBeGreaterThan(0);
+  expect(Math.abs(position.top)).toBeLessThanOrEqual(1);
 });
 
 test('language switch updates h1, document language and metadata in both languages', async ({

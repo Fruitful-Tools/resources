@@ -1,12 +1,23 @@
+import { useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TOOLS } from '@/content/tools';
 import ToolCard from './ToolCard';
 
 const ToolsSection = () => {
   const { t } = useTranslation();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    if (window.location.hash !== '#tools-section') return;
+    const section = sectionRef.current;
+    if (!section) return;
+    section.scrollIntoView({ block: 'start' });
+    section.focus({ preventScroll: true });
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="tools-section"
       tabIndex={-1}
       aria-labelledby="tools-heading"
