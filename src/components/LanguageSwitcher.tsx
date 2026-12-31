@@ -1,24 +1,24 @@
-
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe } from 'lucide-react';
 
-const LanguageSwitcher: React.FC = () => {
-  const { i18n } = useTranslation();
+const LanguageSwitcher = () => {
+  const { i18n, t } = useTranslation();
+  const isChinese = i18n.language !== 'en';
 
   const toggleLanguage = () => {
-    const newLang = i18n.language === 'zh-TW' ? 'en' : 'zh-TW';
-    i18n.changeLanguage(newLang);
+    void i18n.changeLanguage(isChinese ? 'en' : 'zh-TW');
   };
 
   return (
     <button
+      type="button"
       onClick={toggleLanguage}
-      className="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-lg"
+      aria-label={t('switchLanguage')}
+      className="fixed top-4 right-4 z-50 flex items-center gap-2 rounded-lg bg-green-700 px-4 py-2 text-white shadow-lg transition-colors hover:bg-green-800 focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 focus-visible:outline-none"
     >
-      <Globe className="w-4 h-4" />
-      <span className="text-sm font-medium">
-        {i18n.language === 'zh-TW' ? 'EN' : '中文'}
+      <Globe className="h-4 w-4" aria-hidden="true" />
+      <span className="text-sm font-medium" lang={isChinese ? 'en' : 'zh-TW'}>
+        {isChinese ? 'EN' : '中文'}
       </span>
     </button>
   );

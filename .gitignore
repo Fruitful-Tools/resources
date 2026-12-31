@@ -7,10 +7,19 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies and build output
 node_modules
 dist
 dist-ssr
 *.local
+/.local/
+
+# Test and local Worker output
+/test-results/
+/playwright-report/
+/coverage/
+/.wrangler/
+*.tsbuildinfo
 
 # Editor directories and files
 .vscode/*

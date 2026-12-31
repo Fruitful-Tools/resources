@@ -1,30 +1,25 @@
-
-import React from 'react';
-import { Helmet } from 'react-helmet-async';
-import Header from '@/components/Header';
-import HeroSection from '@/components/HeroSection';
-import ToolsSection from '@/components/ToolsSection';
+import { useTranslation } from 'react-i18next';
 import ApostlesCreedSection from '@/components/ApostlesCreedSection';
 import Footer from '@/components/Footer';
+import HeroSection from '@/components/HeroSection';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import ToolsSection from '@/components/ToolsSection';
+import { useDocumentMetadata } from '@/hooks/useDocumentMetadata';
 
 const Index = () => {
+  const { t } = useTranslation();
+  useDocumentMetadata();
+
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-green-50 relative overflow-hidden">
-      <Helmet>
-        <title>多果數位 | Fruitful Tools - 忠心敬畏</title>
-        <meta name="description" content="多果數位，忠心敬畏 - 為教會與信仰社群培育有意義的數位工具，包含 Chabod 教會管理、禱告陪伴、讀經計畫、詩歌查詢等。" />
-        <link rel="canonical" href="https://home.fruitful-tools.com/" />
-        <meta property="og:title" content="多果數位 | Fruitful Tools" />
-        <meta property="og:description" content="為教會與信仰社群培育有意義的數位工具 — Chabod、禱告、讀經、詩歌查詢與更多。" />
-        <meta property="og:url" content="https://home.fruitful-tools.com/" />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:title" content="多果數位 | Fruitful Tools" />
-        <meta name="twitter:description" content="為教會與信仰社群培育有意義的數位工具。" />
-      </Helmet>
-      <Header />
+    <div className="relative min-h-screen overflow-hidden bg-linear-to-br from-green-50 via-white to-green-50">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-emerald-700 focus:px-4 focus:py-2 focus:text-white"
+      >
+        {t('skipToMainContent')}
+      </a>
       <LanguageSwitcher />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <HeroSection />
         <ToolsSection />
         <ApostlesCreedSection />

@@ -1,70 +1,82 @@
-
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
+
+const creedContentId = 'apostles-creed-content';
 
 const ApostlesCreedSection = () => {
   const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
-
   const creedLines = t('apostlesCreed.lines', { returnObjects: true }) as string[];
 
-  const handleCrossClick = () => {
-    setIsExpanded(!isExpanded);
+  const handleToggle = () => {
+    setIsExpanded((expanded) => !expanded);
   };
 
   return (
-    <section className="py-20 px-4 bg-linear-to-b from-white to-emerald-50">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-emerald-800 mb-10">
+    <section
+      className="bg-linear-to-b from-white to-emerald-50 px-4 py-20"
+      aria-labelledby="creed-heading"
+    >
+      <div className="mx-auto max-w-4xl">
+        <h2
+          id="creed-heading"
+          className="mb-10 text-center text-3xl font-bold text-emerald-800 md:text-4xl"
+        >
           {t('apostlesCreed.title')}
         </h2>
         <div className="flex flex-col items-center gap-8">
-          {/* Christian Cross with Golden Glow */}
-          <div className="shrink-0 transition-all duration-500 cursor-pointer relative" onClick={handleCrossClick}>
-            {/* Golden glow background */}
-            <div className="absolute inset-0 bg-yellow-300 rounded-full blur-lg opacity-30 animate-pulse scale-150"></div>
-            
-            {/* Cross container with hover effect */}
-            <div className="relative w-24 h-24 hover:scale-110 transition-all duration-300 drop-shadow-lg">
-              {/* Vertical beam */}
-              <div className="absolute left-1/2 top-0 w-3 h-24 bg-emerald-600 transform -translate-x-1/2 rounded-sm"></div>
-              {/* Horizontal beam */}
-              <div className="absolute top-1/3 left-1/2 w-12 h-3 bg-emerald-600 transform -translate-x-1/2 -translate-y-1/2 rounded-sm"></div>
-            </div>
-          </div>
-          
-          {/* Bouncing Arrow with Label */}
-          <div className="flex flex-col items-center gap-2 animate-bounce cursor-pointer" onClick={handleCrossClick}>
-            <ChevronDown 
-              className={`w-6 h-6 text-emerald-600 transition-all duration-300 ${
-                isExpanded ? 'rotate-180' : ''
-              }`}
-            />
-            <p className="text-sm text-emerald-600 font-medium">{t('clickToSeeOurFaith')}</p>
-          </div>
-          
-          {/* Apostle's Creed Text */}
-          <div className={`w-full transition-all duration-500 overflow-hidden ${
-            isExpanded ? 'opacity-100 h-auto' : 'opacity-0 h-0'
-          }`}>
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="text-emerald-800 leading-relaxed space-y-4">
+          <button
+            type="button"
+            onClick={handleToggle}
+            aria-expanded={isExpanded}
+            aria-controls={creedContentId}
+            className="flex cursor-pointer flex-col items-center gap-8 rounded-lg focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
+            <span
+              className="relative block shrink-0 transition-all duration-500"
+              aria-hidden="true"
+            >
+              <span className="absolute inset-0 scale-150 rounded-full bg-yellow-300 opacity-30 blur-lg animate-pulse"></span>
+              <span className="relative block h-24 w-24 drop-shadow-lg transition-all duration-300 hover:scale-110">
+                <span className="absolute top-0 left-1/2 h-24 w-3 -translate-x-1/2 rounded-sm bg-emerald-600"></span>
+                <span className="absolute top-1/3 left-1/2 h-3 w-12 -translate-x-1/2 -translate-y-1/2 rounded-sm bg-emerald-600"></span>
+              </span>
+            </span>
+
+            <span className="flex animate-bounce flex-col items-center gap-2">
+              <ChevronDown
+                className={`h-6 w-6 text-emerald-700 transition-all duration-300 ${
+                  isExpanded ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+              <span className="text-sm font-medium text-emerald-700">
+                {t('clickToSeeOurFaith')}
+              </span>
+            </span>
+          </button>
+
+          <div
+            id={creedContentId}
+            aria-hidden={!isExpanded}
+            className={`w-full overflow-hidden transition-all duration-500 ${
+              isExpanded ? 'h-auto opacity-100' : 'h-0 opacity-0'
+            }`}
+          >
+            <div className="mx-auto max-w-4xl text-center">
+              <div className="space-y-4 leading-relaxed text-emerald-800">
                 {creedLines.map((line, index) => (
                   <div
-                    key={index}
-                    className={`transition-all duration-700 ease-out ${
-                      isExpanded 
-                        ? 'opacity-100 transform translate-y-0' 
-                        : 'opacity-0 transform translate-y-8'
+                    key={line}
+                    className={`transform transition-all duration-700 ease-out ${
+                      isExpanded ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
                     }`}
                     style={{
-                      transitionDelay: isExpanded ? `${index * 150}ms` : '0ms'
+                      transitionDelay: isExpanded ? `${index * 150}ms` : '0ms',
                     }}
                   >
-                    <p className="text-lg md:text-xl font-medium">
-                      {line}
-                    </p>
+                    <p className="text-lg font-medium md:text-xl">{line}</p>
                   </div>
                 ))}
               </div>

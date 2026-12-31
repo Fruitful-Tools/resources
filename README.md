@@ -1,73 +1,37 @@
-# Welcome to your Lovable project
+# Fruitful Tools Resources
 
-## Project info
+Production source for the [Fruitful Tools directory](https://resources.fruitful-tools.com/), a bilingual Chinese and English page linking to eight tools for churches and faith communities.
 
-**URL**: https://lovable.dev/projects/acea26aa-dcfd-4530-a85f-c54cb50e93e9
+The site is a React 18 single-page application built with Vite 8, TypeScript and Tailwind CSS 4. It serves static assets from Cloudflare Workers Static Assets, with a visible pre-hydration `h1`, canonical metadata and a genuine `404.html` response.
 
-## How can I edit this code?
+## Quick start
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/acea26aa-dcfd-4530-a85f-c54cb50e93e9) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Use Node.js `24.18.0` and npm `11.16.0` as pinned in `.nvmrc` and `package.json`.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
+npx playwright install chromium
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm run build
+npm run preview
+npm run validate
+```
 
-**Use GitHub Codespaces**
+`npm run build` writes production assets to `dist/`. `npm run preview` serves the built output locally with Wrangler at [http://127.0.0.1:8787](http://127.0.0.1:8787), including real `404` responses. `npm run validate` runs linting, formatting, type checks, unit tests, one production build and browser tests on desktop and mobile.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Documentation
 
-## What technologies are used for this project?
+- [Architecture](docs/architecture.md): routes, pre-hydration HTML, content model and Worker configuration.
+- [Development](docs/development.md): local setup, scripts, toolchain pins and dependency updates.
+- [Testing](docs/testing.md): validation matrix, browser coverage and evidence.
+- [Publishing](docs/publishing.md): release workflow, secrets, verification and recovery.
+- [Adding a resource](docs/adding-a-resource.md): checklist for a new tool card and crawler references.
 
-This project is built with:
+## Licensing
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/acea26aa-dcfd-4530-a85f-c54cb50e93e9) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Source code and configuration use the [MIT License](LICENSE). Branding, site copy and linked services have separate boundaries described in [CONTENT-LICENSE.md](CONTENT-LICENSE.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
