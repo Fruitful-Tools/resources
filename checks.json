@@ -1,0 +1,7 @@
+[
+  { "path": "/robots.txt", "status": 200, "mime": "text/plain" },
+  { "path": "/sitemap.xml", "status": 200, "mime": "application/xml" },
+  { "path": "/llms.txt", "status": 200, "mime": "text/plain" },
+  { "path": "/og-image.png", "status": 200, "mime": "image/png" },
+  { "path": "/favicon.ico", "status": 200, "mime": "image/vnd.microsoft.icon" }
+]

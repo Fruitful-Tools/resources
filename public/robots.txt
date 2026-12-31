@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://home.fruitful-tools.com/sitemap.xml
+Sitemap: https://resources.fruitful-tools.com/sitemap.xml

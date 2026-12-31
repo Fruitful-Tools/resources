@@ -6,15 +6,15 @@ Fruitful Tools (多果數位) cultivates digital solutions for churches, ministr
 
 ## Pages
 
-- [Home](/): Overview of Fruitful Tools and our collection of tools for churches and faith communities.
+- [Home](https://resources.fruitful-tools.com/): Overview of Fruitful Tools and our collection of tools for churches and faith communities.
 
 ## Tools
 
 - [Chabod](https://chabod.fruitful-tools.com/): Comprehensive management platform for the modern church.
-- [Prayer](http://prayer.fruitful-tools.com/): Spiritual companion app to maintain your prayer routine.
+- [Prayer](https://prayer.fruitful-tools.com/): Spiritual companion app to maintain your prayer routine.
 - [2025 Bible Reading](https://2025-bible-reading.fruitful-tools.com/): Structured Bible reading plan for 2025.
-- [2026 Bible Reading](https://2026-bible-reading.fruitful-tools.com/): New Testament reading plan for 2026.
 - [Link Alchemy](https://link-alchemy.fruitful-tools.com/): Short URL and QR code generator.
-- [SIM Weekly Prayer](http://prayer.simtaiwan.org/): Pray for nations around the world.
+- [SIM Weekly Prayer](https://prayer.simtaiwan.org/): Pray for nations around the world.
 - [Hymns Search](https://hymns.fruitful-tools.com/): Search and discover hymns for worship.
 - [Prophets & Kings Chronicle](https://chronicle.fruitful-tools.com/): Interactive timeline of biblical prophets and kings.
+- [2026 Bible Reading](https://2026-bible-reading.fruitful-tools.com/): New Testament reading plan for 2026.

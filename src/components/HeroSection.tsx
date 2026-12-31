@@ -1,8 +1,6 @@
-
-import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/components/ui/button';
 import { ArrowDown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import InteractiveDots from './InteractiveDots';
 
 const HeroSection = () => {
@@ -10,38 +8,57 @@ const HeroSection = () => {
 
   const scrollToTools = () => {
     const toolsSection = document.getElementById('tools-section');
-    if (toolsSection) {
-      toolsSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (!toolsSection) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    toolsSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    toolsSection.focus({ preventScroll: true });
   };
 
   return (
-    <section className="hero-container relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
-      <div className="absolute inset-0 bg-linear-to-br from-emerald-400/20 via-green-300/10 to-blue-400/20"></div>
+    <section
+      className="hero-container relative flex min-h-screen items-center justify-center overflow-hidden px-4"
+      aria-labelledby="hero-heading"
+    >
+      <div
+        className="absolute inset-0 bg-linear-to-br from-emerald-400/20 via-green-300/10 to-blue-400/20"
+        aria-hidden="true"
+      ></div>
       <InteractiveDots />
-      <div className="relative z-10 text-center max-w-4xl mx-auto">
+      <div className="relative z-10 mx-auto max-w-4xl text-center">
         <div className="animate-fade-in">
-          <h1 className="text-6xl md:text-8xl font-bold bg-linear-to-r from-emerald-600 via-green-500 to-emerald-700 bg-clip-text text-transparent mb-6">
+          <h1
+            id="hero-heading"
+            className="mb-6 bg-linear-to-r from-emerald-700 via-green-700 to-emerald-800 bg-clip-text text-6xl font-bold text-transparent md:text-8xl"
+          >
             {t('companyName')}
-            <span className="block text-2xl md:text-3xl font-medium mt-4 text-emerald-800 bg-none [-webkit-text-fill-color:initial]">
+            <span className="mt-4 block bg-none text-2xl font-medium text-emerald-800 [-webkit-text-fill-color:initial] md:text-3xl">
               {t('tagline')}
             </span>
           </h1>
-          
-          <Button 
+
+          <Button
+            type="button"
             onClick={scrollToTools}
-            className="bg-linear-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            className="transform rounded-full bg-linear-to-r from-emerald-700 to-green-800 px-8 py-6 text-lg text-white shadow-lg transition-all duration-300 hover:scale-105 hover:from-emerald-800 hover:to-green-900 hover:shadow-xl"
           >
             {t('exploreTools')}
-            <ArrowDown className="ml-2 h-5 w-5 animate-bounce" />
+            <ArrowDown className="ml-2 h-5 w-5 animate-bounce" aria-hidden="true" />
           </Button>
         </div>
       </div>
-      
-      {/* Additional decorative elements */}
-      <div className="absolute top-20 left-10 w-20 h-20 bg-emerald-200 rounded-full opacity-50 animate-pulse"></div>
-      <div className="absolute bottom-32 right-20 w-16 h-16 bg-green-300 rounded-full opacity-40 animate-pulse delay-1000"></div>
-      <div className="absolute top-1/2 right-10 w-12 h-12 bg-blue-200 rounded-full opacity-30 animate-pulse delay-500"></div>
+
+      <div
+        className="absolute top-20 left-10 h-20 w-20 animate-pulse rounded-full bg-emerald-200 opacity-50"
+        aria-hidden="true"
+      ></div>
+      <div
+        className="absolute right-20 bottom-32 h-16 w-16 animate-pulse rounded-full bg-green-300 opacity-40 delay-1000"
+        aria-hidden="true"
+      ></div>
+      <div
+        className="absolute top-1/2 right-10 h-12 w-12 animate-pulse rounded-full bg-blue-200 opacity-30 delay-500"
+        aria-hidden="true"
+      ></div>
     </section>
   );
 };
