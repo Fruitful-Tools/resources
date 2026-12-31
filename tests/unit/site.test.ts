@@ -292,10 +292,10 @@ describe('deployment contract', () => {
     const workflowFiles = readdirSync(new URL('.github/workflows', root));
     expect(workflowFiles).toEqual(['ci.yml']);
     const workflow = read('.github/workflows/ci.yml');
-    const pin = '16d2f184e40d6f22f7f417ca4b5e8a2b0b1b99a9';
-    expect(workflow.match(new RegExp(`@${pin}\\b`, 'g'))).toHaveLength(3);
-    expect(workflow.match(/worker: fruitful-tools-resources/g)).toHaveLength(3);
-    expect(workflow.match(/hostname: resources\.fruitful-tools\.com/g)).toHaveLength(3);
+    const pin = 'ed77b11b8d6599d98079d6de31b417e72bef3b76';
+    expect(workflow.match(new RegExp(`@${pin}\\b`, 'g'))).toHaveLength(5);
+    expect(workflow.match(/worker: fruitful-tools-resources/g)).toHaveLength(5);
+    expect(workflow.match(/hostname: resources\.fruitful-tools\.com/g)).toHaveLength(5);
     expect(workflow.match(/profile: vite/g)).toHaveLength(3);
     expect(workflow).toContain('confirm-worker: ${{ inputs.worker }}');
     expect(workflow).toContain('concurrency:');

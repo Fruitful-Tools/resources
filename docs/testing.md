@@ -21,7 +21,7 @@ Run `npm run validate` after [setup](development.md). It stops at the first fail
 - `robots.txt`, `sitemap.xml`, `llms.txt` and the standalone `404.html` use the production hostname and avoid plaintext HTTP;
 - `wrangler.json` matches the expected static Worker configuration with no routes or entry point, and `checks.json` stays within the workflow schema;
 - `package.json` pins Node 24.18.0 and npm 11.16.0, exposes the expected scripts and has no second lockfile;
-- `.github/workflows/ci.yml` is the only workflow, pins the reusable suite three times to one reviewed SHA and keeps pull-request validation separate from credentialed publishing;
+- `.github/workflows/ci.yml` is the only workflow, pins the reusable suite five times to one reviewed SHA and keeps pull-request validation separate from credentialed publishing;
 - public docs and assets contain no private workspace paths or legacy-origin references.
 
 ## Playwright coverage
