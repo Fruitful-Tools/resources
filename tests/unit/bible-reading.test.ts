@@ -16,6 +16,7 @@ import {
 } from '../../src/resources/bible-reading/data/dates';
 import { meditationGuide } from '../../src/resources/bible-reading/data/guide';
 import { copy, yearPlanTitle } from '../../src/resources/bible-reading/data/labels';
+import { plan2025 } from '../../src/resources/bible-reading/data/plan-2025';
 import { plan2026 } from '../../src/resources/bible-reading/data/plan-2026';
 import {
   buildPlanLayout,
@@ -216,8 +217,46 @@ it('keeps both meditation methods with four steps and two tips each', () => {
   }
 });
 
+it('keeps the 2025 archive months with calendar and design assets', () => {
+  expect(plan2025.kind).toBe('archive');
+  expect(plan2025.year).toBe(2025);
+  expect(plan2025.months.map((month) => month.key)).toEqual([
+    '2025-01',
+    '2025-02',
+    '2025-03',
+    '2025-04',
+    '2025-05',
+    '2025-06',
+    '2025-07',
+    '2025-08',
+    '2025-09',
+    '2025-10',
+    '2025-11',
+    '2025-12',
+  ]);
+  expect(plan2025.months.map((month) => month.monthIndex)).toEqual([
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+  ]);
+  for (const month of plan2025.months) {
+    expect(month.calendar, month.key).toBeTruthy();
+    expect(month.design, month.key).toBeTruthy();
+  }
+  expect(copy['zh-TW'].archiveNote).toBe('2025 年的月曆與設計圖為中文內容。');
+  expect(copy.en.archiveNote).toBe(
+    'The 2025 calendar and design images are in Traditional Chinese.',
+  );
+  expect(copy['zh-TW'].archiveCalendar).toBe('閱讀日曆');
+  expect(copy['zh-TW'].archiveDesign).toBe('設計');
+  expect(copy.en.archiveCalendar).toBe('Reading Calendar');
+  expect(copy.en.archiveDesign).toBe('Design');
+  expect(copy.en.archiveCredits).toContain('T. S. Eliot');
+  expect(copy.en.archiveCredits).toContain('Emily Dickinson');
+  expect(copy.en.archiveCredits).toContain('Murray A. Pura');
+});
+
 it('publishes the plan, guide, index and book routes in both locales', () => {
   expect(pages.map((page) => page.path)).toEqual([
+    '2025',
     'meditation-guide',
     'books',
     ...books.map((book) => `books/${book.slug}`),
@@ -229,27 +268,33 @@ it('publishes the plan, guide, index and book routes in both locales', () => {
       expect(page.locales[locale]?.description, `${page.path} ${locale}`).toBeTruthy();
     }
   }
-  expect(pages[0].locales['zh-TW']?.title).toBe('靈修指引');
-  expect(pages[1].locales.en?.title).toBe('Study Resources');
-  expect(pages[2].locales['zh-TW']?.title).toBe('馬太福音 研讀資源');
-  expect(pages[2].locales.en?.title).toBe('Matthew Study Resources');
+  expect(pages[0].locales['zh-TW']?.title).toBe('2025 讀經計劃');
+  expect(pages[0].locales.en?.title).toBe('2025 Reading Plan');
+  expect(pages[1].locales['zh-TW']?.title).toBe('靈修指引');
+  expect(pages[2].locales.en?.title).toBe('Study Resources');
+  expect(pages[3].locales['zh-TW']?.title).toBe('馬太福音 研讀資源');
+  expect(pages[3].locales.en?.title).toBe('Matthew Study Resources');
 });
 
 it('sorts plans by year and titles them without archive wording', () => {
-  expect(plans).toHaveLength(1);
+  expect(plans).toHaveLength(2);
   expect(newestPlan().year).toBe(2026);
   expect(planForYear(2026)).toBe(plan2026);
-  expect(planForYear(2025)).toBeUndefined();
-  expect(plansNewestFirst().map((plan) => plan.year)).toEqual([2026]);
+  expect(planForYear(2025)).toBe(plan2025);
+  expect(planForYear(2024)).toBeUndefined();
+  expect(plansNewestFirst().map((plan) => plan.year)).toEqual([2026, 2025]);
   expect(yearPlanTitle(2026, 'zh-TW')).toBe('2026 讀經計劃');
   expect(yearPlanTitle(2026, 'en')).toBe('2026 Reading Plan');
-  expect(
-    JSON.stringify({
-      copy,
-      pages,
-      titles: [yearPlanTitle(2025, 'zh-TW'), yearPlanTitle(2025, 'en')],
-    }),
-  ).not.toMatch(/存檔|archive/i);
+  expect(yearPlanTitle(2025, 'zh-TW')).toBe('2025 讀經計劃');
+  expect(yearPlanTitle(2025, 'en')).toBe('2025 Reading Plan');
+  const copyStrings: string[] = [];
+  const collect = (value: unknown): void => {
+    if (typeof value === 'string') copyStrings.push(value);
+    else if (Array.isArray(value)) value.forEach(collect);
+    else if (value && typeof value === 'object') Object.values(value).forEach(collect);
+  };
+  collect({ copy, pages, titles: [yearPlanTitle(2025, 'zh-TW'), yearPlanTitle(2025, 'en')] });
+  expect(copyStrings.join(' ')).not.toMatch(/存檔|archive/i);
 });
 
 it('formats bilingual dates and names weeks from Monday', () => {

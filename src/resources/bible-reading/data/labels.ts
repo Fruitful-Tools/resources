@@ -42,6 +42,12 @@ export interface Copy {
   playbackSpeed: string;
   seek: string;
   chapter: (chapter: number) => string;
+  archiveNote: string;
+  archiveCredits: string;
+  archiveCalendar: string;
+  archiveDesign: string;
+  calendarAlt: (monthTitle: string) => string;
+  designAlt: (monthTitle: string) => string;
   yearView: string;
   monthView: string;
   weekView: string;
@@ -115,6 +121,13 @@ export const copy: Record<Locale, Copy> = {
     playbackSpeed: '播放速度',
     seek: '播放進度',
     chapter: (chapter) => `第 ${chapter} 章`,
+    archiveNote: '2025 年的月曆與設計圖為中文內容。',
+    archiveCredits:
+      '設計圖中的文字：T. S. 艾略特《磐石》節錄、艾米莉·狄金生詩作、Murray A. Pura《The Poets of Windhover Marsh》中〈Oregon Beaches〉節錄；其餘出處與署名見圖內文字。',
+    archiveCalendar: '閱讀日曆',
+    archiveDesign: '設計',
+    calendarAlt: (monthTitle) => `${monthTitle} 閱讀日曆`,
+    designAlt: (monthTitle) => `${monthTitle} 設計圖`,
     yearView: '年檢視',
     monthView: '月檢視',
     weekView: '週檢視',
@@ -161,6 +174,13 @@ export const copy: Record<Locale, Copy> = {
     playbackSpeed: 'Playback speed',
     seek: 'Seek',
     chapter: (chapter) => `Chapter ${chapter}`,
+    archiveNote: 'The 2025 calendar and design images are in Traditional Chinese.',
+    archiveCredits:
+      'Text in the designs includes an extract from T. S. Eliot’s The Rock, a poem by Emily Dickinson, and an extract from Oregon Beaches in The Poets of Windhover Marsh by Murray A. Pura. Other credits appear inside the images.',
+    archiveCalendar: 'Reading Calendar',
+    archiveDesign: 'Design',
+    calendarAlt: (monthTitle) => `${monthTitle} reading calendar`,
+    designAlt: (monthTitle) => `${monthTitle} design`,
     yearView: 'Year view',
     monthView: 'Month view',
     weekView: 'Week view',

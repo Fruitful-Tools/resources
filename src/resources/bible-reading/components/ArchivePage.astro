@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import type { Locale } from '../../../lib/site';
+import { monthCardName, monthTitle } from '../data/dates';
+import { copy } from '../data/labels';
+import type { ArchivePlan } from '../data/plan';
+
+interface Props {
+  locale: Locale;
+  plan: ArchivePlan;
+}
+
+const { locale, plan } = Astro.props;
+const text = copy[locale];
+const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+
+const months = plan.months.map((month) => {
+  const title = monthTitle(plan.year, month.monthIndex, locale);
+  return {
+    key: month.key,
+    firstDate: `${month.key}-01`,
+    name: monthCardName(month.monthIndex, locale),
+    title,
+    calendar: month.calendar,
+    design: month.design,
+    calendarAlt: text.calendarAlt(title),
+    designAlt: text.designAlt(title),
+  };
+});
+
+const runtime = {
+  year: plan.year,
+  views: ['month', 'year'],
+  firstDate: `${plan.year}-01-01`,
+  lastDate: `${plan.year}-12-31`,
+  months: months.map(({ key, title }) => ({ key, title })),
+  labels: { previousMonth: text.previousMonth, nextMonth: text.nextMonth },
+};
+---
+
+<div class="bible-plan bible-archive" data-archive-root>
+  <div class="bible-controls" data-controls hidden>
+    <div class="bible-controls-row">
+      <nav class="bible-views" aria-label={text.viewSwitch}>
+        <a href="?view=month" data-nav data-view-link="month">
+          {text.month}
+        </a>
+        <a href="?view=year" data-nav data-view-link="year">
+          {text.year}
+        </a>
+      </nav>
+      <a class="bible-today-link" data-jump-today data-nav href="?view=month" hidden>
+        <CalendarDays size={16} aria-hidden="true" />
+        {text.today}
+      </a>
+    </div>
+    <div class="bible-period">
+      <a class="bible-period-arrow" data-period-prev data-nav hidden>
+        <ChevronLeft size={20} aria-hidden="true" />
+      </a>
+      <h2 class="bible-period-title" data-period-title>
+        {plan.year}
+      </h2>
+      <a class="bible-period-arrow" data-period-next data-nav hidden>
+        <ChevronRight size={20} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
+  <p class="bible-archive-note">{text.archiveNote}</p>
+
+  <section class="bible-view" data-view="year" aria-label={text.yearView}>
+    <div class="bible-archive-grid">
+      {months.map((month) => (
+        <a
+          class="bible-archive-card"
+          href={`?view=month&date=${month.firstDate}`}
+          data-nav
+          data-month-card={month.key}
+        >
+          <Image
+            src={month.design}
+            alt=""
+            widths={[320, 480, 640]}
+            sizes="(max-width: 40rem) 46vw, (max-width: 60rem) 30vw, 22vw"
+            loading="lazy"
+          />
+          <span class="bible-archive-card-name">{month.name}</span>
+        </a>
+      ))}
+    </div>
+    <p class="bible-credits">{text.archiveCredits}</p>
+  </section>
+
+  {months.map((month) => (
+    <section
+      class="bible-view"
+      data-view="month"
+      data-month={month.key}
+      hidden
+      aria-label={month.title}
+    >
+      <div class="bible-archive-pair">
+        <figure class="bible-archive-figure">
+          <Image
+            src={month.calendar}
+            alt={month.calendarAlt}
+            widths={[480, 800, 1147]}
+            sizes="(max-width: 44rem) 92vw, 42vw"
+            loading="lazy"
+          />
+          <figcaption>{text.archiveCalendar}</figcaption>
+        </figure>
+        <figure class="bible-archive-figure">
+          <Image
+            src={month.design}
+            alt={month.designAlt}
+            widths={[480, 800, 1147]}
+            sizes="(max-width: 44rem) 92vw, 42vw"
+            loading="lazy"
+          />
+          <figcaption>{text.archiveDesign}</figcaption>
+        </figure>
+      </div>
+    </section>
+  ))}
+
+  <script type="application/json" data-archive-data set:html={safeJson(runtime)} />
+</div>
+
+<script>
+  import { installArchive } from '../client/archive';
+  installArchive();
+</script>

@@ -1,13 +1,13 @@
 # Fruitful Tools Resources · 多果數位
 
-[resources.fruitful-tools.com](https://resources.fruitful-tools.com/) is a public, bilingual directory for Bible study and prayer. The featured **先知列王圖解 / Prophets & Kings Chronicle** lets readers explore synchronized timelines and a relationship graph. The hosted **讀經計劃 / Bible Reading** app shows the 2026 weekday reading plan by week, month or year, with Lent meditations, a meditation guide and New Testament study resources. The hosted course notes **新約希臘文聖經的變遷 / Transmission of the Greek New Testament** explain the history of the Greek New Testament text in collapsible sections. [Prayer](https://prayer.fruitful-tools.com/) and [SIM Weekly Prayer](https://prayer.simtaiwan.org/) open on their own sites.
+[resources.fruitful-tools.com](https://resources.fruitful-tools.com/) is a public, bilingual directory for Bible study and prayer. The featured **先知列王圖解 / Prophets & Kings Chronicle** lets readers explore synchronized timelines and a relationship graph. The hosted **讀經計劃 / Bible Reading** app shows the 2026 weekday reading plan by week, month or year, with Lent meditations, a meditation guide and New Testament study resources, and keeps the 2025 calendars and designs at `/bible-reading/2025/`. The hosted course notes **新約希臘文聖經的變遷 / Transmission of the Greek New Testament** explain the history of the Greek New Testament text in collapsible sections. [Prayer](https://prayer.fruitful-tools.com/) and [SIM Weekly Prayer](https://prayer.simtaiwan.org/) open on their own sites.
 
 | Edition  | Directory | Chronicle        | Bible Reading        | Scribal Tradition        |
 | -------- | --------- | ---------------- | -------------------- | ------------------------ |
 | 繁體中文 | `/`       | `/chronicle/`    | `/bible-reading/`    | `/scribal-tradition/`    |
 | English  | `/en/`    | `/en/chronicle/` | `/en/bible-reading/` | `/en/scribal-tradition/` |
 
-Add `?view=graph` to a Chronicle URL for the relationship graph. Bible Reading accepts `?view=week`, `?view=month` or `?view=year` with an optional `date=YYYY-MM-DD`; its guide lives at `/bible-reading/meditation-guide/` and its study resources at `/bible-reading/books/`. Both editions work without signing in. The account link uses [Fruitful Login](https://login.fruitful-tools.com/) for sign-in, account management and sign-out.
+Add `?view=graph` to a Chronicle URL for the relationship graph. Bible Reading accepts `?view=week`, `?view=month` or `?view=year` with an optional `date=YYYY-MM-DD`; the 2025 page accepts `?view=month` or `?view=year`. Its guide lives at `/bible-reading/meditation-guide/` and its study resources at `/bible-reading/books/`. Both editions work without signing in. The account link uses [Fruitful Login](https://login.fruitful-tools.com/) for sign-in, account management and sign-out.
 
 ## Local development
 

@@ -1,5 +1,6 @@
 ---
 import type { ResourceProps as Props } from '../../lib/resource-pages';
+import ArchivePage from './components/ArchivePage.astro';
 import BookPage from './components/BookPage.astro';
 import BooksPage from './components/BooksPage.astro';
 import GuidePage from './components/GuidePage.astro';
@@ -45,6 +46,7 @@ const plan = planYear !== undefined ? planForYear(planYear) : undefined;
 
 <Shell {locale} {language} {homeHref} {heading} {section} {activeYear}>
   {plan?.kind === 'daily' && <PlanPage locale={locale} plan={plan} />}
+  {plan?.kind === 'archive' && <ArchivePage locale={locale} plan={plan} />}
   {section === 'guide' && <GuidePage {locale} />}
   {section === 'books' && !bookSlug && <BooksPage {locale} />}
   {bookSlug && <BookPage locale={locale} book={bookSlug} />}

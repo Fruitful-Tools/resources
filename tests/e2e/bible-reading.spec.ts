@@ -7,6 +7,34 @@ const editions = [
     alternate: '/en/bible-reading/',
     home: '/',
     yearTitle: '2026 讀經計劃',
+    archivePath: '/bible-reading/2025/',
+    archiveAlternate: '/en/bible-reading/2025/',
+    archiveTitle: '2025 讀經計劃',
+    archiveNote: '2025 年的月曆與設計圖為中文內容。',
+    archiveCreditsTerms: ['T. S. 艾略特', '艾米莉·狄金生', 'Murray A. Pura'],
+    archiveCalendar: '閱讀日曆',
+    archiveDesign: '設計',
+    archiveJanTitle: '一月 2025',
+    archiveFebTitle: '二月 2025',
+    archiveJuneTitle: '六月 2025',
+    archiveAltCalendar: '二月 2025 閱讀日曆',
+    archiveAltDesign: '二月 2025 設計圖',
+    monthViewLabel: '月',
+    yearViewLabel: '年',
+    monthCardNames: [
+      '一月',
+      '二月',
+      '三月',
+      '四月',
+      '五月',
+      '六月',
+      '七月',
+      '八月',
+      '九月',
+      '十月',
+      '十一月',
+      '十二月',
+    ],
     guide: '靈修指引',
     study: '研讀資源',
     close: '關閉',
@@ -53,6 +81,34 @@ const editions = [
     alternate: '/bible-reading/',
     home: '/en/',
     yearTitle: '2026 Reading Plan',
+    archivePath: '/en/bible-reading/2025/',
+    archiveAlternate: '/bible-reading/2025/',
+    archiveTitle: '2025 Reading Plan',
+    archiveNote: 'The 2025 calendar and design images are in Traditional Chinese.',
+    archiveCreditsTerms: ['T. S. Eliot', 'Emily Dickinson', 'Murray A. Pura'],
+    archiveCalendar: 'Reading Calendar',
+    archiveDesign: 'Design',
+    archiveJanTitle: 'January 2025',
+    archiveFebTitle: 'February 2025',
+    archiveJuneTitle: 'June 2025',
+    archiveAltCalendar: 'February 2025 reading calendar',
+    archiveAltDesign: 'February 2025 design',
+    monthViewLabel: 'Month',
+    yearViewLabel: 'Year',
+    monthCardNames: [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ],
     guide: 'Meditation Guide',
     study: 'Study Resources',
     close: 'Close',
@@ -340,11 +396,176 @@ for (const edition of editions) {
     await expect(page.locator('[data-period-prev]')).toBeVisible();
   });
 
+  test(`${edition.language} resolves the first week and week boundaries`, async ({ page }) => {
+    await page.clock.setFixedTime(outsidePlan);
+    await page.goto(edition.path + '?view=week&date=2025-12-29');
+    await expect(page).toHaveURL(edition.path + '?view=week&date=2025-12-29');
+    await expect(page.locator('section[data-view="week"]:visible')).toHaveAttribute(
+      'data-week-start',
+      '2025-12-29',
+    );
+    await expect(page.locator('[data-period-title]')).toHaveText(edition.firstWeekTitle);
+    await expect(page.locator('[data-period-prev]')).toBeHidden();
+    await expect(page.locator('[data-period-next]')).toBeVisible();
+
+    await page.goto(edition.path + '?view=week&date=2026-01-04');
+    await expect(page).toHaveURL(edition.path + '?view=week&date=2026-01-04');
+    await expect(page.locator('section[data-view="week"]:visible')).toHaveAttribute(
+      'data-week-start',
+      '2025-12-29',
+    );
+
+    await page.goto(edition.path + '?view=week&date=2026-01-05');
+    await expect(page.locator('section[data-view="week"]:visible')).toHaveAttribute(
+      'data-week-start',
+      '2026-01-05',
+    );
+    await page.locator('[data-period-prev]').click();
+    await expect(page).toHaveURL(edition.path + '?view=week&date=2025-12-29');
+    await expect(page.locator('section[data-view="week"]:visible')).toHaveAttribute(
+      'data-week-start',
+      '2025-12-29',
+    );
+    await expect(page.locator('[data-period-title]')).toHaveText(edition.firstWeekTitle);
+
+    await page.goto(edition.path + '?view=week&date=2024-12-29');
+    await expect(page).toHaveURL(edition.path + '?view=year');
+    await page.goto(edition.path + '?view=week&date=2027-01-04');
+    await expect(page).toHaveURL(edition.path + '?view=year');
+  });
+
+  test(`${edition.language} 2025 year view and month view`, async ({ page }) => {
+    await page.clock.setFixedTime(outsidePlan);
+    await page.goto(edition.archivePath);
+    await expect(page).toHaveURL(edition.archivePath + '?view=year');
+    await expect(page.locator('h1')).toHaveText(edition.archiveTitle);
+    await expect(page.locator('.bible-years a')).toHaveText([
+      edition.yearTitle,
+      edition.archiveTitle,
+    ]);
+    await expect(page.locator('.bible-years a[aria-current="page"]')).toHaveText(
+      edition.archiveTitle,
+    );
+    await expect(page.locator('.bible-years a').first()).toHaveAttribute('href', edition.path);
+    await expect(page.locator('.bible-years a').last()).toHaveAttribute(
+      'href',
+      edition.archivePath,
+    );
+    await expect(page.locator('[data-controls]')).toBeVisible();
+    await expect(page.locator('[data-view-link]')).toHaveText([
+      edition.monthViewLabel,
+      edition.yearViewLabel,
+    ]);
+    await expect(page.locator('[data-view-link="year"]')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('[data-period-title]')).toHaveText('2025');
+    await expect(page.locator('[data-period-prev]')).toBeHidden();
+    await expect(page.locator('[data-period-next]')).toBeHidden();
+    await expect(page.locator('[data-jump-today]')).toBeHidden();
+    await expect(page.locator('.bible-archive-note')).toHaveText(edition.archiveNote);
+    const cards = page.locator('.bible-archive-card');
+    await expect(cards).toHaveCount(12);
+    await expect(cards.locator('.bible-archive-card-name')).toHaveText(edition.monthCardNames);
+    await expect(cards.first().locator('img')).toHaveAttribute('alt', '');
+    await expect(cards.first().locator('img')).toHaveAttribute(
+      'src',
+      /\/_astro\/design-01\.[^/]+\.webp$/,
+    );
+    const credits = page.locator('.bible-credits');
+    await expect(credits).toBeVisible();
+    for (const term of edition.archiveCreditsTerms) {
+      await expect(credits).toContainText(term);
+    }
+
+    await page.locator('[data-month-card="2025-02"]').click();
+    await expect(page).toHaveURL(edition.archivePath + '?view=month&date=2025-02-01');
+    await expect(page.locator('section[data-view="month"]:visible')).toHaveAttribute(
+      'data-month',
+      '2025-02',
+    );
+    await expect(page.locator('[data-period-title]')).toHaveText(edition.archiveFebTitle);
+    await expect(page.locator('[data-view-link="month"]')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('[data-view-link="year"]')).toHaveAttribute('href', '?view=year');
+    const figures = page.locator('section[data-view="month"]:visible figure');
+    await expect(figures).toHaveCount(2);
+    await expect(figures.locator('figcaption')).toHaveText([
+      edition.archiveCalendar,
+      edition.archiveDesign,
+    ]);
+    const calendar = figures.nth(0).locator('img');
+    const design = figures.nth(1).locator('img');
+    await expect(calendar).toHaveAttribute('alt', edition.archiveAltCalendar);
+    await expect(design).toHaveAttribute('alt', edition.archiveAltDesign);
+    await expect(calendar).toHaveAttribute('src', /\/_astro\/calendar-02\.[^/]+\.webp$/);
+    await expect(design).toHaveAttribute('src', /\/_astro\/design-02\.[^/]+\.webp$/);
+    await expect
+      .poll(() =>
+        calendar.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+      )
+      .toBe(true);
+    await expect
+      .poll(() => design.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+      .toBe(true);
+
+    await page.locator('[data-period-prev]').click();
+    await expect(page).toHaveURL(edition.archivePath + '?view=month&date=2025-01-01');
+    await expect(page.locator('[data-period-title]')).toHaveText(edition.archiveJanTitle);
+    await expect(page.locator('[data-period-prev]')).toBeHidden();
+    await page.goBack();
+    await expect(page).toHaveURL(edition.archivePath + '?view=month&date=2025-02-01');
+    await expect(page.locator('[data-period-title]')).toHaveText(edition.archiveFebTitle);
+    await page.locator('[data-view-link="year"]').click();
+    await expect(page).toHaveURL(edition.archivePath + '?view=year');
+    await expect(page.locator('section[data-view="year"]')).toBeVisible();
+    await expect(page.locator('section[data-view="month"]:visible')).toHaveCount(0);
+
+    await page.locator('.bible-years a').first().click();
+    await expect(page).toHaveURL(edition.path + '?view=year');
+    await expect(page.locator('h1')).toHaveText(edition.yearTitle);
+  });
+
+  test(`${edition.language} 2025 archive resolves months and Today inside the year`, async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(outsidePlan);
+    await page.goto(edition.archivePath + '?view=week&date=2025-03-01');
+    await expect(page).toHaveURL(edition.archivePath + '?view=year');
+    await page.goto(edition.archivePath + '?view=month&date=2026-01-01');
+    await expect(page).toHaveURL(edition.archivePath + '?view=year');
+    await page.goto(edition.archivePath + '?view=month');
+    await expect(page).toHaveURL(edition.archivePath + '?view=month&date=2025-01-01');
+    await expect(page.locator('[data-period-title]')).toHaveText(edition.archiveJanTitle);
+    await expect(page.locator('[data-period-prev]')).toBeHidden();
+    await expect(page.locator('[data-period-next]')).toBeVisible();
+    await page.goto(edition.archivePath + '?view=month&date=2025-12-01');
+    await expect(page.locator('[data-period-next]')).toBeHidden();
+    await expect(page.locator('[data-period-prev]')).toBeVisible();
+
+    await page.clock.setFixedTime(new Date('2025-06-15T12:00:00'));
+    await page.goto(edition.archivePath);
+    await expect(page).toHaveURL(edition.archivePath + '?view=year');
+    const today = page.locator('[data-jump-today]');
+    await expect(today).toBeVisible();
+    await expect(today).toHaveAttribute('href', '?view=month&date=2025-06-01');
+    await today.click();
+    await expect(page).toHaveURL(edition.archivePath + '?view=month&date=2025-06-01');
+    await expect(page.locator('[data-period-title]')).toHaveText(edition.archiveJuneTitle);
+    await page.goto(edition.archivePath + '?view=month');
+    await expect(page).toHaveURL(edition.archivePath + '?view=month&date=2025-06-01');
+  });
+
   test(`${edition.language} header, guide dialogs and directory return`, async ({ page }) => {
     await page.clock.setFixedTime(outsidePlan);
     await page.goto(edition.path);
-    await expect(page.locator('.bible-years a')).toHaveText([edition.yearTitle]);
-    await expect(page.locator('.bible-years a')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.bible-years a')).toHaveText([
+      edition.yearTitle,
+      edition.archiveTitle,
+    ]);
+    await expect(page.locator('.bible-years a[aria-current="page"]')).toHaveText(edition.yearTitle);
+    await expect(page.locator('.bible-years a').first()).toHaveAttribute('href', edition.path);
+    await expect(page.locator('.bible-years a').last()).toHaveAttribute(
+      'href',
+      edition.archivePath,
+    );
     await expect(page.locator('.bible-sections a')).toHaveText([edition.guide, edition.study]);
 
     await page.locator('.bible-sections a', { hasText: edition.guide }).click();
@@ -457,6 +678,19 @@ test('language switch keeps the current plan view query', async ({ page, baseURL
     '2026-02',
   );
   await expect(page.locator('[data-period-title]')).toHaveText('February 2026');
+
+  await page.goto('/bible-reading/2025/?view=month&date=2025-02-01');
+  await expect(alternate).toHaveAttribute(
+    'href',
+    new URL('/en/bible-reading/2025/?view=month&date=2025-02-01', baseURL).href,
+  );
+  await alternate.click();
+  await expect(page).toHaveURL('/en/bible-reading/2025/?view=month&date=2025-02-01');
+  await expect(page.locator('section[data-view="month"]:visible')).toHaveAttribute(
+    'data-month',
+    '2025-02',
+  );
+  await expect(page.locator('[data-period-title]')).toHaveText('February 2025');
 });
 
 test('fits a 320px viewport across plan, guide and book pages', async ({ page }, testInfo) => {
@@ -468,6 +702,10 @@ test('fits a 320px viewport across plan, guide and book pages', async ({ page },
     '/bible-reading/?view=month&date=2026-02-01',
     '/bible-reading/?view=week&date=2026-03-04',
     '/en/bible-reading/?view=week&date=2026-03-04',
+    '/bible-reading/2025/',
+    '/en/bible-reading/2025/',
+    '/bible-reading/2025/?view=month&date=2025-02-01',
+    '/en/bible-reading/2025/?view=month&date=2025-02-01',
     '/bible-reading/meditation-guide/',
     '/bible-reading/books/matthew/',
     '/en/bible-reading/books/matthew/',
@@ -484,6 +722,10 @@ test('fits a 320px viewport across plan, guide and book pages', async ({ page },
   await page.screenshot({ path: testInfo.outputPath('mobile-week.png'), fullPage: true });
   await page.goto('/en/bible-reading/?view=month&date=2026-02-01');
   await page.screenshot({ path: testInfo.outputPath('mobile-month-en.png'), fullPage: true });
+  await page.goto('/bible-reading/2025/?view=month&date=2025-02-01');
+  await page.screenshot({ path: testInfo.outputPath('mobile-2025-month.png'), fullPage: true });
+  await page.goto('/en/bible-reading/2025/');
+  await page.screenshot({ path: testInfo.outputPath('mobile-2025-year-en.png'), fullPage: true });
 });
 
 test.describe('without JavaScript', () => {
@@ -510,6 +752,17 @@ test.describe('without JavaScript', () => {
       await page.locator('.bible-sections a', { hasText: edition.study }).click();
       await expect(page).toHaveURL(edition.path + 'books/');
       await expect(page.locator('.bible-book-card')).toHaveCount(27);
+    });
+
+    test(`${edition.language} keeps the 2025 year view readable`, async ({ page }) => {
+      await page.goto(edition.archivePath);
+      await expect(page.locator('h1')).toHaveText(edition.archiveTitle);
+      await expect(page.locator('section[data-view="year"]')).toBeVisible();
+      await expect(page.locator('.bible-archive-card')).toHaveCount(12);
+      await expect(page.locator('.bible-archive-note')).toBeVisible();
+      await expect(page.locator('.bible-credits')).toBeVisible();
+      await expect(page.locator('[data-controls]')).toBeHidden();
+      await expect(page.locator('section[data-view="month"]:visible')).toHaveCount(0);
     });
   }
 });

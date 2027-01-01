@@ -25,6 +25,16 @@
     "mime": "text/html"
   },
   {
+    "path": "/bible-reading/2025/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/en/bible-reading/2025/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
     "path": "/bible-reading/meditation-guide/",
     "status": 200,
     "mime": "text/html"

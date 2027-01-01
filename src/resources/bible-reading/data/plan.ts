@@ -1,3 +1,4 @@
+import type { ImageMetadata } from 'astro';
 import type { BookSlug } from './books';
 
 export interface ReadingEntry {
@@ -33,7 +34,20 @@ export interface DailyPlan {
   lentWeeks: LentWeek[];
 }
 
-export type YearPlan = DailyPlan;
+export interface ArchiveMonth {
+  monthIndex: number;
+  key: string;
+  calendar: ImageMetadata;
+  design: ImageMetadata;
+}
+
+export interface ArchivePlan {
+  kind: 'archive';
+  year: number;
+  months: ArchiveMonth[];
+}
+
+export type YearPlan = DailyPlan | ArchivePlan;
 
 export function lentText(week: LentWeek, locale: 'zh-TW' | 'en') {
   return locale === 'zh-TW'

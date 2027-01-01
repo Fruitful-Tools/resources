@@ -1,30 +1,10 @@
 import type { RuntimePlanData, ViewName } from '../data/plan-view';
+import { parseDate, toDateStr } from './dates';
 import { installDialogBehaviors } from './dialogs';
 
 interface State {
   view: ViewName;
   date: string | null;
-}
-
-function pad2(value: number): string {
-  return String(value).padStart(2, '0');
-}
-
-function toDateStr(date: Date): string {
-  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
-}
-
-function parseDate(value: string): Date | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return null;
-  const year = Number(match[1]);
-  const month = Number(match[2]);
-  const day = Number(match[3]);
-  const date = new Date(year, month - 1, day);
-  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
-    return null;
-  }
-  return date;
 }
 
 function weekStartOf(dateStr: string): string {
@@ -58,6 +38,15 @@ export function installPlan() {
     return value >= data.firstDate && value <= data.lastDate;
   }
 
+  function inWeeks(value: string): boolean {
+    if (parseDate(value) === null) return false;
+    const firstWeek = data.weeks[0]?.start;
+    const lastWeek = data.weeks[data.weeks.length - 1]?.start;
+    if (!firstWeek || !lastWeek) return false;
+    const start = weekStartOf(value);
+    return start >= firstWeek && start <= lastWeek;
+  }
+
   function defaultState(): State {
     if (todayInYear && views.includes('week')) return { view: 'week', date: todayStr };
     return { view: 'year', date: null };
@@ -69,8 +58,10 @@ export function installPlan() {
     if (requested && (views as string[]).includes(requested)) {
       const view = requested as ViewName;
       if (view === 'year') return { view: 'year', date: null };
-      if (requestedDate)
-        return inPlan(requestedDate) ? { view, date: requestedDate } : defaultState();
+      if (requestedDate) {
+        const valid = view === 'week' ? inWeeks(requestedDate) : inPlan(requestedDate);
+        return valid ? { view, date: requestedDate } : defaultState();
+      }
       return { view, date: todayInYear ? todayStr : data.firstDate };
     }
     return defaultState();
