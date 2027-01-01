@@ -6,7 +6,14 @@ import { creed } from '../../src/content/creed';
 import { SITE_ORIGIN, LOCALES, SITE_TAGLINE } from '../../src/lib/site';
 
 const external = ['https://prayer.fruitful-tools.com/', 'https://prayer.simtaiwan.org/'];
-const routes = ['/', '/en/', '/chronicle/', '/en/chronicle/'];
+const routes = [
+  '/',
+  '/en/',
+  '/chronicle/',
+  '/en/chronicle/',
+  '/scribal-tradition/',
+  '/en/scribal-tradition/',
+];
 
 function checkIcons(document: Document) {
   const icons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]');
@@ -32,7 +39,12 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     const html = await response.text();
     const { document } = new JSDOM(html).window;
     const locale = path.startsWith('/en/') ? 'en' : 'zh-TW';
-    const base = path.includes('chronicle') ? '/chronicle/' : '/';
+    const resource = path.includes('chronicle')
+      ? 'chronicle'
+      : path.includes('scribal-tradition')
+        ? 'scribal-tradition'
+        : undefined;
+    const base = resource ? `/${resource}/` : '/';
     checkIcons(document);
     expect(document.querySelector('html')?.getAttribute('lang')).toBe(locale);
     expect(document.querySelectorAll('h1')).toHaveLength(1);
@@ -49,7 +61,7 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
       document.title,
     );
-    const folder = base === '/' ? '' : '/assets/chronicle';
+    const folder = resource === 'chronicle' ? '/assets/chronicle' : '';
     const preview = SITE_ORIGIN + folder + (locale === 'en' ? '/og-image-en.png' : '/og-image.png');
     expect(document.querySelector('[property="og:image"]')?.getAttribute('content')).toBe(preview);
     expect(document.querySelector('[property="og:image:width"]')?.getAttribute('content')).toBe(
@@ -88,12 +100,14 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
       });
       expect(graph[2].itemListElement.map((item: { url: string }) => item.url)).toEqual([
         SITE_ORIGIN + path + 'chronicle/',
-        ...external,
+        external[0],
+        SITE_ORIGIN + path + 'scribal-tradition/',
+        external[1],
       ]);
       expect(
         Array.from(document.querySelectorAll('#apostles-creed-content p'), (p) => p.textContent),
       ).toEqual([...creed[locale]]);
-    } else {
+    } else if (resource === 'chronicle') {
       expect(json[0]).toMatchObject({
         '@type': 'WebApplication',
         url: SITE_ORIGIN + path,
@@ -102,6 +116,16 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
       expect(json[0].name).toBe(locale === 'en' ? 'Prophets & Kings Chronicle' : '先知列王圖解');
       expect(document.querySelectorAll('.timeline-bar')).toHaveLength(86);
       expect(document.querySelectorAll('#record-solomon')).toHaveLength(1);
+    } else {
+      expect(json[0]).toMatchObject({
+        '@type': 'CreativeWork',
+        url: SITE_ORIGIN + path,
+        inLanguage: locale,
+      });
+      expect(json[0].name).toBe(
+        locale === 'en' ? 'Transmission of the Greek New Testament' : '新約希臘文聖經的變遷',
+      );
+      expect(document.querySelectorAll('details.notes-detail')).toHaveLength(13);
     }
   }
   const checks = JSON.parse(readFileSync('checks.json', 'utf8')) as Array<{
@@ -121,7 +145,13 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     routes.map((path) => SITE_ORIGIN + path).sort(),
   );
   const llms = await (await request.get('/llms.txt')).text();
-  for (const url of [SITE_ORIGIN + '/chronicle/', SITE_ORIGIN + '/en/chronicle/', ...external])
+  for (const url of [
+    SITE_ORIGIN + '/chronicle/',
+    SITE_ORIGIN + '/en/chronicle/',
+    SITE_ORIGIN + '/scribal-tradition/',
+    SITE_ORIGIN + '/en/scribal-tradition/',
+    ...external,
+  ])
     expect(llms).toContain(url);
   expect(await (await request.get('/robots.txt')).text()).toContain(
     'Sitemap: ' + SITE_ORIGIN + '/sitemap.xml',
@@ -135,6 +165,7 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     '/word-counter/',
     '/deep/missing?q=1',
     '/chronicle/missing/',
+    '/scribal-tradition/missing/',
   ]) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status(), path).toBe(404);
@@ -219,16 +250,27 @@ test.describe('without JavaScript', () => {
       await page.locator('a[href="#tools-section"]').click();
       await expect(page.locator('#tools-section')).toBeInViewport();
       const cards = page.locator('#tools-section a');
-      await expect(cards).toHaveCount(3);
+      await expect(cards).toHaveCount(4);
       await expect(cards.locator('h2')).toHaveText(
         zh
-          ? ['先知列王圖解', '禱告', 'SIM每週為萬國禱告']
-          : ['Prophets & Kings Chronicle', 'Prayer', 'SIM Weekly Prayer'],
+          ? ['先知列王圖解', '禱告', '新約希臘文聖經的變遷', 'SIM每週為萬國禱告']
+          : [
+              'Prophets & Kings Chronicle',
+              'Prayer',
+              'Transmission of the Greek New Testament',
+              'SIM Weekly Prayer',
+            ],
       );
       await expect(cards.first()).toHaveClass(/featured/);
       await expect(cards.first()).toHaveAttribute('href', home + 'chronicle/');
-      for (const [index, href] of external.entries()) {
-        const card = cards.nth(index + 1);
+      await expect(cards.nth(2)).toHaveAttribute('href', home + 'scribal-tradition/');
+      await expect(cards.nth(2)).not.toHaveAttribute('target', '_blank');
+      const externalCards: Array<[number, string]> = [
+        [1, external[0]],
+        [3, external[1]],
+      ];
+      for (const [index, href] of externalCards) {
+        const card = cards.nth(index);
         await expect(card).toHaveAttribute('href', href);
         await expect(card).toHaveAttribute('target', '_blank');
         await expect(card).toHaveAttribute('rel', 'noopener noreferrer');
@@ -288,6 +330,8 @@ for (const path of [
   '/en/chronicle/',
   '/chronicle/?view=graph',
   '/en/chronicle/?view=graph',
+  '/scribal-tradition/',
+  '/en/scribal-tradition/',
 ]) {
   test(
     'checks layout, initial requests and accessibility at ' + path,

@@ -6,4 +6,6 @@ Fruitful Tools / 多果數位 retains its branding. Permission to reuse the code
 
 Chronicle includes the approved timeline records, embedded historical descriptions and references, graph data and translations. These materials are reproduced here for the reader. Check with the respective rights holders before redistributing them. The artwork in the directory and Chronicle previews has the open-access terms listed in the notices.
 
+The Scribal Tradition course notes, titled 新約希臘文聖經的變遷, are migrated from [Fruitful-Tools/biblical-transcript-app](https://github.com/Fruitful-Tools/biblical-transcript-app). The source credits author 蟻安廷 and 台灣聖經公會. The English edition is a translation of the same notes. Check with the rights holders before redistributing this material.
+
 Prayer, SIM Weekly Prayer and Fruitful Login are independent services. Each service's terms apply on its own site.

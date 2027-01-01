@@ -15,6 +15,16 @@
     "mime": "text/html"
   },
   {
+    "path": "/scribal-tradition/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/en/scribal-tradition/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
     "path": "/robots.txt",
     "status": 200,
     "mime": "text/plain"

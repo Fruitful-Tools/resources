@@ -1,0 +1,12 @@
+schema_version: 1
+id: scribal-tradition
+type: document
+layout: standalone
+status: published
+locales:
+  zh-TW:
+    title: 新約希臘文聖經的變遷
+    description: 探索新約希臘文聖經抄本的迷人歷史及其對現代聖經譯本的影響。了解抄本獵人、古代抄本，以及聖經文本數世紀來的演變。從昔中多夫的西奈山發現，到崔家磊在梵蒂岡的研究，揭開你手中聖經背後的故事。
+  en:
+    title: Transmission of the Greek New Testament
+    description: Explore the story behind the Bible in your hands, from the manuscript hunters and ancient codices to the modern translations they shaped.

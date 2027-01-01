@@ -1,0 +1,175 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import { messages } from '../../lib/messages';
+import type { ResourceProps as Props } from '../../lib/resource-pages';
+import { content } from './content';
+import './notes.css';
+
+const { locale, homeHref } = Astro.props;
+const copy = content[locale];
+const directory = homeHref + '#tools-section';
+---
+
+<div class="notes">
+  <header class="notes-header">
+    <p class="notes-subtitle">{copy.subtitle}</p>
+    <p class="notes-byline">
+      <span class="notes-author">{copy.author}</span>
+      <time datetime={copy.date}>{copy.dateLabel}</time>
+    </p>
+  </header>
+
+  <section class="notes-intro" aria-labelledby="notes-intro-heading">
+    <h2 id="notes-intro-heading">{copy.intro.heading}</h2>
+    <blockquote class="notes-quote-block">{copy.intro.quote}</blockquote>
+  </section>
+
+  {copy.sections.map((section, index) => (
+    <section class="notes-section" id={section.id} aria-labelledby={section.id + '-heading'}>
+      <h2 id={section.id + '-heading'}>
+        <span class="notes-number" aria-hidden="true">
+          {index + 1}
+        </span>
+        {section.title}
+      </h2>
+      {section.items.map((item) =>
+        item.kind === 'bullet' ? (
+          <p class="notes-bullet">{item.text}</p>
+        ) : (
+          <details class="notes-detail">
+            <summary>
+              <ChevronRight class="notes-chevron" size={18} aria-hidden="true" />
+              <span>{item.detail.title}</span>
+            </summary>
+            <div class="notes-detail-body">
+              {item.detail.groups.map((group) => (
+                <section class="notes-group">
+                  <h3>{group.title}</h3>
+                  {group.blocks.map((block) => (
+                    <>
+                      {block.kind === 'paragraph' && (
+                        <p class="notes-paragraph">
+                          {block.text}
+                          {block.link && (
+                            <>
+                              {' '}
+                              <a href={block.link.href} target="_blank" rel="noopener noreferrer">
+                                {block.link.label}
+                              </a>
+                              <span class="notes-visually-hidden">{messages[locale].newTab}</span>
+                            </>
+                          )}
+                        </p>
+                      )}
+                      {block.kind === 'facts' && (
+                        <div class="notes-facts">
+                          <dl>
+                            {block.items.map((fact) => (
+                              <div class="notes-fact">
+                                <dt>{fact.label}</dt>
+                                <dd>
+                                  {fact.detail && <span>{fact.detail}</span>}
+                                  {fact.quote && (
+                                    <blockquote class="notes-quote">
+                                      <p>{fact.quote.text}</p>
+                                      {fact.quote.source && <cite>{fact.quote.source}</cite>}
+                                    </blockquote>
+                                  )}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
+                          {block.credit && <p class="notes-credit">{block.credit}</p>}
+                        </div>
+                      )}
+                      {block.kind === 'list' && (
+                        <ul class="notes-list">
+                          {block.items.map((entry) =>
+                            typeof entry === 'string' ? (
+                              <li>{entry}</li>
+                            ) : (
+                              <li>
+                                <strong>{entry.title}</strong>
+                                <ul class="notes-sublist">
+                                  {entry.lines.map((line) => (
+                                    <li>{line}</li>
+                                  ))}
+                                </ul>
+                              </li>
+                            ),
+                          )}
+                        </ul>
+                      )}
+                      {block.kind === 'cards' && (
+                        <div class="notes-cards">
+                          {block.items.map((card) => (
+                            <section class="notes-card">
+                              <h4>{card.title}</h4>
+                              <ul>
+                                {card.items.map((line) => (
+                                  <li>{line}</li>
+                                ))}
+                              </ul>
+                            </section>
+                          ))}
+                        </div>
+                      )}
+                      {block.kind === 'callout' && (
+                        <aside class="notes-callout">
+                          {block.title && <h4>{block.title}</h4>}
+                          {block.paragraphs?.map((text) => (
+                            <p>{text}</p>
+                          ))}
+                          {block.items && (
+                            <ul class="notes-list">
+                              {block.items.map((entry) =>
+                                typeof entry === 'string' ? (
+                                  <li>{entry}</li>
+                                ) : (
+                                  <li>
+                                    <strong>{entry.title}</strong>
+                                    <ul class="notes-sublist">
+                                      {entry.lines.map((line) => (
+                                        <li>{line}</li>
+                                      ))}
+                                    </ul>
+                                  </li>
+                                ),
+                              )}
+                            </ul>
+                          )}
+                          {block.link && (
+                            <p class="notes-link">
+                              <a href={block.link.href} target="_blank" rel="noopener noreferrer">
+                                {block.link.label}
+                              </a>
+                              <span class="notes-visually-hidden">{messages[locale].newTab}</span>
+                            </p>
+                          )}
+                        </aside>
+                      )}
+                    </>
+                  ))}
+                </section>
+              ))}
+            </div>
+          </details>
+        ),
+      )}
+      <p class="notes-scholar">{section.scholar}</p>
+    </section>
+  ))}
+
+  <section class="notes-conclusion" aria-labelledby="notes-conclusion-heading">
+    <h2 id="notes-conclusion-heading">{copy.conclusion.heading}</h2>
+    <blockquote class="notes-quote-block">{copy.conclusion.quote}</blockquote>
+  </section>
+
+  <p class="notes-return">
+    <a class="notes-back" href={directory}>
+      <ArrowLeft size={16} aria-hidden="true" />
+      {copy.back}
+    </a>
+  </p>
+</div>
