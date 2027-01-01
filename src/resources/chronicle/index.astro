@@ -8,6 +8,7 @@ import './chronicle.css';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Scroll from '@lucide/astro/icons/scroll';
 import Network from '@lucide/astro/icons/network';
+import Mark from '../../../brand/mark.svg';
 import Menu from '@lucide/astro/icons/menu';
 import ReaderControls from '../../components/ReaderControls.astro';
 import { messages } from '../../lib/messages';
@@ -31,7 +32,7 @@ const directory = homeHref + '#tools-section';
     <div class="sheet">
       <a href={directory} aria-label={back} title={back} class="directory">
         <ArrowLeft size={16} aria-hidden="true" />
-        <Scroll size={23} aria-hidden="true" />
+        <Mark width={29} height={29} aria-hidden="true" />
       </a>
       <div class="heading">
         <h1>{copy['header.title']}</h1>

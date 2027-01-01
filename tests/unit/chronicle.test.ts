@@ -17,8 +17,6 @@ it.each([
   [dataPath + 'timelineData.ts', 'efceb13a942ff3f071907553d048a815e0edcd53'],
   [dataPath + 'graphData.ts', 'b90d79f81a14bd77346ab7d35749c75e1495d2f0'],
   [dataPath + 'bible_graph_data_final.json', 'a76fd8d20471df576b2b3453d62d81ca465db06a'],
-  ['public/assets/chronicle/favicon.svg', '662afb40f7f480a7eaaeb50a3871a8a666a9398d'],
-  ['public/assets/chronicle/og-image.png', 'b399d03486b243c7dd43414536e696bb11501605'],
 ])('preserves %s byte for byte', (file, expected) => {
   const bytes = readFileSync(file);
   const blob = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');

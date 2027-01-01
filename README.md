@@ -26,6 +26,7 @@ Open [localhost:4321](http://localhost:4321/). Run `npm run validate` before com
 Astro builds static HTML from [resource manifests](src/resources). The directory and timeline render without waiting for React. The graph loads on demand. The existing GitHub Actions workflow validates pull requests and publishes merged changes on `main` to Cloudflare Workers Static Assets.
 
 - [Architecture and session behavior](docs/architecture.md)
+- [Visual identity, brand kit and design skills](docs/brand.md)
 - [Development and dependencies](docs/development.md)
 - [Adding a hosted resource or external link](docs/adding-a-resource.md)
 - [Tests, Chronicle data verification and review](docs/testing.md)

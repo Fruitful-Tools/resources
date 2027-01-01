@@ -4,6 +4,6 @@ The [MIT license](LICENSE) covers the site's implementation, build configuration
 
 Fruitful Tools / 多果數位 retains its branding. Permission to reuse the code does not extend to the name, logo, favicon, social preview images, copy, translations or the text of the Apostles’ Creed presented here.
 
-Chronicle includes the approved timeline records, embedded historical descriptions and references, graph data, translations and original app artwork. These materials are reproduced here for the reader. Check with the respective rights holders before redistributing them. The separate directory cover image has the open-access terms listed in the notices.
+Chronicle includes the approved timeline records, embedded historical descriptions and references, graph data and translations. These materials are reproduced here for the reader. Check with the respective rights holders before redistributing them. The artwork in the directory and Chronicle previews has the open-access terms listed in the notices.
 
 Prayer, SIM Weekly Prayer and Fruitful Login are independent services. Each service's terms apply on its own site.

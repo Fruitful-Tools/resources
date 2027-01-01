@@ -1,0 +1,19 @@
+/* The site and the brand exporter share these swatches. */
+:root {
+  --ft-forest: #0c4938;
+  --ft-citrus: #f2a91e;
+  --ft-leaf: #457257;
+  --ft-sage: #dde9d8;
+  --ft-paper: #fcfaf2;
+  --ft-ink: #1b382f;
+  --ft-muted: #4c6258;
+  --ft-line: #d1dbcc;
+  --ft-linen: #f3ead8;
+  --ft-bark: #583c24;
+  --ft-white: #ffffff;
+  --ft-display: 'Fraunces Variable', 'Fruitful Serif', var(--chinese-fonts), Georgia, serif;
+  --ft-body: 'Inter Variable', var(--chinese-fonts), system-ui, sans-serif;
+  --ft-radius: 1.25rem;
+  --ft-gutter: clamp(1rem, 4vw, 3rem);
+  --ft-measure: 68rem;
+}

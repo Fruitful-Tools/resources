@@ -1,12 +1,27 @@
 import { globSync, readFileSync } from 'node:fs';
 import { create } from 'fontkitten';
 import { expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { SITE_TAGLINE } from '../../src/lib/site';
 
 function glyphs(name: string) {
   const font = create(readFileSync('src/styles/fonts/' + name + '.woff2'));
   if (!('characterSet' in font)) throw new Error('Expected one font in ' + name);
   return new Set(font.characterSet.map((point) => String.fromCodePoint(point)));
 }
+
+it('covers the Chinese masthead and card titles in the display face', () => {
+  const titles = globSync('src/resources/*/resource.yaml').map(
+    (file) => parse(readFileSync(file, 'utf8')).locales['zh-TW']?.title ?? '',
+  );
+  const display = glyphs('display');
+  const text = SITE_TAGLINE['zh-TW'] + titles.join('');
+  const glyphsNeeded = text.match(/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/gu) ?? [];
+  expect(
+    glyphsNeeded.filter((c) => !display.has(c)),
+    'Refresh with npm run fonts:subset',
+  ).toEqual([]);
+});
 
 it('supports readers without installed Chinese or emoji fonts', () => {
   const ui = glyphs('interface');

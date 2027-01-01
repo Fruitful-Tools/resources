@@ -35,7 +35,7 @@ body:has(.chronicle) {
     1rem/1.45 'Crimson Text',
     Georgia,
     var(--fallback);
-  background: radial-gradient(ellipse at top, #f2ede3, transparent 65%);
+  background: #ebe4d6;
   -webkit-text-size-adjust: 100%;
 }
 .chronicle *,
@@ -103,17 +103,8 @@ body:has(.chronicle) {
   margin: auto;
 }
 .chronicle .parchment {
-  background: linear-gradient(
-    135deg,
-    var(--paper),
-    #ece6d9 25%,
-    #e7ded4 50%,
-    #ece6d9 75%,
-    var(--paper)
-  );
-  box-shadow:
-    inset 0 0 60px #a98a6824,
-    0 2px 8px #48341f26;
+  background: var(--paper);
+  box-shadow: 0 2px 5px #48341f14;
 }
 .chronicle .banner {
   position: sticky;
@@ -316,11 +307,8 @@ body:has(.chronicle) {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
-  background: linear-gradient(#e6dccb, var(--paper) 3%, var(--paper) 97%, #e6dccb);
-  box-shadow:
-    inset 0 2px 4px #98765115,
-    inset 0 -2px 4px #98765115,
-    0 4px 12px #60472c29;
+  background: var(--paper);
+  box-shadow: 0 3px 6px #48341f12;
 }
 .chronicle .roll-header {
   position: relative;
@@ -380,14 +368,6 @@ body:has(.chronicle) {
 }
 
 .chronicle .timeline-track {
-  --edge: clamp(1.8rem, 4vw, 3.5rem);
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black var(--edge),
-    black calc(100% - var(--edge)),
-    transparent
-  );
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-inline: contain;
@@ -396,16 +376,10 @@ body:has(.chronicle) {
   cursor: grab;
   user-select: none;
   padding: 0 1.5rem 1rem;
-  box-shadow:
-    inset 11px 0 11px -9px #a17f4d8a,
-    inset -11px 0 11px -9px #a17f4d8a;
+  border-inline: 2px solid var(--soft-line);
 }
 .chronicle .timeline-track:active {
   cursor: grabbing;
-}
-.chronicle .timeline-track:focus-within,
-.chronicle .roll:has(.scroll-actions button:disabled) .timeline-track {
-  mask-image: none;
 }
 .chronicle .timeline-content {
   position: relative;

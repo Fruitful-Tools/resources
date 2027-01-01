@@ -8,7 +8,7 @@ import {
 } from './catalog';
 import { messages } from './messages';
 import { localeSwitchLink, type LocaleSwitchLink } from './navigation';
-import { defaultOgImage } from './og-image';
+import { socialImage } from './og-image';
 import { getCoverImage, loadCatalog } from './registry';
 import { buildSeo, pageTitle, type Seo } from './seo';
 import type { Locale } from './site';
@@ -55,7 +55,6 @@ export interface ResolvedResourcePage {
   canonicalPath: string;
   alternates: Partial<Record<Locale, string>>;
   seo: Seo;
-  favicon?: string;
   cover?: ImageMetadata;
   coverAlt?: string;
   crumbs: ResourceCrumb[];
@@ -84,8 +83,7 @@ export async function resolveResourcePage(
   const isNested = clean !== '';
   const assetDir = `/assets/${resource.id}`;
   const publicDir = process.env.ASTRO_PUBLIC_DIR ?? './public';
-  const hasImage = existsSync(`${publicDir}${assetDir}/og-image.png`);
-  const hasIcon = existsSync(`${publicDir}${assetDir}/favicon.svg`);
+  const preview = socialImage(locale, assetDir, meta.title);
   const cover = getCoverImage(resource.id);
   const coverAlt = cover ? messages[locale].coverAlt(meta.title) : undefined;
   const seo = buildSeo({
@@ -95,8 +93,8 @@ export async function resolveResourcePage(
     canonicalPath,
     alternates,
     type: isNested ? 'article' : 'website',
-    image: hasImage
-      ? { path: `${assetDir}/og-image.png`, alt: meta.title }
+    image: existsSync(publicDir + preview.path)
+      ? preview
       : cover
         ? {
             path: cover.src,
@@ -104,7 +102,7 @@ export async function resolveResourcePage(
             width: cover.width,
             height: cover.height,
           }
-        : defaultOgImage(locale),
+        : socialImage(locale),
     jsonLd: resourceJsonLd({
       locale,
       name: meta.title,
@@ -163,7 +161,6 @@ export async function resolveResourcePage(
     canonicalPath,
     alternates,
     seo,
-    favicon: hasIcon ? `${assetDir}/favicon.svg` : undefined,
     ...(cover ? { cover, coverAlt } : {}),
     crumbs,
     subnav,

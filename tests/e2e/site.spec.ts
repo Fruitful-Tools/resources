@@ -8,6 +8,21 @@ import { SITE_ORIGIN, LOCALES, SITE_TAGLINE } from '../../src/lib/site';
 const external = ['https://prayer.fruitful-tools.com/', 'https://prayer.simtaiwan.org/'];
 const routes = ['/', '/en/', '/chronicle/', '/en/chronicle/'];
 
+function checkIcons(document: Document) {
+  const icons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]');
+  expect(Array.from(icons, (icon) => [icon.href, icon.type, icon.getAttribute('sizes')])).toEqual([
+    ['/favicon.ico', 'image/vnd.microsoft.icon', '16x16 32x32 48x48'],
+    ['/favicon.svg', 'image/svg+xml', 'any'],
+  ]);
+  expect(document.querySelector('[rel="apple-touch-icon"]')?.getAttribute('href')).toBe(
+    '/apple-touch-icon.png',
+  );
+  expect(document.querySelector('[rel="manifest"]')?.getAttribute('href')).toBe(
+    '/site.webmanifest',
+  );
+  expect(document.querySelector('[name="theme-color"]')?.getAttribute('content')).toBe('#0c4938');
+}
+
 test('production HTML, canonical URLs, discovery files, assets and real errors', async ({
   request,
 }) => {
@@ -18,6 +33,7 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     const { document } = new JSDOM(html).window;
     const locale = path.startsWith('/en/') ? 'en' : 'zh-TW';
     const base = path.includes('chronicle') ? '/chronicle/' : '/';
+    checkIcons(document);
     expect(document.querySelector('html')?.getAttribute('lang')).toBe(locale);
     expect(document.querySelectorAll('h1')).toHaveLength(1);
     expect(
@@ -33,9 +49,16 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
       document.title,
     );
-    expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
-      SITE_ORIGIN + (base === '/' ? '/og-image.png' : '/assets/chronicle/og-image.png'),
+    const folder = base === '/' ? '' : '/assets/chronicle';
+    const preview = SITE_ORIGIN + folder + (locale === 'en' ? '/og-image-en.png' : '/og-image.png');
+    expect(document.querySelector('[property="og:image"]')?.getAttribute('content')).toBe(preview);
+    expect(document.querySelector('[property="og:image:width"]')?.getAttribute('content')).toBe(
+      '1200',
     );
+    expect(document.querySelector('[property="og:image:height"]')?.getAttribute('content')).toBe(
+      '630',
+    );
+    expect(document.querySelector('[name="twitter:image"]')?.getAttribute('content')).toBe(preview);
     expect(document.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe(
       locale === 'en' ? 'en_US' : 'zh_TW',
     );
@@ -53,7 +76,11 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     );
     if (base === '/') {
       const graph = json[0]['@graph'];
-      expect(graph[0]).toMatchObject({ '@type': 'Organization', url: SITE_ORIGIN + '/' });
+      expect(graph[0]).toMatchObject({
+        '@type': 'Organization',
+        url: SITE_ORIGIN + '/',
+        logo: SITE_ORIGIN + '/brand/icon-512.png',
+      });
       expect(graph[1]).toMatchObject({
         '@type': 'WebSite',
         url: SITE_ORIGIN + path,
@@ -112,11 +139,65 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status(), path).toBe(404);
     const { document } = new JSDOM(await response.text()).window;
+    checkIcons(document);
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toContain(
       'noindex',
     );
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(0);
     expect(document.querySelector('h1')?.textContent).toBe('404');
+  }
+});
+
+test('directory identity and controls fit a long name without covering either language', async ({
+  page,
+}) => {
+  await page.route('https://login.fruitful-tools.com/api/v1/me', (route) =>
+    route.fulfill({
+      json: { account: { display_name: 'Alexandria'.repeat(12) } },
+      headers: {
+        'Access-Control-Allow-Origin': route.request().headers().origin,
+        'Access-Control-Allow-Credentials': 'true',
+      },
+    }),
+  );
+  for (const href of ['/', '/en/']) {
+    await page.goto(href);
+    await expect(page.locator('[data-account]')).toHaveText('Alexandria'.repeat(12));
+    for (const width of [320, 390, 641, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const layout = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const get = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+        const rect = (selector: string) => get(selector).getBoundingClientRect();
+        const box = rect('.brand');
+        const card = rect('.featured .tool-copy');
+        const art = rect('.tool-window');
+        const range = document.createRange();
+        range.selectNodeContents(get('.intro h1'));
+        const heading = range.getBoundingClientRect();
+        const branch = rect('.garden svg');
+        return {
+          screen: document.documentElement.scrollWidth,
+          brandFits: box.right <= rect('.reader-controls').left && rect('.brand svg').width >= 24,
+          coverFits: card.right <= art.left || card.bottom <= art.top,
+          titleFits: heading.bottom <= branch.top || branch.right <= heading.left,
+          paper: getComputedStyle(document.body).backgroundColor,
+          forest: getComputedStyle(get('.featured')).backgroundColor,
+          citrus: getComputedStyle(get('.tool-action')).backgroundColor,
+          display: getComputedStyle(get('h1')).fontFamily,
+        };
+      });
+      expect(layout, href + ' at ' + width).toMatchObject({
+        screen: width,
+        brandFits: true,
+        coverFits: true,
+        titleFits: true,
+        paper: 'rgb(252, 250, 242)',
+        forest: 'rgb(12, 73, 56)',
+        citrus: 'rgb(242, 169, 30)',
+        display: expect.stringContaining('Fraunces Variable'),
+      });
+    }
   }
 });
 

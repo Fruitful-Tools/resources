@@ -43,6 +43,15 @@ describe('deployment contract', () => {
         '/llms.txt',
         '/og-image.png',
         '/favicon.ico',
+        '/favicon.svg',
+        '/apple-touch-icon.png',
+        '/site.webmanifest',
+        '/brand/icon-192.png',
+        '/brand/icon-512.png',
+        '/brand/maskable-512.png',
+        '/og-image-en.png',
+        '/assets/chronicle/og-image.png',
+        '/assets/chronicle/og-image-en.png',
       ]),
     );
     for (const entry of checks) {

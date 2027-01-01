@@ -10,6 +10,7 @@ export const RESERVED_RESOURCE_IDS = [
   'categories',
   'search',
   'assets',
+  'brand',
   '404',
   'sitemap',
   'robots',

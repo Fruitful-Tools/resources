@@ -15,15 +15,17 @@ Run both builds before invoking Playwright alone. The fixture appears only on po
 
 ## Chronicle parity
 
-The import baseline is Fruitful Tools’ `bible-chronicles` revision `f34d3f185702ce74c7fe09c6d72a1967a6c8047c`. The migration compared the bytes of the source data, translation declaration and app assets to that revision. Recheck the committed copy offline with the following command.
+The import baseline is Fruitful Tools’ `bible-chronicles` revision `f34d3f185702ce74c7fe09c6d72a1967a6c8047c`. The data and translation declaration match that revision. Fruitful supplies its own icons and social images. Recheck the committed data offline with the following command.
 
 ```sh
 npm test -- tests/unit/chronicle.test.ts
 ```
 
-[The parity tests](../tests/unit/chronicle.test.ts) compare Git blob IDs for `timelineData.ts`, `graphData.ts`, `bible_graph_data_final.json`, `favicon.svg` and `og-image.png`. They also check the SHA-256 digest of the exact `const translations:` declaration from `LanguageContext.tsx`, excluding only the new module wrapper. The TypeScript files contain records and relationships beyond the JSON. Keep their original whitespace and unused helper intact. Investigate any mismatch against the approved source before changing these expectations.
+[The parity tests](../tests/unit/chronicle.test.ts) compare Git blob IDs for `timelineData.ts`, `graphData.ts` and `bible_graph_data_final.json`. They also check the SHA-256 digest of the exact `const translations:` declaration from `LanguageContext.tsx`, excluding only the new module wrapper. The TypeScript files contain records and relationships beyond the JSON. Keep their original whitespace and unused helper intact. Investigate any mismatch against the approved source before changing these expectations.
 
 Each edition lays out 43 kings, 33 prophets and 10 periods. With all relationships enabled and isolated nodes visible, the graph includes 99 nodes and 579 relationships. The tests cover row packing, filtering, duplicate edges and simulation copies.
+
+Run `npm run brand:check` to verify the [brand masters and exports](brand.md), browser icon frames, phone icons, artwork, palette and project skills. Playwright also checks the metadata and layout with a long account name at five widths.
 
 ## Browser review
 

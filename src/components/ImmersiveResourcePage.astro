@@ -15,6 +15,6 @@ const { resourceId, locale, relativePath, Component } = Astro.props;
 const page = await resolveResourcePage(resourceId, locale, relativePath);
 ---
 
-<ImmersiveLayout seo={page.seo} favicon={page.favicon}>
+<ImmersiveLayout seo={page.seo}>
   <Component {...resourceProps(page)} />
 </ImmersiveLayout>

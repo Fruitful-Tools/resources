@@ -5,7 +5,8 @@ import { creed } from '../content/creed';
 import EditorialLayout from '../layouts/EditorialLayout.astro';
 import { HOME_PATHS, resourceCardData, type Catalog } from '../lib/catalog';
 import { messages } from '../lib/messages';
-import { defaultOgImage } from '../lib/og-image';
+import Bough from '../../brand/bough.svg';
+import { socialImage } from '../lib/og-image';
 import { buildSeo } from '../lib/seo';
 import { SITE_INTRO, SITE_TAGLINE, type Locale } from '../lib/site';
 import { websiteJsonLd } from '../lib/structured-data';
@@ -26,27 +27,15 @@ const seo = buildSeo({
   canonicalPath: HOME_PATHS[locale],
   alternates: HOME_PATHS,
   jsonLd: websiteJsonLd(locale, cards),
-  image: defaultOgImage(locale),
+  image: socialImage(locale),
 });
-
-const dots = [
-  [3, 43, 12],
-  [16, 73, 7],
-  [24, 9, 9],
-  [35, 86, 5],
-  [61, 12, 6],
-  [75, 81, 9],
-  [92, 16, 13],
-  [97, 67, 7],
-];
 ---
 
 <EditorialLayout {locale} {seo}>
   <div class="intro">
     <div class="garden" aria-hidden="true">
-      {dots.map(([x, y, size]) => (
-        <i style={{ left: x + '%', top: y + '%', width: size + 'px' }}></i>
-      ))}
+      <Bough />
+      <Bough />
     </div>
     <h1>{SITE_TAGLINE[locale]}</h1>
     <a class="jump" href="#tools-section">
@@ -85,19 +74,15 @@ const dots = [
   creed.addEventListener('toggle', updateExpanded);
 
   const intro = document.querySelector<HTMLElement>('.intro')!;
-  const dots = intro.querySelectorAll<HTMLElement>('.garden i');
+  const branches = intro.querySelectorAll<SVGElement>('.garden svg');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   intro.addEventListener('pointermove', (event) => {
-    if (reduced.matches) return;
+    if (reduced.matches || event.pointerType !== 'mouse') return;
     const box = intro.getBoundingClientRect();
     const x = (event.clientX - box.left) / box.width - 0.5;
-    const y = (event.clientY - box.top) / box.height - 0.5;
-    dots.forEach((dot, index) => {
-      const distance = ((index % 3) + 1) * 16;
-      dot.style.translate = `${x * distance}px ${y * distance}px`;
-    });
+    branches.forEach((branch) => (branch.style.rotate = `${x * 5}deg`));
   });
   intro.addEventListener('pointerleave', () => {
-    dots.forEach((dot) => dot.style.removeProperty('translate'));
+    branches.forEach((branch) => branch.style.removeProperty('rotate'));
   });
 </script>

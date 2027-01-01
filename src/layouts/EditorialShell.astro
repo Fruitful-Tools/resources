@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/inter/wght.css';
 import '../styles/site.css';
-import Sprout from '@lucide/astro/icons/sprout';
+import Mark from '../../brand/mark.svg';
 import ReaderControls from '../components/ReaderControls.astro';
 import { messages } from '../lib/messages';
 import { localeSwitchLink } from '../lib/navigation';
@@ -24,7 +23,7 @@ const { seo, locale, variant = 'default' } = Astro.props;
   </a>
   <header class="site-masthead">
     <a class="brand" href={localizePath(locale, '')}>
-      <Sprout aria-hidden="true" size={29} stroke-width={2.25} />
+      <Mark aria-hidden="true" width={40} height={40} />
       {SITE_NAME[locale]}
     </a>
     <ReaderControls {locale} language={localeSwitchLink(seo, locale)} />

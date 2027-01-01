@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fruitful Tools · Brand kit</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="icon" href="web/favicon.svg" />
+    <style>
+      @font-face {
+        font-family: 'Fraunces Variable';
+        src: url(fonts/fraunces.woff2);
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'Fruitful Serif';
+        src: url(fonts/noto-serif-tc-subset.woff2);
+        font-weight: 200 900;
+      }
+      @font-face {
+        font-family: 'Inter Variable';
+        src: url(fonts/inter.woff2);
+        font-weight: 100 900;
+      }
+      :root {
+        --chinese-fonts: 'PingFang TC', 'Microsoft JhengHei';
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--ft-sage);
+        color: var(--ft-forest);
+        font: 16px/1.5 var(--ft-body);
+        margin: 0;
+      }
+      section {
+        background: var(--ft-paper);
+        margin: 20px auto;
+        padding: 48px 62px;
+        max-width: 1120px;
+      }
+      header,
+      figure,
+      main,
+      .logos,
+      .icons {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      header {
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--ft-line);
+        padding-bottom: 14px;
+      }
+      main {
+        padding: 48px 0;
+      }
+      main img {
+        max-width: 30%;
+      }
+      h1,
+      h2,
+      h3 {
+        font: 570 54px/1.1 var(--ft-display);
+        margin: 0 0 0.45em;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: 38px;
+        margin-top: 30px;
+      }
+      h3 {
+        font-size: 26px;
+        letter-spacing: 0;
+      }
+      p {
+        max-width: 64ch;
+        color: var(--ft-muted);
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.25em;
+      }
+      figure {
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px 12px;
+        text-align: center;
+        flex: 1;
+        margin: 0;
+        border: 1px solid var(--ft-line);
+        border-radius: 16px;
+      }
+      figure img {
+        height: 62px;
+        max-width: 95%;
+      }
+      figure:last-child {
+        background: var(--ft-forest);
+        color: var(--ft-paper);
+      }
+      .swatches,
+      .social {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .swatches {
+        margin-top: 24px;
+        text-transform: capitalize;
+        font-weight: 600;
+      }
+      small {
+        display: block;
+        text-transform: uppercase;
+        font-weight: 480;
+      }
+      i {
+        display: block;
+        height: 54px;
+        border-radius: 9px;
+        border: 1px solid var(--ft-line);
+        margin-bottom: 8px;
+      }
+      .social {
+        grid-template-columns: 1fr 1fr;
+        margin-top: 24px;
+      }
+      .social img {
+        display: block;
+        width: 100%;
+      }
+      .icons {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--ft-line);
+        padding-top: 20px;
+        margin-top: 24px;
+      }
+      .icons img {
+        width: 52px;
+      }
+      @media screen and (max-width: 810px) {
+        section {
+          padding: 32px 22px;
+          margin: 6px auto;
+        }
+        .logos {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        main {
+          flex-wrap: wrap;
+          padding: 28px 0;
+        }
+        h1 {
+          font-size: 40px;
+        }
+        .swatches {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .social {
+          grid-template-columns: 1fr;
+        }
+      }
+      @page {
+        size: 1120px 830px;
+        margin: 0;
+      }
+      @media print {
+        body {
+          print-color-adjust: exact;
+        }
+        section {
+          margin: 0;
+          height: 830px;
+          break-after: page;
+        }
+        section:last-child {
+          break-after: auto;
+        }
+        a {
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <header><span>Fruitful Tools</span><span>01 / Visual identity</span></header>
+      <main>
+        <div>
+          <h1>Fruitful tools for<br />faithful works.</h1>
+          <h3 lang="zh-TW">多果數位，忠心敬畏</h3>
+          <p>
+            Keep the cross clear inside the open vine. Leave a quarter of the symbol’s height around
+            it. Use flat colors and the supplied tile at small sizes.
+          </p>
+        </div>
+        <img src="art/bough.svg" alt="Citrus branch" />
+      </main>
+      <div class="logos">
+        <figure>
+          <img src="logos/both-color.svg" alt="多果數位 · Fruitful Tools" />
+          <figcaption>
+            Bilingual · <a href="logos/both-color.svg">SVG</a> /
+            <a href="logos/both-color.png">PNG</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="logos/zh-TW-mono.svg" alt="多果數位" />
+          <figcaption>
+            One ink · <a href="logos/zh-TW-mono.svg">SVG</a> /
+            <a href="logos/zh-TW-mono.png">PNG</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="logos/en-reverse.svg" alt="Fruitful Tools" />
+          <figcaption>
+            Reversed · <a href="logos/en-reverse.svg">SVG</a> /
+            <a href="logos/en-reverse.png">PNG</a>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="swatches"><!-- swatches --></div>
+      <p>
+        Fraunces and Noto Serif TC for headings. Inter and Noto Sans TC for reading. The Chinese
+        fonts are subsets. See <a href="tokens.css">CSS tokens</a> and
+        <a href="palette.json">color values</a>.
+      </p>
+    </section>
+    <section>
+      <header><span>Fruitful Tools</span><span>02 / Digital artwork</span></header>
+      <h2>Sharing cards</h2>
+      <div class="social">
+        <a href="web/og-image.png"><img src="web/og-image.png" alt="多果數位" /></a>
+        <a href="web/og-image-en.png"><img src="web/og-image-en.png" alt="Fruitful Tools" /></a>
+        <a href="web/assets/chronicle/og-image.png"
+          ><img src="web/assets/chronicle/og-image.png" alt="先知列王圖解"
+        /></a>
+        <a href="web/assets/chronicle/og-image-en.png"
+          ><img src="web/assets/chronicle/og-image-en.png" alt="Prophets and Kings Chronicle"
+        /></a>
+      </div>
+      <div class="icons">
+        <img src="web/favicon.svg" alt="Fruitful Tools" /><a href="web/favicon.svg">Browser SVG</a
+        ><a href="web/favicon.ico">ICO</a><a href="avatar.png">Profile</a
+        ><a href="web/apple-touch-icon.png">Apple</a><a href="web/brand/icon-512.png">Android</a
+        ><a href="web/brand/maskable-512.png">Maskable</a
+        ><img src="art/prayer.svg" alt="Prayer" /><img src="art/nations.svg" alt="Weekly prayer" />
+      </div>
+    </section>
+  </body>
+</html>

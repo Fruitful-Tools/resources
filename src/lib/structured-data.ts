@@ -26,6 +26,7 @@ export function websiteJsonLd(
     '@id': SITE_ORIGIN + '/#organization',
     name: SITE_NAME.en,
     alternateName: SITE_NAME['zh-TW'],
+    logo: SITE_ORIGIN + '/brand/icon-512.png',
     url: SITE_ORIGIN + '/',
     description: SITE_INTRO[locale],
   };

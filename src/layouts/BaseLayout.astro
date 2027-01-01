@@ -1,14 +1,14 @@
 ---
 import '../styles/fonts.css';
+import '../styles/brand.css';
 import { serializeJsonLd, type Seo } from '../lib/seo';
 
 interface Props {
   seo: Seo;
   bodyClass?: string;
-  favicon?: string;
 }
 
-const { seo, bodyClass, favicon = '/favicon.ico' } = Astro.props;
+const { seo, bodyClass } = Astro.props;
 ---
 
 <!doctype html>
@@ -52,7 +52,16 @@ const { seo, bodyClass, favicon = '/favicon.ico' } = Astro.props;
     <meta name="twitter:description" content={seo.twitter.description} />
     {seo.twitter.image && <meta name="twitter:image" content={seo.twitter.image} />}
     {seo.twitter.imageAlt && <meta name="twitter:image:alt" content={seo.twitter.imageAlt} />}
-    <link rel="icon" href={favicon} />
+    <meta name="theme-color" content="#0c4938" />
+    <link
+      rel="icon"
+      type="image/vnd.microsoft.icon"
+      sizes="16x16 32x32 48x48"
+      href="/favicon.ico"
+    />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     {seo.jsonLd.length > 0 && (
       <script type="application/ld+json" set:html={serializeJsonLd(seo.jsonLd)} />
     )}

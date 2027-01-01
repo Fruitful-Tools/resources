@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { globSync, readFileSync, writeFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import subsetFont from 'subset-font';
+import { parse } from 'yaml';
+import { SITE_TAGLINE } from '../src/lib/site.ts';
 
 async function font(path, expected) {
   const response = await fetch('https://raw.githubusercontent.com/google/fonts/' + path);
@@ -44,6 +46,14 @@ const emoji = await font(
   '8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notoemoji/NotoEmoji%5Bwght%5D.ttf',
   'de6c18832938afc99caf132b39d6a30a19bac7f2e812e28db2535b4608d27551',
 );
+const serif = await font(
+  '8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notoseriftc/NotoSerifTC%5Bwght%5D.ttf',
+  '0077e18f57c6908f4a000969880940bdb0dad057c0e8d98b49dc364c3d1b09c6',
+);
+const titles = globSync('src/resources/*/resource.yaml').map(
+  (file) => parse(readFileSync(file, 'utf8')).locales['zh-TW']?.title ?? '',
+);
+await subset('display', serif, chinese(SITE_TAGLINE['zh-TW'] + titles.join('')));
 await subset('locale', text, '中文');
 await subset('interface', text, labels);
 await subset('records', text, details.join(''));
