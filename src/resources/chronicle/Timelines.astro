@@ -24,7 +24,7 @@ const zh = locale === 'zh-TW';
     ))}
   </ul>
   {sections.map(({ id, label, groups }) => (
-    <section class="roll" aria-labelledby={id + '-heading'}>
+    <section class="roll">
       <div class="roll-header parchment">
         <h2 id={id + '-heading'}>
           <button type="button" data-collapse disabled aria-controls={id} aria-expanded="true">
