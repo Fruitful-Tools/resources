@@ -33,7 +33,7 @@ Run `npm run brand:check` to verify the [brand masters and exports](brand.md), b
 
 ## Browser review
 
-- Check the initial HTML, canonical and alternate links, structured data, search verification, social previews, sitemap, crawler files, release probes, missing paths and slash normalization. With JavaScript disabled, follow all local navigation, inspect the four cards and two direct destinations, open the creed and read the timelines.
+- Check the initial HTML, canonical and alternate links, structured data, social previews, sitemap, crawler files, release probes, missing paths and slash normalization. With JavaScript disabled, follow all local navigation, inspect the four cards and two direct destinations, open the creed and read the timelines.
 - Exercise keyboard focus at the skip link and `#tools-section`, collapse and expand a timeline, scroll by arrows, drag and swipe, read the three types of dialog, and check focus on close. Switch languages, pan and zoom the graph, change filters, compare the relationship list and share each view. Check clipboard fallback and blocked preference storage.
 - Browser requests to the session API are mocked. Test pending, signed-out, restored, signed-in and unavailable states, safe name rendering, a localized login return with query and fragment, and account navigation. No live sign-in is part of CI.
 - Axe checks the two homes, both views of both Chronicle editions and both Scribal Tradition editions using WCAG A and AA tags through 2.2. Inspect desktop and mobile PNGs under `test-results/` after each run. GitHub retains them separately from the release in the checks artifact for three days.

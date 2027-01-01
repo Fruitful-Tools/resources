@@ -22,7 +22,6 @@ const { seo, bodyClass } = Astro.props;
     {seo.alternates.map((alternate) => (
       <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
     ))}
-    <meta name="google-site-verification" content="lIWCJmR9wVy6hsLBbtUcE1pXPxAB3xsob0KX4dLqKvc" />
     <meta name="author" content="Fruitful Tools" />
     <meta name="twitter:site" content="@fruitful_tools" />
     {seo.robots && <meta name="robots" content={seo.robots} />}
