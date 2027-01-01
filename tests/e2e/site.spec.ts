@@ -95,9 +95,16 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     const json = JSON.parse(
       document.querySelector('script[type="application/ld+json"]')!.textContent!,
     );
-    expect(html).not.toMatch(
-      /googletagmanager|google-analytics|chronicle\.fruitful-tools\.com|home\.fruitful-tools\.com/,
-    );
+    expect(html).not.toMatch(/chronicle\.fruitful-tools\.com|home\.fruitful-tools\.com/);
+    if (process.env.NEXT_PUBLIC_GA_ID) {
+      expect(document.querySelector('[data-analytics-consent][hidden]')).not.toBeNull();
+      expect(document.querySelector('[data-analytics-settings][hidden]')).not.toBeNull();
+      expect(document.querySelector('script[src*="googletagmanager"]')).toBeNull();
+    } else {
+      expect(html).not.toMatch(
+        /googletagmanager|google-analytics|data-analytics-consent|data-analytics-settings|site-analytics-consent/,
+      );
+    }
     if (base === '/') {
       const graph = json[0]['@graph'];
       expect(graph[0]).toMatchObject({

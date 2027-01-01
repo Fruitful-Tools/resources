@@ -30,13 +30,15 @@ npm run preview
 
 Astro writes `dist/` from checked-in source, public assets and dependencies. Wrangler serves that build on [127.0.0.1:8787](http://127.0.0.1:8787/) with the site's actual trailing-slash and 404 behavior. Rebuild after edits. The login service only accepts approved browser origins, so a neutral account link on loopback is expected. Use the mocked [browser tests](testing.md) to exercise account states.
 
+`NEXT_PUBLIC_GA_ID` is a public build input. Leave it unset for ordinary development. When set to a valid GA4 measurement ID, every page renders the consent notice and loads gtag only after acceptance. The gate honors Global Privacy Control and Do Not Track, stores the choice in `localStorage` under `site-analytics-consent`, removes query strings and fragments from reported URLs, and provides the Analytics settings control. `scripts/build-fixture.mjs` also builds a synthetic GA fixture for tests.
+
 ## Before a pull request
 
 Stop preview servers to free ports 8787 and 8791. Run `npm run format`, inspect the diff and run `npm run validate`. Validation stops at the first failure and runs, in order: `lint` (`eslint . --max-warnings 0`), `format:check`, `typecheck` (`astro check --minimumFailingSeverity warning`), `build:fixture`, `build`, `test` (Vitest) and `test:e2e` (Playwright). Both lint and typecheck fail on warnings. `astro check` covers the Astro templates, the tests and the root TypeScript files, so `tsc --noEmit` is not run separately. The parity-protected Chronicle imports retain their upstream formatting.
 
 `tsconfig.json` extends `astro/tsconfigs/strict` without `noUncheckedIndexedAccess`. Enabling it reports 17 errors in the frozen Chronicle imports and existing code, so it stays off.
 
-`scripts/build-fixture.mjs` sets `RESOURCES_DIR`, `ASTRO_PUBLIC_DIR` and `ASTRO_OUT_DIR` for the isolated Word Counter build. Leave these unset for normal development and production builds. The fixture writes to `.local/fixtures/dist/`. Generated routes, scratch evidence, caches, screenshots and Wrangler state stay untracked.
+`scripts/build-fixture.mjs` sets `RESOURCES_DIR`, `ASTRO_PUBLIC_DIR` and `ASTRO_OUT_DIR` for the isolated Word Counter builds. Leave these unset for normal development and production builds. The fixtures write to `.local/fixtures/dist/` and `.local/fixtures/ga-dist/`. Generated routes, scratch evidence, caches, screenshots and Wrangler state stay untracked.
 
 ## Dependencies
 

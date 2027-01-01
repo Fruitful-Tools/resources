@@ -9,7 +9,11 @@
 | `/bible-reading/`     | `/en/bible-reading/`     | 2026 weekday reading plan in week, month and year views, with guide and study resources               |
 | `/scribal-tradition/` | `/en/scribal-tradition/` | Bilingual course notes on the transmission of the Greek New Testament                                 |
 
-The path determines the language, even if an old `lang` parameter is present. Each page has a self canonical, reciprocal `zh-TW`, `en` and `x-default` links, Open Graph and Twitter metadata, a visible heading and structured data. Analytics stays off. The language link preserves the query and fragment in the browser.
+The path determines the language, even if an old `lang` parameter is present. Each page has a self canonical, reciprocal `zh-TW`, `en` and `x-default` links, Open Graph and Twitter metadata, a visible heading and structured data. Analytics loads only through the consent gate described below. The language link preserves the query and fragment in the browser.
+
+## Analytics consent
+
+[BaseLayout](../src/layouts/BaseLayout.astro) renders [AnalyticsConsent](../src/components/AnalyticsConsent.astro) on every page when `NEXT_PUBLIC_GA_ID` holds a valid GA4 measurement ID at build time. The notice does not load gtag before the visitor accepts. The gate honors Global Privacy Control and Do Not Track, stores the decision in `localStorage` under `site-analytics-consent`, removes query strings and fragments from reported page locations and referrers, and exposes a persistent Analytics settings control to change the decision. Loaders disable Google Signals and ad personalization and set `cookie_flags: 'SameSite=Lax;Secure'`. Builds without a measurement ID include no consent markup or analytics code.
 
 ## Resource discovery
 
