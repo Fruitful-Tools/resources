@@ -10,7 +10,7 @@ This repository serves the bilingual Fruitful Tools directory, Chronicle and Scr
 ## Making changes
 
 - Use [the author guide](docs/adding-a-resource.md). Edit a resource under `src/resources/<id>/`. A published manifest needs complete `zh-TW` and `en` copy. Hosted resources have a local entry component. External resources have a direct HTTPS destination. Derive cards, metadata, discovery files and routes from the same catalog.
-- Keep Traditional Chinese at `/`, English at `/en/`, and a trailing slash on directory pages. Link editions with real anchors. Keep analytics off.
+- Keep Traditional Chinese at `/`, English at `/en/`, and a trailing slash on directory pages. Link editions with real anchors. Load analytics only through the consent gate and keep its GPC, DNT, URL sanitization and reopen checks in tests.
 - Treat `src/resources/chronicle/data/` as a frozen import. Preserve every record, translation and relationship, including duplicates. Keep presentation and graph simulation changes outside these files. See [parity tests](docs/testing.md#chronicle-parity).
 - Keep the shared account and language controls together. Use the hosted login service, preserve the return URL and keep the status check independent of page access. Never store or log account responses, credentials or tokens.
 - Keep skip links, keyboard access, visible focus, reduced motion, labelled controls, mobile reflow and a clear route back from each app. Load the graph only when selected.

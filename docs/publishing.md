@@ -5,7 +5,8 @@ The site is served at [resources.fruitful-tools.com](https://resources.fruitful-
 ## Release
 
 - Pull requests use the `astro` profile for read-only validation without deployment secrets. Review the staged Worker checks, the browser evidence artifact and dependency changes before the owner merges.
-- A push to `main` validates the merged commit and builds `dist/` with `npm run validate`. Only the production artifact sealed by that run is eligible for deployment to `fruitful-tools-resources`. A failed build cannot publish. The Word Counter fixture stays outside the release.
+- A push to `main` validates the merged commit and builds `dist/` with `npm run validate`. Only the production artifact sealed by that run is eligible for deployment to `fruitful-tools-resources`. A failed build cannot publish. The Word Counter fixtures stay outside the release.
+- The production workflow passes no `ga-id` yet, so collection stays off. When enabled, `ga-id` supplies the public GA4 measurement ID only to trusted main builds. Pull request validation builds without a measurement ID and ships no consent UI or analytics code.
 - The deploy job runs under the per-Worker release lock and the caller workflow concurrency group, verifies the source commit, current `main`, provenance and active deployment before promoting one immutable version, then checks HTTPS, the homepage digest, a primary asset, the release marker, a missing path and every `checks.json` route.
 - Map `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as Actions secrets. Use an account-owned Editor token restricted to this existing Worker. Only release and recovery receive them. Routine releases do not manage DNS, routes, custom domains or preview URLs. Keep `workers_dev` and `preview_urls` disabled in `wrangler.json`.
 - Keep this workflow the only writer. Do not add direct `wrangler deploy` scripts, alternate deployment workflows, or external editors or hosting integrations that write to `main` or deploy the Worker. Configure the repository's branch protection so `main` requires a pull request and passing validation. Run any future automated dependency updates through pull requests.
@@ -18,7 +19,8 @@ After the owner's release, verify the following on HTTPS.
 
 1. Compare `/_release.json` with the Actions result. Check both homepages, both Chronicle pages, both Scribal Tradition pages, the sitemap, `robots.txt`, `llms.txt`, the favicon, social images and a missing path. Confirm the two prayer links reach the intended services.
 2. Test Chronicle at `/chronicle/` and `/en/chronicle/?view=graph`. Follow the language switcher and return to `#tools-section`. Confirm the existing home redirect preserves the path and query and the browser lands on the requested fragment.
-3. In a signed-out browser, follow **Sign in** from `/en/chronicle/?view=graph#main-content`. Use an approved account. Confirm the localized return URL, graph view, display name or fallback and hosted account link. Sign out on the account page and revisit Resources. Check the status in both languages. Keep session responses, cookies and identifying information out of screenshots and logs.
+3. Accept, decline and reopen the consent notice from **Analytics settings**. Confirm no gtag request runs before acceptance, GPC and DNT suppress the notice, and reported URLs omit query strings and fragments.
+4. In a signed-out browser, follow **Sign in** from `/en/chronicle/?view=graph#main-content`. Use an approved account. Confirm the localized return URL, graph view, display name or fallback and hosted account link. Sign out on the account page and revisit Resources. Check the status in both languages. Keep session responses, cookies and identifying information out of screenshots and logs.
 
 ## Restore a verified Worker version
 

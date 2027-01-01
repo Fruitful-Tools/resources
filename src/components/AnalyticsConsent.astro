@@ -1,0 +1,119 @@
+---
+import { messages } from '../lib/messages';
+import type { Locale } from '../lib/site';
+
+interface Props {
+  gaId: string;
+  locale: Locale;
+}
+
+const { gaId, locale } = Astro.props;
+const copy = messages[locale];
+---
+
+<aside
+  class="analytics-consent"
+  data-analytics-consent
+  data-ga-id={gaId}
+  role="region"
+  aria-label={copy.consentRegionLabel}
+  hidden
+>
+  <p>{copy.consentBody}</p>
+  <div class="analytics-consent-actions">
+    <button type="button" class="analytics-accept" data-analytics-accept>
+      {copy.consentAccept}
+    </button>
+    <button type="button" class="analytics-decline" data-analytics-decline>
+      {copy.consentDecline}
+    </button>
+  </div>
+</aside>
+
+<button type="button" class="analytics-settings" data-analytics-settings hidden>
+  {copy.consentSettings}
+</button>
+
+<script>
+  import { initAnalyticsConsent } from '../lib/analytics-client';
+
+  initAnalyticsConsent();
+</script>
+
+<style>
+  :global(body):has(.analytics-consent:not([hidden])),
+  :global(body):has(.analytics-settings:not([hidden])) {
+    padding-bottom: 10rem;
+  }
+  .analytics-consent {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 70;
+    box-sizing: border-box;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--ft-line);
+    border-radius: var(--ft-radius);
+    background: var(--ft-paper);
+    box-shadow: 0 18px 40px -24px rgb(27 56 47 / 45%);
+    color: var(--ft-ink);
+    font-family: var(--ft-body);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .analytics-consent[hidden],
+  .analytics-settings[hidden] {
+    display: none;
+  }
+  .analytics-consent p {
+    margin: 0;
+  }
+  .analytics-consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .analytics-consent button,
+  .analytics-settings {
+    min-height: 2.5rem;
+    border-radius: 999px;
+    font-family: var(--ft-body);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .analytics-consent button {
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--ft-line);
+    background: transparent;
+    color: var(--ft-ink);
+    font-size: 0.875rem;
+  }
+  .analytics-consent .analytics-accept {
+    border-color: var(--ft-forest);
+    background: var(--ft-forest);
+    color: var(--ft-paper);
+  }
+  .analytics-settings {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 70;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--ft-line);
+    background: var(--ft-paper);
+    box-shadow: 0 10px 24px -18px rgb(27 56 47 / 45%);
+    color: var(--ft-ink);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .analytics-consent button:focus-visible,
+  .analytics-settings:focus-visible {
+    outline: 3px solid var(--ft-forest);
+    outline-offset: 2px;
+  }
+</style>

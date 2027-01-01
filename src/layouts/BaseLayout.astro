@@ -1,6 +1,8 @@
 ---
 import '../styles/fonts.css';
 import '../styles/brand.css';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
+import { parseGaId } from '../lib/analytics';
 import { serializeJsonLd, type Seo } from '../lib/seo';
 
 interface Props {
@@ -9,6 +11,7 @@ interface Props {
 }
 
 const { seo, bodyClass } = Astro.props;
+const gaId = parseGaId(process.env.NEXT_PUBLIC_GA_ID);
 ---
 
 <!doctype html>
@@ -67,5 +70,6 @@ const { seo, bodyClass } = Astro.props;
   </head>
   <body class={bodyClass}>
     <slot />
+    {gaId && <AnalyticsConsent gaId={gaId} locale={seo.lang} />}
   </body>
 </html>

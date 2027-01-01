@@ -18,7 +18,12 @@ export const test = base.extend<{ publicSite: void }>({
           });
         }
         const origin = new URL(request.url()).origin;
-        if (origin === baseURL || origin === 'http://127.0.0.1:8791') return route.continue();
+        if (
+          origin === baseURL ||
+          origin === 'http://127.0.0.1:8791' ||
+          origin === 'http://127.0.0.1:8792'
+        )
+          return route.continue();
         return route.abort();
       });
       await use();
