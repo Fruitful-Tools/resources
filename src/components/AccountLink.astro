@@ -1,0 +1,62 @@
+---
+import { accountCopy, loginHref } from '../lib/account';
+import type { Locale } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = accountCopy[locale];
+---
+
+<a
+  class="account-link"
+  data-account
+  href={loginHref(Astro.url)}
+  title={copy.loginHint}
+  aria-live="polite"
+>
+  {copy.neutral}
+</a>
+
+<script>
+  import { accountCopy, accountUrl, checkSession, loginHref, type Session } from '../lib/account';
+
+  const link = document.querySelector<HTMLAnchorElement>('a[data-account]')!;
+  const copy = accountCopy[document.documentElement.lang === 'en' ? 'en' : 'zh-TW'];
+  let session: Session = { state: 'neutral' };
+  let request: AbortController | undefined;
+
+  function render() {
+    if (session.state === 'signedIn') {
+      link.href = accountUrl;
+      link.textContent = session.name ?? copy.signedIn;
+      link.title = copy.accountHint;
+    } else {
+      link.href = loginHref(location);
+      link.textContent = copy[session.state];
+      link.title = copy.loginHint;
+    }
+  }
+
+  async function refresh() {
+    request?.abort();
+    const controller = new AbortController();
+    request = controller;
+    session = { state: 'neutral' };
+    render();
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    const result = await checkSession(controller.signal);
+    window.clearTimeout(timeout);
+    if (controller.signal.aborted) return;
+    session = result;
+    render();
+  }
+
+  window.addEventListener('popstate', render);
+  window.addEventListener('hashchange', render);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) void refresh();
+  });
+  void refresh();
+</script>

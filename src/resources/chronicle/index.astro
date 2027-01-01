@@ -1,0 +1,91 @@
+---
+import '@fontsource/cinzel/latin-400.css';
+import '@fontsource/cinzel/latin-700.css';
+import '@fontsource/crimson-text/latin-400.css';
+import '@fontsource/crimson-text/latin-600.css';
+import '@fontsource/crimson-text/latin-400-italic.css';
+import './chronicle.css';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Scroll from '@lucide/astro/icons/scroll';
+import Network from '@lucide/astro/icons/network';
+import Menu from '@lucide/astro/icons/menu';
+import ReaderControls from '../../components/ReaderControls.astro';
+import { messages } from '../../lib/messages';
+import type { ResourceProps as Props } from '../../lib/resource-pages';
+import { translations } from './data/labels';
+import Timelines from './Timelines.astro';
+import Share from './Share.astro';
+import GraphView from './GraphView';
+
+const { locale, language, homeHref } = Astro.props;
+const copy = translations[locale];
+const back = locale === 'zh-TW' ? '返回多果數位' : 'Back to Fruitful Tools';
+const directory = homeHref + '#tools-section';
+---
+
+<div class="chronicle">
+  <a class="chronicle-skip" href="#main-content">
+    {messages[locale].skipToContent}
+  </a>
+  <header class="banner parchment">
+    <div class="sheet">
+      <a href={directory} aria-label={back} title={back} class="directory">
+        <ArrowLeft size={16} aria-hidden="true" />
+        <Scroll size={23} aria-hidden="true" />
+      </a>
+      <div class="heading">
+        <h1>{copy['header.title']}</h1>
+        <p>{copy['header.subtitle']}</p>
+      </div>
+      <div class="actions" id="chronicle-actions" hidden>
+        <div class="modes" role="group" aria-label={copy['mobile.viewMode']}>
+          <button
+            type="button"
+            aria-pressed="true"
+            data-view="scroll"
+            aria-controls="chronicle-scroll"
+          >
+            <Scroll size={16} aria-hidden="true" />
+            {copy['view.scroll']}
+          </button>
+          <button
+            type="button"
+            aria-pressed="false"
+            data-view="graph"
+            aria-controls="chronicle-graph"
+          >
+            <Network size={16} aria-hidden="true" />
+            {copy['view.graph']}
+          </button>
+        </div>
+        <Share {locale} />
+      </div>
+      <ReaderControls {locale} {language} />
+      <button
+        class="mobile-toggle"
+        hidden
+        type="button"
+        aria-expanded="false"
+        aria-controls="chronicle-actions"
+        aria-label={copy['mobile.menu']}
+      >
+        <Menu size={21} aria-hidden="true" />
+      </button>
+    </div>
+  </header>
+  <main id="main-content" class="sheet" tabindex="-1">
+    <Timelines {locale} />
+    <div id="chronicle-graph" hidden>
+      <GraphView client:visible {locale} />
+    </div>
+  </main>
+  <footer class="parchment">
+    <p>{copy['footer.text']}</p>© {new Date().getFullYear()}{' '}
+    <a href={directory}>{copy['footer.copyright']}</a>
+  </footer>
+</div>
+
+<script>
+  import { installViewControls } from './views';
+  installViewControls();
+</script>

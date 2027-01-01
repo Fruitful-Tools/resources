@@ -7,3 +7,7 @@ playwright-report
 .local
 public
 .nvmrc
+
+.astro
+# Byte-identical Chronicle sources
+src/resources/chronicle/data/

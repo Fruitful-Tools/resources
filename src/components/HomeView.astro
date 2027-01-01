@@ -1,0 +1,103 @@
+---
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import { creed } from '../content/creed';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { HOME_PATHS, resourceCardData, type Catalog } from '../lib/catalog';
+import { messages } from '../lib/messages';
+import { defaultOgImage } from '../lib/og-image';
+import { buildSeo } from '../lib/seo';
+import { SITE_INTRO, SITE_TAGLINE, type Locale } from '../lib/site';
+import { websiteJsonLd } from '../lib/structured-data';
+import ResourceCard from './ResourceCard.astro';
+
+interface Props {
+  catalog: Catalog;
+  locale: Locale;
+}
+
+const { catalog, locale } = Astro.props;
+const copy = messages[locale];
+const cards = catalog.resources.map((entry) => resourceCardData(entry, locale));
+const seo = buildSeo({
+  locale,
+  title: copy.homeTitle,
+  description: [SITE_INTRO[locale], cards.map((card) => card.title).join(' · ')].join(' '),
+  canonicalPath: HOME_PATHS[locale],
+  alternates: HOME_PATHS,
+  jsonLd: websiteJsonLd(locale, cards),
+  image: defaultOgImage(locale),
+});
+
+const dots = [
+  [3, 43, 12],
+  [16, 73, 7],
+  [24, 9, 9],
+  [35, 86, 5],
+  [61, 12, 6],
+  [75, 81, 9],
+  [92, 16, 13],
+  [97, 67, 7],
+];
+---
+
+<EditorialLayout {locale} {seo}>
+  <div class="intro">
+    <div class="garden" aria-hidden="true">
+      {dots.map(([x, y, size]) => (
+        <i style={{ left: x + '%', top: y + '%', width: size + 'px' }}></i>
+      ))}
+    </div>
+    <h1>{SITE_TAGLINE[locale]}</h1>
+    <a class="jump" href="#tools-section">
+      {copy.explore} <ArrowDown size={16} aria-hidden="true" />
+    </a>
+  </div>
+  <section id="tools-section" tabindex="-1" aria-label={copy.explore}>
+    {catalog.resources.map((resource) => (
+      <ResourceCard {resource} {locale} />
+    ))}
+  </section>
+  <details class="creed">
+    <summary aria-controls="apostles-creed-content">
+      <span class="cross" aria-hidden="true"></span>
+      {copy.creed}
+      <ChevronDown size={18} aria-hidden="true" />
+    </summary>
+    <div id="apostles-creed-content">
+      {creed[locale].map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+  </details>
+</EditorialLayout>
+
+<script>
+  const section = document.getElementById('tools-section')!;
+  if (location.hash === '#tools-section') section.focus({ preventScroll: true });
+
+  const creed = document.querySelector<HTMLDetailsElement>('.creed')!;
+  const summary = creed.querySelector('summary')!;
+  function updateExpanded() {
+    summary.setAttribute('aria-expanded', String(creed.open));
+  }
+  updateExpanded();
+  creed.addEventListener('toggle', updateExpanded);
+
+  const intro = document.querySelector<HTMLElement>('.intro')!;
+  const dots = intro.querySelectorAll<HTMLElement>('.garden i');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  intro.addEventListener('pointermove', (event) => {
+    if (reduced.matches) return;
+    const box = intro.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    dots.forEach((dot, index) => {
+      const distance = ((index % 3) + 1) * 16;
+      dot.style.translate = `${x * distance}px ${y * distance}px`;
+    });
+  });
+  intro.addEventListener('pointerleave', () => {
+    dots.forEach((dot) => dot.style.removeProperty('translate'));
+  });
+</script>

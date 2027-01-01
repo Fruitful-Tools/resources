@@ -1,0 +1,100 @@
+---
+import Globe from '@lucide/astro/icons/globe';
+import { messages } from '../lib/messages';
+import type { LocaleSwitchLink } from '../lib/navigation';
+import type { Locale } from '../lib/site';
+import AccountLink from './AccountLink.astro';
+
+interface Props {
+  locale: Locale;
+  language: LocaleSwitchLink;
+}
+
+const { locale, language } = Astro.props;
+---
+
+<div class="reader-controls">
+  <a
+    data-locale-switch
+    href={language.href}
+    hreflang={language.hreflang}
+    aria-label={language.label + ' — ' + messages[locale].language}
+  >
+    <Globe size={16} aria-hidden="true" />
+    <span lang={language.lang}>{language.label}</span>
+  </a>
+  <AccountLink {locale} />
+</div>
+
+<script>
+  // Use real links so opening the other edition in a new tab works as well.
+  const alternate = document.querySelector<HTMLAnchorElement>('a[data-locale-switch]')!;
+  function syncLanguageLink() {
+    alternate.search = location.search;
+    alternate.hash = location.hash;
+  }
+  syncLanguageLink();
+  window.addEventListener('hashchange', syncLanguageLink);
+  window.addEventListener('popstate', syncLanguageLink);
+  window.addEventListener('pageshow', syncLanguageLink);
+</script>
+
+<style>
+  .reader-controls,
+  .reader-controls :global(a) {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+  }
+  .reader-controls {
+    gap: 0.75rem;
+    flex-shrink: 0;
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 550;
+  }
+  .reader-controls :global(a) {
+    text-decoration: none;
+    justify-content: center;
+    min-height: 2.5rem;
+    border-radius: var(--control-radius, 2rem);
+    padding-inline: 0.75rem;
+    color: inherit;
+    transition: background 150ms ease;
+  }
+  .reader-controls :global(a:hover) {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .reader-controls :global(.account-link) {
+    display: block;
+    align-content: center;
+    box-sizing: border-box;
+    text-align: center;
+    padding-inline: 1.1rem;
+    max-width: var(--account-width, min(30vw, 11rem));
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+  @media (max-width: 540px) {
+    .reader-controls {
+      gap: 0.32rem;
+      font-size: 0.8125rem;
+    }
+    .reader-controls :global(a) {
+      padding-inline: 0.56rem;
+    }
+    .reader-controls :global(.account-link) {
+      padding-inline: 0.82rem;
+    }
+  }
+  @media (max-width: 360px) {
+    .reader-controls :global(svg) {
+      display: none;
+    }
+    .reader-controls :global(.account-link) {
+      padding-inline: 0.55rem;
+    }
+  }
+</style>

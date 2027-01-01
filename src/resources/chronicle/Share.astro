@@ -1,0 +1,95 @@
+---
+import Share2 from '@lucide/astro/icons/share-2';
+import Copy from '@lucide/astro/icons/copy';
+import type { Locale } from '../../lib/site';
+import { translations } from './data/labels';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = translations[locale];
+const services = ['twitter', 'threads', 'facebook', 'linkedin', 'whatsapp', 'line'];
+---
+
+<details class="share" data-text={copy['share.text']}>
+  <summary title={copy['share.button']} aria-label={copy['share.button']}>
+    <Share2 size={17} aria-hidden="true" />
+    <span>{copy['share.button']}</span>
+  </summary>
+  <div class="share-panel parchment">
+    {services.map((service) => (
+      <a data-service={service} target="_blank" rel="noopener noreferrer">
+        {copy['share.' + service]}
+      </a>
+    ))}
+    <button type="button" data-copied={copy['share.copied']}>
+      <Copy size={15} aria-hidden="true" />
+      <span aria-live="polite">{copy['share.copyLink']}</span>
+    </button>
+    <input type="url" readonly hidden aria-label={copy['share.copyLink']} />
+  </div>
+</details>
+<script>
+  const share = document.querySelector<HTMLDetailsElement>('details.share')!;
+  const button = share.querySelector('button')!;
+  const manual = share.querySelector('input')!;
+  const label = button.querySelector('span')!;
+  const original = label.textContent;
+  const text = share.dataset.text!;
+  let timer: number;
+
+  function sharedUrl() {
+    const url = new URL(location.href);
+    // A recipient might have saved a different view on this device.
+    if (url.searchParams.get('view') !== 'graph') url.searchParams.set('view', 'scroll');
+    return url.href;
+  }
+
+  function refreshLinks() {
+    const target = sharedUrl();
+    const url = encodeURIComponent(target);
+    const message = encodeURIComponent(text + ' ' + target);
+    const links: Record<string, string> = {
+      twitter: 'https://twitter.com/intent/tweet?url=' + url + '&text=' + encodeURIComponent(text),
+      threads: 'https://www.threads.net/intent/post?text=' + message,
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + url,
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+      whatsapp: 'https://wa.me/?text=' + message,
+      line: 'https://social-plugins.line.me/lineit/share?url=' + url,
+    };
+    for (const link of share.querySelectorAll<HTMLAnchorElement>('[data-service]')) {
+      link.href = links[link.dataset.service!];
+    }
+    label.textContent = original;
+    manual.hidden = true;
+  }
+
+  button.addEventListener('click', async () => {
+    const target = sharedUrl();
+    try {
+      await navigator.clipboard.writeText(target);
+      label.textContent = button.dataset.copied!;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = original;
+      }, 2000);
+    } catch {
+      manual.value = target;
+      manual.hidden = false;
+      manual.select();
+    }
+  });
+  share.addEventListener('toggle', refreshLinks);
+  window.addEventListener('popstate', refreshLinks);
+  window.addEventListener('hashchange', refreshLinks);
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Node && !share.contains(event.target)) share.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !share.open) return;
+    event.preventDefault();
+    share.open = false;
+    share.querySelector('summary')!.focus();
+  });
+</script>

@@ -1,0 +1,16 @@
+schema_version: 1
+id: chronicle
+type: application
+layout: immersive
+status: published
+featured: true
+cover: ./assets/citadel.webp
+locales:
+  zh-TW:
+    title: 先知列王圖解
+    description: 從時間捲軸與關係圖探索先知與列王的故事。
+    action: 查看圖解
+  en:
+    title: Prophets & Kings Chronicle
+    description: Explore the lives of biblical prophets and kings through timelines and a relationship graph.
+    action: View Chronicle

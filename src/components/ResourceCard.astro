@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Earth from '@lucide/astro/icons/earth';
+import HandHeart from '@lucide/astro/icons/hand-heart';
+import BookOpen from '@lucide/astro/icons/book-open';
+import { isFeatured, resourceCardData, type CatalogResource } from '../lib/catalog';
+import { messages } from '../lib/messages';
+import { getCoverImage } from '../lib/registry';
+import type { Locale } from '../lib/site';
+
+interface Props {
+  resource: CatalogResource;
+  locale: Locale;
+}
+const { resource, locale } = Astro.props;
+const { manifest, id } = resource;
+const { title, description, href, action } = resourceCardData(resource, locale);
+const featured = isFeatured(resource);
+const external = manifest.type === 'external';
+const cover = getCoverImage(id);
+const icon = external ? manifest.icon : undefined;
+const Icon = icon === 'hand-heart' ? HandHeart : icon === 'globe' ? Earth : BookOpen;
+---
+
+<a
+  class:list={['tool', { featured }]}
+  data-resource={id}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  {featured && cover && (
+    <Image
+      class="illustration"
+      src={cover}
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      widths={[480, 800, 1100]}
+      sizes="(max-width: 640px) 100vw, 660px"
+    />
+  )}
+  {!featured && (
+    <span class="tool-icon" data-icon={icon}>
+      <Icon size={25} aria-hidden="true" />
+    </span>
+  )}
+  <div class="tool-copy">
+    <h2>{title}</h2>
+    <p>{description}</p>
+    {featured && (
+      <span class="tool-action">
+        {action ?? messages[locale].open} <ArrowRight size={18} aria-hidden="true" />
+      </span>
+    )}
+  </div>
+  {external ? (
+    <>
+      <ArrowUpRight class="tool-link" size={22} aria-hidden="true" />
+      <span class="sr-only">{messages[locale].newTab}</span>
+    </>
+  ) : (
+    !featured && <ArrowRight class="tool-link" size={22} aria-hidden="true" />
+  )}
+</a>

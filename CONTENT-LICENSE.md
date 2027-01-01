@@ -1,9 +1,9 @@
-# Content, brand and licensing boundaries
+# Content and brand boundaries
 
-The [MIT License](LICENSE) covers the source code, build configuration and tests in this repository. It does not grant rights to the Fruitful Tools / 多果數位 name, logo, favicon, social preview image (`public/og-image.png`), site copy, translations or third-party tool names and descriptions.
+The [MIT license](LICENSE) covers the site's implementation, build configuration and tests. The reusable catalog code includes work by schwannden. See [third-party notices](THIRD-PARTY-NOTICES.md) for the original source and dependency licenses.
 
-Site copy, including the Apostles' Creed text presented on the homepage, is included for this site's presentation. Public visibility of the repository does not grant blanket reuse rights for that text, the branding or the linked services.
+Fruitful Tools / 多果數位 retains its branding. Permission to reuse the code does not extend to the name, logo, favicon, social preview images, copy, translations or the text of the Apostles’ Creed presented here.
 
-The linked tools and services (Chabod, Prayer, 2025 and 2026 Bible Reading, Link Alchemy, SIM Weekly Prayer, Hymns Search and Prophets & Kings Chronicle) are separate products with their own terms, trademarks and content. Linking to them does not imply endorsement or grant reuse rights.
+Chronicle includes the approved timeline records, embedded historical descriptions and references, graph data, translations and original app artwork. These materials are reproduced here for the reader. Check with the respective rights holders before redistributing them. The separate directory cover image has the open-access terms listed in the notices.
 
-The Inter typeface is loaded from Google Fonts under the SIL Open Font License 1.1. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for other dependency notices.
+Prayer, SIM Weekly Prayer and Fruitful Login are independent services. Each service's terms apply on its own site.

@@ -1,0 +1,13 @@
+schema_version: 1
+id: sim-prayer
+type: external
+status: published
+destination: https://prayer.simtaiwan.org/
+icon: globe
+locales:
+  zh-TW:
+    title: SIM每週為萬國禱告
+    description: 跟著時事脈動，與我們同為世界萬國禱告。
+  en:
+    title: SIM Weekly Prayer
+    description: Join us each week in praying for nations around the world.

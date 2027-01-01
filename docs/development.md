@@ -1,6 +1,6 @@
 # Local development
 
-Use Node.js `24.18.0` and npm `11.16.0` as pinned in `.nvmrc`, `package.json` (`engines`, `volta`, `packageManager`) and CI. Confirm the versions with `node -v` and `npm -v`.
+Use Node.js `24.18.0` and npm `11.16.0`, pinned in `.nvmrc` and `package.json`. Check with `node --version` and `npm --version`.
 
 ```sh
 npm ci
@@ -8,45 +8,23 @@ npx playwright install chromium
 npm run dev
 ```
 
-`npm run dev` starts Vite on loopback at [http://127.0.0.1:8080](http://127.0.0.1:8080). Use the up-to-date Chromium installed for Playwright 1.66.1; a cached browser from the same Playwright release is reused.
+Open [localhost:4321](http://localhost:4321/). Restart Astro after adding, moving or deleting a resource folder or changing its route definitions. The build scans these files at startup. The pages are public. No login or Cloudflare credentials are needed for local work.
 
-## Build and preview
+## Production-like preview
 
 ```sh
 npm run build
 npm run preview
 ```
 
-`npm run build` writes deterministic production output to `dist/`. The build has no environment variables or external inputs: public inputs are the checked-in source, `index.html`, `public/` and the lockfile. Running the build twice on the same commit produces the same content-addressed asset filenames.
+Astro writes `dist/` from checked-in source, public assets and dependencies. Wrangler serves that build on [127.0.0.1:8787](http://127.0.0.1:8787/) with the site's actual trailing-slash and 404 behavior. Rebuild after edits. The login service only accepts approved browser origins, so a neutral account link on loopback is expected. Use the mocked [browser tests](testing.md) to exercise account states.
 
-`npm run preview` serves `dist/` with local Wrangler at [http://127.0.0.1:8787](http://127.0.0.1:8787). It needs no Cloudflare account and matches production routing, including `404.html` responses. Rebuild before previewing source changes and stop preview before running Playwright. Wrangler keeps local state in ignored `.wrangler/`.
+## Before a pull request
 
-## Checks and formatting
+Stop preview servers to free ports 8787 and 8791. Run `npm run format`, inspect the diff and run `npm run validate`. This runs ESLint, Prettier, Astro and strict TypeScript checks, Vitest, a separate fixture build, the production build and Playwright. The parity-protected Chronicle imports retain their upstream formatting.
 
-```sh
-npm run lint
-npm run format:check
-npm run typecheck
-npm test
-npm run test:e2e
-npm run validate
-```
+`scripts/build-fixture.mjs` sets `RESOURCES_DIR`, `ASTRO_PUBLIC_DIR` and `ASTRO_OUT_DIR` for the isolated Word Counter build. Leave these unset for normal development and production builds. The fixture writes to `.local/fixtures/dist/`. Generated routes, scratch evidence, caches, screenshots and Wrangler state stay untracked.
 
-`npm run validate` runs every check in sequence with one build: ESLint, Prettier check, strict TypeScript, Vitest, Vite build and Playwright. Run `npm run test:e2e` only after a successful build. See [testing](testing.md) for coverage details.
+## Dependencies
 
-Use `npm run format` to rewrite files with Prettier, then review the diff. `public/` and lockfiles are excluded from formatting.
-
-## Configuration
-
-- `vite.config.ts` sets the `@` alias to `src/` and binds the dev server to `127.0.0.1`.
-- `tsconfig.json` enables strict TypeScript, unused checks and bundler resolution for app, test and config files.
-- `eslint.config.js` combines JavaScript and TypeScript recommended rules with React Hooks, React Refresh, `jsx-a11y` and Prettier compatibility. `src/` uses browser globals; tests and config files use Node globals.
-- `vitest.config.ts` runs Node-based unit tests from `tests/unit/`.
-- `playwright.config.ts` starts `npm run preview` on `127.0.0.1:8787` and runs Desktop Chrome and Pixel 5 projects.
-- `wrangler.json` contains only the Worker name, compatibility date, disabled public URLs and static asset directory configuration.
-
-## Dependency hygiene
-
-Dependencies are pinned to exact versions in `package.json` and locked in `package-lock.json`; `bun.lock` is not used. Update with npm tooling, review `git diff package-lock.json`, and run `npm audit` plus `npm run validate`. Keep grouped routine updates separate from security or major updates. Do not commit credentials, account identifiers or personal paths.
-
-Local scratch evidence, such as baseline captures, belongs under the ignored `.local/` directory. Browser evidence from Playwright is written under ignored `test-results/`.
+Use npm and keep exact versions and one lockfile. Review `package.json`, the lockfile and applicable license notices together. Run `npm ci`, `npm audit` and `npm run validate` after a change. Keep grouped routine updates separate from major upgrades and security fixes. Update Astro and its integrations together when their peer requirements change.

@@ -1,0 +1,9 @@
+---
+import HtmlWidget from '@/components/HtmlWidget.astro';
+import type { ResourceProps as Props } from '@/lib/resource-pages';
+import html from './widget.html?raw';
+
+const { title, locale } = Astro.props;
+---
+
+<HtmlWidget {title} {locale} {html} />

@@ -1,0 +1,431 @@
+@import 'tailwindcss' source(none);
+@source '../components/ResourceCard.astro';
+
+.site-body {
+  margin: 0;
+  background: #f9fcfa;
+  color: #143f31;
+}
+
+.site-root {
+  --forest: #07563e;
+  --leaf: #087853;
+  --line: #d9e9e0;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  min-height: 100svh;
+  padding-inline: var(--gutter);
+  font-family: 'Inter Variable', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 48rem 33rem at 20% 0, #d7f6e6, transparent),
+    radial-gradient(ellipse 52rem 34rem at 92% 9%, #e2f4f5, transparent),
+    linear-gradient(#f4fdf7, #f9fcfa 80%);
+  line-height: 1.6;
+}
+
+.site-root :focus-visible {
+  outline: 3px solid #0d7660;
+  outline-offset: 5px;
+}
+
+.site-skip {
+  position: fixed;
+  top: 0.65rem;
+  left: 1rem;
+  transform: translateY(-160%);
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: white;
+}
+
+.site-skip:focus {
+  transform: none;
+}
+
+.site-root :is(.site-masthead, main, .site-footer) {
+  width: min(100%, 68rem);
+  margin-inline: auto;
+}
+
+.site-masthead {
+  min-height: clamp(4.5rem, 8vw, 6rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--forest);
+}
+
+.brand,
+.jump,
+.tool-action,
+.creed summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+}
+
+.brand {
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+}
+.brand svg {
+  color: var(--leaf);
+}
+.intro {
+  position: relative;
+  text-align: center;
+  isolation: isolate;
+  padding: clamp(2.2rem, 5vw, 4rem) 0 clamp(2.2rem, 5vw, 3.75rem);
+}
+.garden {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.garden i {
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: #7de4b1;
+  opacity: 0.7;
+  transition: translate 650ms ease-out;
+}
+.garden i:nth-child(3n + 1) {
+  background: #afe579;
+}
+.garden i:nth-child(3n + 2) {
+  background: #5fcdab;
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.3rem);
+  font-weight: 800;
+  line-height: 1.17;
+  text-wrap: balance;
+  color: var(--forest);
+  background: linear-gradient(115deg, #004c3c 7%, #087953 53%, #238847 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:lang(en) .intro h1 {
+  max-width: 17em;
+  margin: auto;
+  letter-spacing: -0.045em;
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
+}
+.jump {
+  margin-top: 1.4rem;
+  gap: 0.65rem;
+  color: var(--leaf);
+  font-size: 0.95rem;
+  padding: 0.4rem;
+}
+.jump svg,
+.tool-link,
+.tool-action svg {
+  transition: transform 180ms ease;
+}
+.jump:hover svg {
+  transform: translateY(3px);
+}
+#tools-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  scroll-margin-top: 1rem;
+}
+.tool {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: clamp(1.35rem, 2vw, 2rem);
+  gap: clamp(0.9rem, 1.5vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  color: #103f31;
+  background: #fff;
+  box-shadow:
+    0 6px 20px #17463206,
+    0 1px 3px #17463205;
+  transition:
+    box-shadow 250ms,
+    border-color 250ms;
+}
+.tool:hover {
+  border-color: #a1ccba;
+  box-shadow: 0 8px 28px #17463212;
+}
+.tool h2 {
+  font-size: 1.375rem;
+  font-weight: 720;
+  line-height: 1.4;
+}
+.tool p {
+  font-size: 0.96875rem;
+  margin-top: 0.46rem;
+  color: #496459;
+  text-wrap: pretty;
+}
+.tool-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  color: var(--leaf);
+  background: #e2f6eb;
+  border-radius: 1rem;
+}
+.tool-icon[data-icon='hand-heart'] {
+  background: #e6f1fb;
+  color: #2b6291;
+}
+.tool-link {
+  margin-left: auto;
+  flex: none;
+  color: #477165;
+}
+.tool:hover .tool-link {
+  transform: translate(2px, -2px);
+}
+.featured {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  isolation: isolate;
+  align-items: center;
+  min-height: 19.25rem;
+  padding: clamp(2rem, 4.1vw, 3.6rem);
+  background: #f9f2e6;
+  color: #48311d;
+  border-color: #e5ddcf;
+}
+.featured:hover {
+  border-color: #c8b196;
+}
+.illustration {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 62%;
+  object-fit: cover;
+  object-position: 50% 41%;
+  mask-image: linear-gradient(90deg, transparent 0%, #0009 21%, black 42%);
+}
+.featured .tool-copy {
+  max-width: 45%;
+}
+.featured h2 {
+  font-size: clamp(2rem, 3vw, 2.55rem);
+  line-height: 1.24;
+  font-weight: 770;
+}
+:lang(en) .featured h2 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.featured p {
+  margin-top: 1rem;
+  max-width: 23em;
+  color: #614d38;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.tool-action {
+  margin-top: 1.55rem;
+  border-radius: 2rem;
+  padding: 0.75rem 1.45rem;
+  background: var(--forest);
+  font-size: 0.975rem;
+  color: white;
+  gap: 0.8rem;
+}
+.tool:hover .tool-action {
+  background: var(--leaf);
+}
+.tool:hover .tool-action svg {
+  transform: translateX(3px);
+}
+
+.creed {
+  color: var(--forest);
+  text-align: center;
+  padding: 3.25rem 0;
+}
+.creed summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.5rem 0.8rem;
+  gap: 0.8rem;
+}
+.creed summary::-webkit-details-marker {
+  display: none;
+}
+.cross {
+  position: relative;
+  display: inline-block;
+  height: 1.5rem;
+  width: 3px;
+  border-radius: 1px;
+  background: var(--leaf);
+  margin-inline: 0.45rem;
+}
+.cross::before {
+  content: '';
+  position: absolute;
+  top: 31%;
+  left: -0.385rem;
+  width: 0.96rem;
+  height: 3px;
+  background: inherit;
+  border-radius: 1px;
+}
+.creed[open] svg {
+  transform: rotate(180deg);
+}
+#apostles-creed-content {
+  margin-top: 1.5rem;
+  text-wrap: balance;
+  line-height: 2.1;
+}
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #50685f;
+}
+
+.resource-page {
+  max-width: 62rem;
+  margin: 2rem auto;
+}
+.resource-page h1,
+.error-page h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+.resource-page nav,
+.breadcrumbs__list,
+.breadcrumbs__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.resource-page nav {
+  margin-block: 1rem;
+}
+.resource-page a,
+.error-page a {
+  text-decoration: underline;
+}
+.site-root[data-layout='embedded'] .resource-page {
+  max-width: 44rem;
+}
+.html-widget {
+  width: 100%;
+  min-height: 12rem;
+  margin-top: 2rem;
+  border: 0;
+  border-radius: 1rem;
+}
+.error-page {
+  text-align: center;
+  padding-block: 12vh;
+}
+.error-page section {
+  margin-block: 2rem;
+}
+.error-page h2 {
+  font-weight: 650;
+  font-size: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  #tools-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .brand {
+    font-size: 1.0625rem;
+    gap: 0.28rem;
+  }
+  .brand svg {
+    width: 1.5rem;
+  }
+  .intro h1,
+  :lang(en) .intro h1 {
+    font-size: clamp(1.8rem, 8.6vw, 2.8rem);
+  }
+  .garden i:nth-child(odd) {
+    top: 7% !important;
+  }
+  .garden i:nth-child(even) {
+    top: 83% !important;
+  }
+  .featured {
+    padding: 1.7rem;
+  }
+  .featured p {
+    font-size: 1rem;
+  }
+  .featured h2 {
+    font-size: 1.875rem;
+  }
+  .tool h2 {
+    font-size: 1.175rem;
+  }
+  .tool-icon {
+    width: 2.75rem;
+  }
+}
+@media (max-width: 600px) {
+  .featured {
+    flex-direction: column-reverse;
+    gap: 0;
+    align-items: stretch;
+    padding: 0;
+  }
+  .featured .tool-copy {
+    max-width: none;
+    padding: 1.65rem 1.5rem 0;
+  }
+  .illustration {
+    position: static;
+    width: 100%;
+    height: clamp(10rem, 49vw, 14rem);
+    mask-image: linear-gradient(transparent, #000a 22%, black 44%);
+    object-position: 50% 39%;
+    margin-top: -1.45rem;
+  }
+  .featured h2 {
+    font-size: 1.875rem;
+  }
+  .featured p {
+    margin-top: 0.6rem;
+    line-height: 1.6;
+  }
+  .tool-action {
+    margin-top: 1rem;
+    padding: 0.68rem 1.15rem;
+    font-size: 0.875rem;
+  }
+  .creed {
+    padding: 2rem 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-root * {
+    transition: none;
+  }
+  .garden i {
+    translate: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .intro h1 {
+    -webkit-text-fill-color: currentColor;
+  }
+}

@@ -1,0 +1,109 @@
+---
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import type { Locale } from '../../lib/site';
+import { translations } from './data/labels';
+import { timelines, timelineWidth, ticks, offset } from './timeline';
+import RecordDialog from './RecordDialog.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = translations[locale];
+const sections = timelines(locale);
+const legend = sections.slice(0, 2).flatMap(({ groups }) => groups);
+const zh = locale === 'zh-TW';
+---
+
+<div id="chronicle-scroll" data-initial-offset={offset(970)}>
+  <ul class="timeline-key parchment">
+    {legend.map(({ color, label }) => (
+      <li data-tone={color}>{label}</li>
+    ))}
+  </ul>
+  {sections.map(({ id, label, groups }) => (
+    <section class="roll" aria-labelledby={id + '-heading'}>
+      <div class="roll-header parchment">
+        <h2 id={id + '-heading'}>
+          <button type="button" data-collapse disabled aria-controls={id} aria-expanded="true">
+            <ChevronDown aria-hidden="true" size={20} />
+            <span class="flourish" aria-hidden="true">
+              ❧
+            </span>
+            {label}
+            <span class="flourish" aria-hidden="true">
+              ❧
+            </span>
+          </button>
+        </h2>
+        <div class="scroll-actions" hidden>
+          <span>{copy['timeline.scrollHint']}</span>
+          <button
+            type="button"
+            data-direction="-1"
+            aria-controls={id}
+            aria-label={zh ? '往前瀏覽' : 'Earlier years'}
+          >
+            <ChevronLeft aria-hidden="true" size={17} />
+          </button>
+          <button
+            type="button"
+            data-direction="1"
+            aria-controls={id}
+            aria-label={zh ? '往後瀏覽' : 'Later years'}
+          >
+            <ChevronRight aria-hidden="true" size={17} />
+          </button>
+        </div>
+      </div>
+      <div
+        class="timeline-track"
+        id={id}
+        role="region"
+        aria-labelledby={id + '-heading'}
+        tabindex="0"
+      >
+        <div class="timeline-content" style={{ width: timelineWidth + 'px' }}>
+          <div class="ruler" aria-hidden="true">
+            {ticks.map((year) => (
+              <span class:list={{ major: year % 50 === 0 }} style={{ left: offset(year) + 'px' }}>
+                {year % 50 === 0 && year + ' BC'}
+              </span>
+            ))}
+          </div>
+          {groups.map(({ color, label, bars, height }) => (
+            <div class="timeline-group" data-tone={color}>
+              <h3>{label}</h3>
+              <div class="timeline-bars" style={{ height: height + 'px' }}>
+                {bars.map(({ id, detail, top, left, width }) => (
+                  <button
+                    class="timeline-bar"
+                    type="button"
+                    commandfor={'record-' + id}
+                    command="show-modal"
+                    aria-haspopup="dialog"
+                    title={detail.name + ' · ' + detail.subtitle}
+                    style={{ top: top + 'px', left: left + 'px', width: width + 'px' }}
+                  >
+                    <span>{detail.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  {sections.map(({ id: kind, groups }) =>
+    groups.map(({ color, bars }) =>
+      bars.map(({ id, detail }) => <RecordDialog {id} {kind} {detail} {locale} {color} />),
+    ),
+  )}
+</div>
+<script>
+  import { installTimelines } from './scroll';
+  installTimelines(document.querySelector<HTMLElement>('#chronicle-scroll')!);
+</script>

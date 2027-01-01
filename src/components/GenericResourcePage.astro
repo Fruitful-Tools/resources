@@ -1,0 +1,48 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import Breadcrumbs from './Breadcrumbs.astro';
+import EmbeddedLayout from '../layouts/EmbeddedLayout.astro';
+import StandaloneLayout from '../layouts/StandaloneLayout.astro';
+import { messages } from '../lib/messages';
+import { resolveResourcePage, resourceProps } from '../lib/resource-pages';
+import type { Locale } from '../lib/site';
+
+interface Props {
+  resourceId: string;
+  locale: Locale;
+  relativePath: string;
+  Component: AstroComponentFactory;
+}
+
+const { resourceId, locale, relativePath, Component } = Astro.props;
+const page = await resolveResourcePage(resourceId, locale, relativePath);
+const embedded =
+  page.resource.manifest.type !== 'external' && page.resource.manifest.layout === 'embedded';
+const Layout = embedded ? EmbeddedLayout : StandaloneLayout;
+---
+
+<Layout seo={page.seo} locale={locale}>
+  <article class="resource-page">
+    <Breadcrumbs crumbs={page.crumbs} {locale} />
+    <h1>{page.title}</h1>
+    <p>{page.description}</p>
+    {!embedded && page.cover && (
+      <img
+        src={page.cover.src}
+        alt={page.coverAlt}
+        width={page.cover.width}
+        height={page.cover.height}
+      />
+    )}
+    {page.subnav.length > 1 && (
+      <nav aria-label={messages[locale].resourceNavLabel}>
+        {page.subnav.map((item) => (
+          <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    )}
+    <Component {...resourceProps(page)} />
+  </article>
+</Layout>

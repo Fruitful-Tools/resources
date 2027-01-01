@@ -1,0 +1,16 @@
+---
+import EditorialLayout from './EditorialLayout.astro';
+import type { Seo } from '../lib/seo';
+import type { Locale } from '../lib/site';
+
+interface Props {
+  seo: Seo;
+  locale: Locale;
+}
+
+const { seo, locale } = Astro.props;
+---
+
+<EditorialLayout seo={seo} locale={locale} variant="embedded">
+  <slot />
+</EditorialLayout>
