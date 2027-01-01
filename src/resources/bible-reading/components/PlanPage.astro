@@ -1,0 +1,453 @@
+---
+import Book from '@lucide/astro/icons/book';
+import BookOpen from '@lucide/astro/icons/book-open';
+import CalendarDays from '@lucide/astro/icons/calendar-days';
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import Cross from '@lucide/astro/icons/cross';
+import ExternalLink from '@lucide/astro/icons/external-link';
+import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import Heart from '@lucide/astro/icons/heart';
+import Leaf from '@lucide/astro/icons/leaf';
+import Wrench from '@lucide/astro/icons/wrench';
+import X from '@lucide/astro/icons/x';
+import { messages } from '../../../lib/messages';
+import type { Locale } from '../../../lib/site';
+import { localizePath } from '../../../lib/urls';
+import { bookBySlug, bookName } from '../data/books';
+import { dayColumn, formatDate, weekdayName } from '../data/dates';
+import { copy } from '../data/labels';
+import { lentText, type DailyPlan, type ReadingEntry } from '../data/plan';
+import { buildPlanLayout, buildRuntimeData } from '../data/plan-view';
+
+interface Props {
+  locale: Locale;
+  plan: DailyPlan;
+}
+
+type RowView =
+  | { date: string; column: number; kind: 'reading'; title: string; sub: string }
+  | { date: string; column: number; kind: 'rest'; title: string }
+  | { date: string; column: number; kind: 'lent'; title: string };
+type DayCardView =
+  | {
+      date: string;
+      dateLabel: string;
+      weekday: string;
+      kind: 'reading';
+      title: string;
+      sub: string;
+    }
+  | { date: string; dateLabel: string; weekday: string; kind: 'rest'; title: string }
+  | {
+      date: string;
+      dateLabel: string;
+      weekday: string;
+      kind: 'lent';
+      tag: string;
+      title: string;
+      sub: string;
+    };
+
+const { locale, plan } = Astro.props;
+const text = copy[locale];
+const base = localizePath(locale, 'bible-reading');
+const layout = buildPlanLayout(plan, locale);
+const runtime = buildRuntimeData(plan, layout, locale, base);
+const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+const listSeparator = locale === 'zh-TW' ? '、' : ', ';
+
+const displayName = (entry: ReadingEntry) =>
+  entry.book ? bookName(bookBySlug(entry.book)!, locale) : text.restTitle;
+
+const months = layout.months.map((month) => ({
+  key: month.key,
+  name: month.name,
+  title: month.title,
+  firstDate: month.firstDate,
+  dayCount: month.dayCount,
+  bookNames: month.bookNames,
+  weeks: month.weeks.map((week) => ({
+    label: week.label,
+    rows: week.entries.map((entry): RowView => {
+      const column = dayColumn(entry.date);
+      if (entry.reading) {
+        if (entry.reading.chapter !== null && entry.reading.book) {
+          return {
+            kind: 'reading',
+            date: entry.date,
+            column,
+            title: displayName(entry.reading),
+            sub: text.chapter(entry.reading.chapter),
+          };
+        }
+        return { kind: 'rest', date: entry.date, column, title: text.restTitle };
+      }
+      const lent = lentText(entry.lent!, locale);
+      return { kind: 'lent', date: entry.date, column, title: `${text.lent}: ${lent.theme}` };
+    }),
+  })),
+}));
+
+const weeks = layout.weeks.map((week) => ({
+  start: week.start,
+  title: week.title,
+  days: week.days.map((day): DayCardView => {
+    const baseDay = {
+      date: day.date,
+      dateLabel: formatDate(day.date, locale),
+      weekday: weekdayName(day.date, locale),
+    };
+    if (day.reading) {
+      if (day.reading.chapter !== null && day.reading.book) {
+        return {
+          kind: 'reading',
+          ...baseDay,
+          title: displayName(day.reading),
+          sub: text.chapter(day.reading.chapter),
+        };
+      }
+      return { kind: 'rest', ...baseDay, title: text.restTitle };
+    }
+    if (day.lent) {
+      const lent = lentText(day.lent, locale);
+      return {
+        kind: 'lent',
+        ...baseDay,
+        tag: `${text.lent} · ${lent.week}`,
+        title: lent.theme,
+        sub: lent.scripture,
+      };
+    }
+    return { kind: 'rest', ...baseDay, title: text.meditationPrayer };
+  }),
+}));
+---
+
+<div class="bible-plan" data-plan-root>
+  <div class="bible-controls" data-controls hidden>
+    <div class="bible-controls-row">
+      <nav class="bible-views" aria-label={text.viewSwitch}>
+        <a href="?view=week" data-nav data-view-link="week">
+          {text.week}
+        </a>
+        <a href="?view=month" data-nav data-view-link="month">
+          {text.month}
+        </a>
+        <a href="?view=year" data-nav data-view-link="year">
+          {text.year}
+        </a>
+      </nav>
+      <a class="bible-today-link" data-jump-today data-nav href="?view=week" hidden>
+        <CalendarDays size={16} aria-hidden="true" />
+        {text.today}
+      </a>
+    </div>
+    <div class="bible-period">
+      <a class="bible-period-arrow" data-period-prev data-nav hidden>
+        <ChevronLeft size={20} aria-hidden="true" />
+      </a>
+      <h2 class="bible-period-title" data-period-title>
+        {plan.year}
+      </h2>
+      <a class="bible-period-arrow" data-period-next data-nav hidden>
+        <ChevronRight size={20} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
+  <div class="bible-today" data-today hidden>
+    <h3 class="bible-subheading">{text.todayProgress}</h3>
+    <div data-today-card></div>
+  </div>
+
+  <section class="bible-view" data-view="year" aria-label={text.yearView}>
+    <div class="bible-year-grid">
+      {months.map((month) =>
+        month.dayCount === 0 ? (
+          <div class="bible-month-card is-empty">
+            <span class="bible-month-name">{month.name}</span>
+            <span class="bible-month-empty">{text.noReadings}</span>
+          </div>
+        ) : (
+          <a
+            class="bible-month-card"
+            href={`?view=month&date=${month.firstDate}`}
+            data-nav
+            data-month-card={month.key}
+          >
+            <span class="bible-month-head">
+              <span class="bible-month-name">{month.name}</span>
+              <span class="bible-current-dot" aria-hidden="true" />
+            </span>
+            <span class="bible-month-count">
+              <Book size={14} aria-hidden="true" />
+              {text.days(month.dayCount)}
+            </span>
+            <span class="bible-month-books">
+              {month.bookNames.slice(0, 3).join(listSeparator)}
+              {month.bookNames.length > 3 ? '…' : ''}
+            </span>
+          </a>
+        ),
+      )}
+    </div>
+  </section>
+
+  {months.map((month) => (
+    <section
+      class="bible-view"
+      data-view="month"
+      data-month={month.key}
+      hidden
+      aria-label={month.title}
+    >
+      {month.weeks.length === 0 ? (
+        <p class="bible-empty">{text.noReadings}</p>
+      ) : (
+        <div class="bible-month-weeks">
+          {month.weeks.map((week) => (
+            <article class="bible-week-card">
+              <p class="bible-week-label">{week.label}</p>
+              <ul class="bible-month-list">
+                {week.rows.map((row) => (
+                  <li style={`--day-col:${row.column}`}>
+                    {row.kind === 'reading' && (
+                      <button
+                        type="button"
+                        class="bible-row"
+                        data-reading-date={row.date}
+                        data-date={row.date}
+                        aria-haspopup="dialog"
+                      >
+                        <span class="bible-row-icon">
+                          <Book size={16} aria-hidden="true" />
+                        </span>
+                        <span class="bible-row-date">{formatDate(row.date, locale)}</span>
+                        <span class="bible-row-title">{row.title}</span>
+                        <span class="bible-row-sub">{row.sub}</span>
+                        <span class="bible-today-pill" hidden>
+                          {text.today}
+                        </span>
+                      </button>
+                    )}
+                    {row.kind === 'rest' && (
+                      <div class="bible-row bible-row-rest" data-date={row.date}>
+                        <span class="bible-row-icon">
+                          <Leaf size={16} aria-hidden="true" />
+                        </span>
+                        <span class="bible-row-date">{formatDate(row.date, locale)}</span>
+                        <span class="bible-row-title">{row.title}</span>
+                        <span class="bible-today-pill" hidden>
+                          {text.today}
+                        </span>
+                      </div>
+                    )}
+                    {row.kind === 'lent' && (
+                      <button
+                        type="button"
+                        class="bible-row bible-row-lent"
+                        data-lent-date={row.date}
+                        data-date={row.date}
+                        aria-haspopup="dialog"
+                      >
+                        <span class="bible-row-icon">
+                          <Cross size={16} aria-hidden="true" />
+                        </span>
+                        <span class="bible-row-date">{formatDate(row.date, locale)}</span>
+                        <span class="bible-row-title">{row.title}</span>
+                        <span class="bible-today-pill" hidden>
+                          {text.today}
+                        </span>
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  ))}
+
+  {weeks.map((week) => (
+    <section
+      class="bible-view"
+      data-view="week"
+      data-week-start={week.start}
+      hidden
+      aria-label={week.title}
+    >
+      <h3 class="bible-subheading">{text.thisWeek}</h3>
+      <div class="bible-week-list">
+        {week.days.map((day) =>
+          day.kind === 'reading' ? (
+            <button
+              type="button"
+              class="bible-card"
+              data-reading-date={day.date}
+              data-date={day.date}
+              aria-haspopup="dialog"
+            >
+              <span class="bible-card-top">
+                <span class="bible-card-icon">
+                  <Book size={18} aria-hidden="true" />
+                </span>
+                <span class="bible-card-meta">
+                  <span>{day.dateLabel}</span>
+                  <span>{day.weekday}</span>
+                </span>
+              </span>
+              <span class="bible-card-book">{day.title}</span>
+              <span class="bible-card-foot">
+                <span class="bible-card-sub">{day.sub}</span>
+                <span class="bible-today-pill" hidden>
+                  {text.today}
+                </span>
+              </span>
+            </button>
+          ) : day.kind === 'lent' ? (
+            <button
+              type="button"
+              class="bible-card bible-card-lent"
+              data-lent-date={day.date}
+              data-date={day.date}
+              aria-haspopup="dialog"
+            >
+              <span class="bible-card-top">
+                <span class="bible-card-icon">
+                  <Cross size={18} aria-hidden="true" />
+                </span>
+                <span class="bible-card-meta">
+                  <span>{day.dateLabel}</span>
+                  <span>{day.weekday}</span>
+                </span>
+              </span>
+              <span class="bible-lent-tag">{day.tag}</span>
+              <span class="bible-card-book">{day.title}</span>
+              <span class="bible-card-foot">
+                <span class="bible-card-sub">{day.sub}</span>
+                <span class="bible-today-pill" hidden>
+                  {text.today}
+                </span>
+              </span>
+            </button>
+          ) : (
+            <div class="bible-card bible-card-rest" data-date={day.date}>
+              <span class="bible-card-top">
+                <span class="bible-card-icon">
+                  <Leaf size={18} aria-hidden="true" />
+                </span>
+                <span class="bible-card-meta">
+                  <span>{day.dateLabel}</span>
+                  <span>{day.weekday}</span>
+                </span>
+              </span>
+              <span class="bible-card-book">{day.title}</span>
+              <span class="bible-card-foot">
+                <span class="bible-today-pill" hidden>
+                  {text.today}
+                </span>
+              </span>
+            </div>
+          ),
+        )}
+      </div>
+    </section>
+  ))}
+
+  <template data-icon="book">
+    <Book size={20} aria-hidden="true" />
+  </template>
+  <template data-icon="leaf">
+    <Leaf size={20} aria-hidden="true" />
+  </template>
+  <template data-icon="cross">
+    <Cross size={20} aria-hidden="true" />
+  </template>
+
+  <dialog id="reading-dialog" class="bible-dialog" aria-labelledby="reading-dialog-title">
+    <div class="bible-dialog-top">
+      <p class="bible-dialog-kicker" data-reading-meta></p>
+      <form method="dialog" class="bible-dialog-close">
+        <button type="submit" aria-label={text.close} title={text.close}>
+          <X size={18} aria-hidden="true" />
+        </button>
+      </form>
+    </div>
+    <h2 id="reading-dialog-title" class="bible-dialog-title" data-reading-title></h2>
+    <div class="bible-dialog-actions">
+      <a
+        class="bible-button bible-button-primary"
+        data-reading-bible
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <ExternalLink size={17} aria-hidden="true" />
+        {text.readNow}
+        <span class="bible-visually-hidden">{messages[locale].newTab}</span>
+      </a>
+      <a class="bible-button" data-reading-guide href={`${base}meditation-guide/`}>
+        <Heart size={17} aria-hidden="true" />
+        {text.guide}
+      </a>
+      <a class="bible-button" data-reading-book href={base}>
+        <GraduationCap size={17} aria-hidden="true" />
+        {text.studyBook}
+      </a>
+    </div>
+  </dialog>
+
+  <dialog id="lent-dialog" class="bible-dialog" aria-labelledby="lent-dialog-title">
+    <div class="bible-dialog-top">
+      <p class="bible-dialog-kicker bible-kicker-lent" data-lent-kicker></p>
+      <form method="dialog" class="bible-dialog-close">
+        <button type="submit" aria-label={text.close} title={text.close}>
+          <X size={18} aria-hidden="true" />
+        </button>
+      </form>
+    </div>
+    <h2 id="lent-dialog-title" class="bible-dialog-title" data-lent-title></h2>
+    <div class="bible-lent-body">
+      <section class="bible-dialog-section">
+        <p class="bible-dialog-label">
+          <BookOpen size={17} aria-hidden="true" />
+          {text.scripture}
+        </p>
+        <p class="bible-dialog-scripture" data-lent-scripture></p>
+        <p class="bible-dialog-link">
+          <a data-lent-bible target="_blank" rel="noopener noreferrer">
+            {text.readScripture}
+            <span class="bible-visually-hidden">{messages[locale].newTab}</span>
+          </a>
+        </p>
+      </section>
+      <section class="bible-dialog-section">
+        <p class="bible-dialog-label">
+          <Heart size={17} aria-hidden="true" />
+          {text.message}
+        </p>
+        <p class="bible-dialog-text" data-lent-message></p>
+      </section>
+      <section class="bible-dialog-practice">
+        <p class="bible-dialog-practice-label">{text.weeklyPractice}</p>
+        <p class="bible-dialog-text" data-lent-action></p>
+      </section>
+      <section class="bible-dialog-section" data-lent-tools-row>
+        <p class="bible-dialog-label">
+          <Wrench size={17} aria-hidden="true" />
+          {text.tools}
+        </p>
+        <p class="bible-dialog-text" data-lent-tools></p>
+      </section>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-plan-data set:html={safeJson(runtime)} />
+</div>
+
+<script>
+  import { installPlan } from '../client/plan';
+  installPlan();
+</script>

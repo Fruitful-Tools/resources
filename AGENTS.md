@@ -1,6 +1,6 @@
 # Repository guidance
 
-This repository serves the bilingual Fruitful Tools directory, Chronicle and Scribal Tradition at [resources.fruitful-tools.com](https://resources.fruitful-tools.com/). Keep the public pages useful without a session. Preserve the Fruitful identity, Apostles’ Creed reveal, `#tools-section`, real missing-page responses and language-specific URLs.
+This repository serves the bilingual Fruitful Tools directory, Chronicle, Bible Reading and Scribal Tradition at [resources.fruitful-tools.com](https://resources.fruitful-tools.com/). Keep the public pages useful without a session. Preserve the Fruitful identity, Apostles’ Creed reveal, `#tools-section`, real missing-page responses and language-specific URLs.
 
 ## Design work
 

@@ -3,14 +3,21 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { JSDOM } from 'jsdom';
 import { test, expect } from './public';
 import { creed } from '../../src/content/creed';
+import { books } from '../../src/resources/bible-reading/data/books';
 import { SITE_ORIGIN, LOCALES, SITE_TAGLINE } from '../../src/lib/site';
 
 const external = ['https://prayer.fruitful-tools.com/', 'https://prayer.simtaiwan.org/'];
+const biblePages = ['', 'meditation-guide', 'books', ...books.map((book) => `books/${book.slug}`)];
+const bibleRoutes = biblePages.flatMap((page) => {
+  const suffix = 'bible-reading/' + (page ? page + '/' : '');
+  return ['/' + suffix, '/en/' + suffix];
+});
 const routes = [
   '/',
   '/en/',
   '/chronicle/',
   '/en/chronicle/',
+  ...bibleRoutes,
   '/scribal-tradition/',
   '/en/scribal-tradition/',
 ];
@@ -41,9 +48,11 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     const locale = path.startsWith('/en/') ? 'en' : 'zh-TW';
     const resource = path.includes('chronicle')
       ? 'chronicle'
-      : path.includes('scribal-tradition')
-        ? 'scribal-tradition'
-        : undefined;
+      : path.includes('bible-reading')
+        ? 'bible-reading'
+        : path.includes('scribal-tradition')
+          ? 'scribal-tradition'
+          : undefined;
     const base = resource ? `/${resource}/` : '/';
     checkIcons(document);
     expect(document.querySelector('html')?.getAttribute('lang')).toBe(locale);
@@ -58,7 +67,12 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
       document.title,
     );
-    const folder = resource === 'chronicle' ? '/assets/chronicle' : '';
+    const folder =
+      resource === 'chronicle'
+        ? '/assets/chronicle'
+        : resource === 'bible-reading'
+          ? '/assets/bible-reading'
+          : '';
     const preview = SITE_ORIGIN + folder + (locale === 'en' ? '/og-image-en.png' : '/og-image.png');
     expect(document.querySelector('[property="og:image"]')?.getAttribute('content')).toBe(preview);
     expect(document.querySelector('[property="og:image:width"]')?.getAttribute('content')).toBe(
@@ -71,9 +85,10 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     expect(document.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe(
       locale === 'en' ? 'en_US' : 'zh_TW',
     );
+    const zhPath = path.startsWith('/en/') ? path.slice('/en'.length) : path;
     for (const lang of ['zh-TW', 'en', 'x-default']) {
       expect(document.querySelector('link[hreflang="' + lang + '"]')?.getAttribute('href')).toBe(
-        SITE_ORIGIN + (lang === 'en' ? '/en' : '') + base,
+        SITE_ORIGIN + (lang === 'en' ? '/en' + zhPath : zhPath),
       );
     }
     expect(document.querySelectorAll('link[rel="alternate"]')).toHaveLength(3);
@@ -97,6 +112,7 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
       });
       expect(graph[2].itemListElement.map((item: { url: string }) => item.url)).toEqual([
         SITE_ORIGIN + path + 'chronicle/',
+        SITE_ORIGIN + path + 'bible-reading/',
         external[0],
         SITE_ORIGIN + path + 'scribal-tradition/',
         external[1],
@@ -113,6 +129,14 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
       expect(json[0].name).toBe(locale === 'en' ? 'Prophets & Kings Chronicle' : '先知列王圖解');
       expect(document.querySelectorAll('.timeline-bar')).toHaveLength(86);
       expect(document.querySelectorAll('#record-solomon')).toHaveLength(1);
+    } else if (resource === 'bible-reading') {
+      const root = path === '/bible-reading/' || path === '/en/bible-reading/';
+      expect(json[0]).toMatchObject({
+        '@type': root ? 'WebApplication' : 'Article',
+        url: SITE_ORIGIN + path,
+        inLanguage: locale,
+      });
+      expect(document.querySelector('.bible-reading')).toBeTruthy();
     } else {
       expect(json[0]).toMatchObject({
         '@type': 'CreativeWork',
@@ -145,6 +169,8 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
   for (const url of [
     SITE_ORIGIN + '/chronicle/',
     SITE_ORIGIN + '/en/chronicle/',
+    SITE_ORIGIN + '/bible-reading/',
+    SITE_ORIGIN + '/en/bible-reading/',
     SITE_ORIGIN + '/scribal-tradition/',
     SITE_ORIGIN + '/en/scribal-tradition/',
     ...external,
@@ -247,12 +273,13 @@ test.describe('without JavaScript', () => {
       await page.locator('a[href="#tools-section"]').click();
       await expect(page.locator('#tools-section')).toBeInViewport();
       const cards = page.locator('#tools-section a');
-      await expect(cards).toHaveCount(4);
+      await expect(cards).toHaveCount(5);
       await expect(cards.locator('h2')).toHaveText(
         zh
-          ? ['先知列王圖解', '禱告', '新約希臘文聖經的變遷', 'SIM每週為萬國禱告']
+          ? ['先知列王圖解', '讀經計劃', '禱告', '新約希臘文聖經的變遷', 'SIM每週為萬國禱告']
           : [
               'Prophets & Kings Chronicle',
+              'Bible Reading',
               'Prayer',
               'Transmission of the Greek New Testament',
               'SIM Weekly Prayer',
@@ -260,12 +287,14 @@ test.describe('without JavaScript', () => {
       );
       await expect(cards.first()).toHaveClass(/featured/);
       await expect(cards.first()).toHaveAttribute('href', home + 'chronicle/');
-      await expect(cards.nth(2)).toHaveAttribute('href', home + 'scribal-tradition/');
-      await expect(cards.nth(2)).not.toHaveAttribute('target', '_blank');
-      await expect(cards.nth(2)).toHaveCSS('background-color', 'rgb(12, 73, 56)');
+      await expect(cards.nth(1)).toHaveAttribute('href', home + 'bible-reading/');
+      await expect(cards.nth(1)).not.toHaveAttribute('target', '_blank');
+      await expect(cards.nth(3)).toHaveAttribute('href', home + 'scribal-tradition/');
+      await expect(cards.nth(3)).not.toHaveAttribute('target', '_blank');
+      await expect(cards.nth(3)).toHaveCSS('background-color', 'rgb(12, 73, 56)');
       const externalCards: Array<[number, string]> = [
-        [1, external[0]],
-        [3, external[1]],
+        [2, external[0]],
+        [4, external[1]],
       ];
       for (const [index, href] of externalCards) {
         const card = cards.nth(index);
@@ -329,6 +358,18 @@ for (const path of [
   '/en/chronicle/',
   '/chronicle/?view=graph',
   '/en/chronicle/?view=graph',
+  '/bible-reading/',
+  '/en/bible-reading/',
+  '/bible-reading/?view=week&date=2026-03-04',
+  '/en/bible-reading/?view=week&date=2026-03-04',
+  '/bible-reading/?view=month&date=2026-02-01',
+  '/en/bible-reading/?view=month&date=2026-02-01',
+  '/bible-reading/meditation-guide/',
+  '/en/bible-reading/meditation-guide/',
+  '/bible-reading/books/',
+  '/en/bible-reading/books/',
+  '/bible-reading/books/matthew/',
+  '/en/bible-reading/books/matthew/',
   '/scribal-tradition/',
   '/en/scribal-tradition/',
 ]) {

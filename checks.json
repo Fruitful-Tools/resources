@@ -15,6 +15,46 @@
     "mime": "text/html"
   },
   {
+    "path": "/bible-reading/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/en/bible-reading/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/bible-reading/meditation-guide/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/en/bible-reading/meditation-guide/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/bible-reading/books/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/en/bible-reading/books/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/bible-reading/books/matthew/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/en/bible-reading/books/matthew/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
     "path": "/scribal-tradition/",
     "status": 200,
     "mime": "text/html"
@@ -91,6 +131,16 @@
   },
   {
     "path": "/assets/chronicle/og-image-en.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/bible-reading/og-image.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/bible-reading/og-image-en.png",
     "status": 200,
     "mime": "image/png"
   }

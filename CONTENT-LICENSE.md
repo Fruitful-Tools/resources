@@ -8,4 +8,6 @@ Chronicle includes the approved timeline records, embedded historical descriptio
 
 The Scribal Tradition course notes, titled 新約希臘文聖經的變遷, are migrated from [Fruitful-Tools/biblical-transcript-app](https://github.com/Fruitful-Tools/biblical-transcript-app). The source credits author 蟻安廷 and 台灣聖經公會. The English edition is a translation of the same notes. Check with the rights holders before redistributing this material.
 
+The Bible Reading plan, Lent meditations, meditation guide and study resource links are migrated from [Fruitful-Tools/bible-reading-2026](https://github.com/Fruitful-Tools/bible-reading-2026). The study resources link to videos by David Pawson and audio lessons from GOOD TV and fungclass.fhl.net; the player loads those third-party media directly. Check with the rights holders before redistributing this material.
+
 Prayer, SIM Weekly Prayer and Fruitful Login are independent services. Each service's terms apply on its own site.

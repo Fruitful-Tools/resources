@@ -1,0 +1,51 @@
+---
+import type { ResourceProps as Props } from '../../lib/resource-pages';
+import BookPage from './components/BookPage.astro';
+import BooksPage from './components/BooksPage.astro';
+import GuidePage from './components/GuidePage.astro';
+import PlanPage from './components/PlanPage.astro';
+import Shell from './components/Shell.astro';
+import { yearPlanTitle } from './data/labels';
+import { newestPlan, planForYear } from './data/plans';
+
+const { locale, path, homeHref, title, language } = Astro.props;
+
+let section: 'plan' | 'guide' | 'books' = 'plan';
+let heading: string;
+let activeYear: number | undefined;
+let planYear: number | undefined;
+let bookSlug: string | undefined;
+
+if (path === '') {
+  planYear = newestPlan().year;
+  activeYear = planYear;
+  heading = yearPlanTitle(planYear, locale);
+} else if (/^\d{4}$/.test(path)) {
+  const plan = planForYear(Number(path));
+  if (!plan) throw new Error(`No reading plan for "${path}".`);
+  planYear = plan.year;
+  activeYear = plan.year;
+  heading = yearPlanTitle(plan.year, locale);
+} else if (path === 'meditation-guide') {
+  section = 'guide';
+  heading = title;
+} else if (path === 'books') {
+  section = 'books';
+  heading = title;
+} else if (path.startsWith('books/')) {
+  section = 'books';
+  heading = title;
+  bookSlug = path.slice('books/'.length);
+} else {
+  throw new Error(`Unknown bible-reading path "${path}".`);
+}
+
+const plan = planYear !== undefined ? planForYear(planYear) : undefined;
+---
+
+<Shell {locale} {language} {homeHref} {heading} {section} {activeYear}>
+  {plan?.kind === 'daily' && <PlanPage locale={locale} plan={plan} />}
+  {section === 'guide' && <GuidePage {locale} />}
+  {section === 'books' && !bookSlug && <BooksPage {locale} />}
+  {bookSlug && <BookPage locale={locale} book={bookSlug} />}
+</Shell>

@@ -1,0 +1,11 @@
+---
+import type { Segment } from '../data/guide-types';
+
+interface Props {
+  content: Segment[];
+}
+
+const { content } = Astro.props;
+---
+
+{content.map((segment) => (segment.strong ? <strong>{segment.text}</strong> : segment.text))}

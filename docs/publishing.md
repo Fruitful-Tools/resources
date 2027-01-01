@@ -16,9 +16,10 @@ Inspect the Actions summary for the source commit, workflow commit, manifest dig
 
 After the owner's release, verify the following on HTTPS.
 
-1. Compare `/_release.json` with the Actions result. Check both homepages, both Chronicle pages, both Scribal Tradition pages, the sitemap, `robots.txt`, `llms.txt`, the favicon, social images and a missing path. Confirm the two prayer links reach the intended services.
+1. Compare `/_release.json` with the Actions result. Check both homepages, both Chronicle pages, both Scribal Tradition pages, both Bible Reading homepages, the sitemap, `robots.txt`, `llms.txt`, the favicon, social images and a missing path. Confirm the two prayer links reach the intended services.
 2. Test Chronicle at `/chronicle/` and `/en/chronicle/?view=graph`. Follow the language switcher and return to `#tools-section`. Confirm the existing home redirect preserves the path and query and the browser lands on the requested fragment.
-3. In a signed-out browser, follow **Sign in** from `/en/chronicle/?view=graph#main-content`. Use an approved account. Confirm the localized return URL, graph view, display name or fallback and hosted account link. Sign out on the account page and revisit Resources. Check the status in both languages. Keep session responses, cookies and identifying information out of screenshots and logs.
+3. Test Bible Reading at `/bible-reading/?view=week&date=2026-03-04` and `/en/bible-reading/?view=month&date=2026-02-01`. Open a reading dialog and a Lent dialog, try a Chinese book page and its audio player, keep the query through the language switcher and return to `#tools-section`.
+4. In a signed-out browser, follow **Sign in** from `/en/chronicle/?view=graph#main-content`. Use an approved account. Confirm the localized return URL, graph view, display name or fallback and hosted account link. Sign out on the account page and revisit Resources. Check the status in both languages. Keep session responses, cookies and identifying information out of screenshots and logs.
 
 ## Restore a verified Worker version
 

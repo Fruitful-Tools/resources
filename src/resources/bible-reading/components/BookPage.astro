@@ -1,0 +1,145 @@
+---
+import ExternalLink from '@lucide/astro/icons/external-link';
+import Headphones from '@lucide/astro/icons/headphones';
+import Pause from '@lucide/astro/icons/pause';
+import Play from '@lucide/astro/icons/play';
+import Video from '@lucide/astro/icons/video';
+import { messages } from '../../../lib/messages';
+import type { Locale } from '../../../lib/site';
+import { bookBySlug, isBookSlug } from '../data/books';
+import { copy } from '../data/labels';
+import { resourcesFor, type AudioResource, type YouTubeResource } from '../data/study-resources';
+
+interface Props {
+  locale: Locale;
+  book: string;
+}
+
+const { locale, book: slug } = Astro.props;
+const text = copy[locale];
+const book = isBookSlug(slug) ? bookBySlug(slug) : undefined;
+if (!book) throw new Error(`Unknown book "${slug}"`);
+const resources = resourcesFor(book.slug, locale);
+const videos = resources.filter((item): item is YouTubeResource => item.type === 'YouTubeVideo');
+const audio = resources.filter((item): item is AudioResource => item.type === 'Audio');
+const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+---
+
+<div class="bible-book">
+  {videos.length > 0 && (
+    <section class="bible-book-section" aria-labelledby="video-heading">
+      <h2 class="bible-section-heading" id="video-heading">
+        <Video size={20} aria-hidden="true" />
+        {text.videoResources}
+      </h2>
+      <ul class="bible-video-list">
+        {videos.map((video) => (
+          <li>
+            <a class="bible-video" href={video.url} target="_blank" rel="noopener noreferrer">
+              <span class="bible-video-body">
+                <span class="bible-video-title">{video.title}</span>
+                <span class="bible-video-author">{video.author}</span>
+              </span>
+              <ExternalLink size={16} aria-hidden="true" />
+              <span class="bible-visually-hidden">{messages[locale].newTab}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {audio.length > 0 && (
+    <section class="bible-book-section" aria-labelledby="audio-heading">
+      <h2 class="bible-section-heading" id="audio-heading">
+        <Headphones size={20} aria-hidden="true" />
+        {text.audioLessons}
+      </h2>
+      {audio.map((series) => (
+        <article
+          class="bible-audio-card"
+          data-audio-root
+          data-label-play={text.play}
+          data-label-pause={text.pause}
+        >
+          <header class="bible-audio-head">
+            <h3 class="bible-audio-title">{series.title}</h3>
+            <p class="bible-audio-meta">
+              {series.instructor || series.author}
+              {series.total_lessons ? ` · ${text.lessons(series.total_lessons)}` : ''}
+            </p>
+          </header>
+          <div class="bible-player">
+            <div class="bible-player-top">
+              <button
+                type="button"
+                class="bible-player-toggle"
+                data-audio-toggle
+                aria-label={text.play}
+              >
+                <span data-icon-play>
+                  <Play size={20} aria-hidden="true" />
+                </span>
+                <span data-icon-pause hidden>
+                  <Pause size={20} aria-hidden="true" />
+                </span>
+              </button>
+              <div class="bible-player-now">
+                <p class="bible-player-title" data-audio-now>
+                  {series.items[0]?.title}
+                </p>
+                <p class="bible-player-series">{series.title}</p>
+              </div>
+              <button type="button" class="bible-player-speed" data-audio-speed>
+                <span class="bible-visually-hidden">{text.playbackSpeed}</span>
+                <span data-audio-speed-value>1x</span>
+              </button>
+            </div>
+            <div class="bible-player-track">
+              <input
+                type="range"
+                class="bible-player-seek"
+                data-audio-seek
+                min="0"
+                max="100"
+                step="1"
+                value="0"
+                aria-label={text.seek}
+              />
+              <div class="bible-player-times">
+                <span data-audio-current>0:00</span>
+                <span data-audio-duration>0:00</span>
+              </div>
+            </div>
+            <ol class="bible-lessons">
+              {series.items.map((item, index) => (
+                <li>
+                  <button type="button" class="bible-lesson" data-audio-index={index}>
+                    <span class="bible-lesson-number" aria-hidden="true">
+                      {item.lesson}
+                    </span>
+                    <span class="bible-lesson-title">{item.title}</span>
+                    {item.duration && <span class="bible-lesson-duration">{item.duration}</span>}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <audio data-audio-element preload="metadata" />
+          </div>
+          <script
+            type="application/json"
+            data-audio-data
+            set:html={safeJson(series.items.map((item) => ({ title: item.title, url: item.url })))}
+          />
+        </article>
+      ))}
+    </section>
+  )}
+
+  {resources.length === 0 && <p class="bible-empty">{text.noResources}</p>}
+</div>
+
+<script>
+  import { installAudioPlayers } from '../client/audio';
+  installAudioPlayers();
+</script>

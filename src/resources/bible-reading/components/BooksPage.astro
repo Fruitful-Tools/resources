@@ -1,0 +1,28 @@
+---
+import Book from '@lucide/astro/icons/book';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import type { Locale } from '../../../lib/site';
+import { localizePath } from '../../../lib/urls';
+import { bookName, books } from '../data/books';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const base = localizePath(locale, 'bible-reading');
+---
+
+<ul class="bible-book-grid">
+  {books.map((book) => (
+    <li>
+      <a class="bible-book-card" href={`${base}books/${book.slug}/`}>
+        <span class="bible-book-icon">
+          <Book size={18} aria-hidden="true" />
+        </span>
+        <span class="bible-book-name">{bookName(book, locale)}</span>
+        <ChevronRight class="bible-book-arrow" size={17} aria-hidden="true" />
+      </a>
+    </li>
+  ))}
+</ul>
