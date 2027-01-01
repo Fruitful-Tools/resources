@@ -10,6 +10,17 @@ npm run dev
 
 Open [localhost:4321](http://localhost:4321/). Restart Astro after adding, moving or deleting a resource folder or changing its route definitions. The build scans these files at startup. The pages are public. No login or Cloudflare credentials are needed for local work.
 
+## Local Git hooks
+
+Git hooks are optional and never replace CI. Install them once per repository, then run them on demand:
+
+```sh
+npm run hooks:install
+npm run hooks:run
+```
+
+`npm run hooks:install` writes the hooks into the repository's shared Git directory, so in a linked worktree they apply to every worktree of the repository. In a linked worktree, install dependencies with `CI=true npm ci` when the install must not write hooks to that shared directory. Pre-commit runs Prettier and ESLint with `--fix` on staged files through lint-staged and skips merge and rebase. Pre-push runs `npm run typecheck` and `npm test` and skips merge and rebase. `npm run hooks:run` runs the pre-commit jobs on staged files without committing. Set `LEFTHOOK=0` to skip hooks for one command. CI installs dependencies with `CI=true`, so hook installation is skipped there; builds, fixture builds and Playwright stay in `npm run validate` and CI.
+
 ## Production-like preview
 
 ```sh
@@ -21,13 +32,15 @@ Astro writes `dist/` from checked-in source, public assets and dependencies. Wra
 
 ## Before a pull request
 
-Stop preview servers to free ports 8787 and 8791. Run `npm run format`, inspect the diff and run `npm run validate`. This runs ESLint, Prettier, Astro and strict TypeScript checks, Vitest, a separate fixture build, the production build and Playwright. The parity-protected Chronicle imports retain their upstream formatting.
+Stop preview servers to free ports 8787 and 8791. Run `npm run format`, inspect the diff and run `npm run validate`. Validation stops at the first failure and runs, in order: `lint` (`eslint . --max-warnings 0`), `format:check`, `typecheck` (`astro check --minimumFailingSeverity warning`), `build:fixture`, `build`, `test` (Vitest) and `test:e2e` (Playwright). Both lint and typecheck fail on warnings. `astro check` covers the Astro templates, the tests and the root TypeScript files, so `tsc --noEmit` is not run separately. The parity-protected Chronicle imports retain their upstream formatting.
+
+`tsconfig.json` extends `astro/tsconfigs/strict` without `noUncheckedIndexedAccess`. Enabling it reports 17 errors in the frozen Chronicle imports and existing code, so it stays off.
 
 `scripts/build-fixture.mjs` sets `RESOURCES_DIR`, `ASTRO_PUBLIC_DIR` and `ASTRO_OUT_DIR` for the isolated Word Counter build. Leave these unset for normal development and production builds. The fixture writes to `.local/fixtures/dist/`. Generated routes, scratch evidence, caches, screenshots and Wrangler state stay untracked.
 
 ## Dependencies
 
-Use npm and keep exact versions and one lockfile. Review `package.json`, the lockfile and applicable license notices together. Run `npm ci`, `npm audit` and `npm run validate` after a change. Keep grouped routine updates separate from major upgrades and security fixes. Update Astro and its integrations together when their peer requirements change.
+Use npm and keep exact versions and one lockfile. Review `package.json`, the lockfile and applicable license notices together. Run `npm ci`, `npm audit` and `npm run validate` after a change. Keep grouped routine updates separate from major upgrades and security fixes. Update Astro and its integrations together when their peer requirements change. Dependabot ignores major updates of `typescript` because `@astrojs/check` 0.9.12 accepts TypeScript 5 and 6 only.
 
 ## Traditional Chinese fallback fonts
 

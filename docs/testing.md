@@ -1,17 +1,21 @@
 # Testing
 
-Follow the [local setup](development.md) and run `npm run validate`. Keep ports 8787 and 8791 free. Validation stops at the first failure.
+Follow the [local setup](development.md) and run `npm run validate`. Keep ports 8787 and 8791 free. Validation stops at the first failure and runs `lint`, `format:check`, `typecheck`, `build:fixture`, `build`, `test` and `test:e2e` in that order.
 
 | Command                                   | Checks                                                                                                                   |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `npm run lint` and `npm run format:check` | ESLint and a read-only Prettier pass                                                                                     |
-| `npm run typecheck`                       | Astro templates and strict TypeScript                                                                                    |
+| `npm run lint` and `npm run format:check` | ESLint with warnings treated as errors and a read-only Prettier pass                                                     |
+| `npm run typecheck`                       | Astro check over templates, tests and root TypeScript files with warnings treated as errors                              |
 | `npm test`                                | Catalog, routing, widget language, fallback glyph coverage, account handling, Chronicle parity and release configuration |
 | `npm run build:fixture`                   | Isolated bilingual Word Counter under `.local/fixtures/dist/`                                                            |
 | `npm run build`                           | Production output in `dist/`                                                                                             |
 | `npm run test:e2e`                        | Desktop Chrome and Pixel 5 emulation against the two builds served by local Wrangler                                     |
 
-Run both builds before invoking Playwright alone. The fixture appears only on port 8791. Its test follows the generated card, uses the sandboxed counter, changes language and checks the translated widget. The production build returns a real 404 for its URL.
+`astro check` covers the tests and root TypeScript files, so `tsc --noEmit` is not run separately. Run both builds before invoking Playwright alone. The fixture appears only on port 8791. Its test follows the generated card, uses the sandboxed counter, changes language and checks the translated widget. The production build returns a real 404 for its URL. On CI, Playwright retries a failed test once and keeps a trace for it under `test-results/`.
+
+## Local hooks
+
+Install the optional hooks with `npm run hooks:install` and run the pre-commit jobs with `npm run hooks:run`. Pre-commit formats and lints staged files through lint-staged. Pre-push runs `npm run typecheck` and `npm test`. Both hooks skip merge and rebase. Set `LEFTHOOK=0` to skip hooks for one command. Local hooks do not build or run Playwright; `npm run validate` and CI remain the gate, and CI installs with `CI=true` so hooks are not installed there.
 
 ## Chronicle parity
 

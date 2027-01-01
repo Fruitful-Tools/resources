@@ -79,14 +79,16 @@ describe('deployment contract', () => {
       dev: 'astro dev',
       build: 'astro build',
       preview: 'wrangler dev --local --ip 127.0.0.1 --port 8787',
-      lint: 'eslint .',
+      lint: 'eslint . --max-warnings 0',
       'format:check': 'prettier --check .',
-      typecheck: 'astro check && tsc --noEmit',
+      'hooks:install': 'lefthook install',
+      'hooks:run': 'lefthook run pre-commit',
+      typecheck: 'astro check --minimumFailingSeverity warning',
       test: 'vitest run',
       'test:e2e': 'playwright test',
     });
     expect(pkg.scripts.validate).toBe(
-      'npm run lint && npm run format:check && npm run typecheck && npm test && npm run build:fixture && npm run build && npm run test:e2e',
+      'npm run lint && npm run format:check && npm run typecheck && npm run build:fixture && npm run build && npm test && npm run test:e2e',
     );
     for (const [name, version] of Object.entries({
       ...pkg.dependencies,
