@@ -15,7 +15,7 @@ Follow the [local setup](development.md) and run `npm run validate`. Keep ports 
 
 ## Local hooks
 
-Install the optional hooks with `npm run hooks:install` and run the pre-commit jobs with `npm run hooks:run`. Pre-commit formats and lints staged files through lint-staged. Pre-push runs `npm run typecheck` and `npm test`. Both hooks skip merge and rebase. Set `LEFTHOOK=0` to skip hooks for one command. Local hooks do not build or run Playwright; `npm run validate` and CI remain the gate, and CI installs with `CI=true` so hooks are not installed there.
+The lefthook postinstall installs optional hooks during a normal `npm ci` outside CI; `CI=true npm ci` or `npm ci --ignore-scripts` skips installation, and `npm run hooks:install` installs them explicitly into the shared Git directory, which applies to every linked worktree. Run the pre-commit jobs with `npm run hooks:run`. Pre-commit runs ESLint with `--fix` and then Prettier on staged code files, and Prettier on other staged text files. Pre-push runs `npm run typecheck` and `npm test`; the unit tests do not need `dist/`. Both hooks skip merge and rebase. Set `LEFTHOOK=0` to skip hook execution for one command. Local hooks do not build or run Playwright; `npm run validate` and CI remain the gate, and CI installs dependencies with `CI=true` and runs validate with `LEFTHOOK=0`.
 
 ## Chronicle parity
 

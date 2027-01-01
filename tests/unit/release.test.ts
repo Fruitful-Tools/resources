@@ -105,7 +105,7 @@ describe('deployment contract', () => {
     const workflowFiles = readdirSync(new URL('.github/workflows', root));
     expect(workflowFiles).toEqual(['ci.yml']);
     const workflow = read('.github/workflows/ci.yml');
-    const pin = 'aa65d7f45adf708c497954020ac3e61d5b47b790';
+    const pin = '13b4e31d2174bdd7fa22aca65d45f10e049f7336';
     expect(workflow.match(new RegExp(`@${pin}\\b`, 'g'))).toHaveLength(5);
     expect(workflow.match(/worker: fruitful-tools-resources/g)).toHaveLength(5);
     expect(workflow.match(/hostname: resources\.fruitful-tools\.com/g)).toHaveLength(5);

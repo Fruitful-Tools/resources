@@ -12,14 +12,14 @@ Open [localhost:4321](http://localhost:4321/). Restart Astro after adding, movin
 
 ## Local Git hooks
 
-Git hooks are optional and never replace CI. Install them once per repository, then run them on demand:
+Git hooks are optional and never replace CI. The lefthook package's postinstall installs them during a normal `npm ci` outside CI. Install or refresh them explicitly with `npm run hooks:install`, or prevent installation with `CI=true npm ci` or `npm ci --ignore-scripts`:
 
 ```sh
 npm run hooks:install
 npm run hooks:run
 ```
 
-`npm run hooks:install` writes the hooks into the repository's shared Git directory, so in a linked worktree they apply to every worktree of the repository. In a linked worktree, install dependencies with `CI=true npm ci` when the install must not write hooks to that shared directory. Pre-commit runs Prettier and ESLint with `--fix` on staged files through lint-staged and skips merge and rebase. Pre-push runs `npm run typecheck` and `npm test` and skips merge and rebase. `npm run hooks:run` runs the pre-commit jobs on staged files without committing. Set `LEFTHOOK=0` to skip hooks for one command. CI installs dependencies with `CI=true`, so hook installation is skipped there; builds, fixture builds and Playwright stay in `npm run validate` and CI.
+`npm run hooks:install` writes the hooks into the repository's shared Git directory, so in a linked worktree they apply to every worktree of the repository. Pre-commit runs ESLint with `--fix` and then Prettier on staged code files, and Prettier on other staged text files, through lint-staged, skipping merge and rebase. Pre-push runs `npm run typecheck` and `npm test` and skips merge and rebase; the unit tests do not need `dist/`. `npm run hooks:run` runs the pre-commit jobs on staged files without committing. Set `LEFTHOOK=0` to skip hook execution for one command. CI installs dependencies with `CI=true` and runs `npm run validate` with `LEFTHOOK=0`, so hooks are neither installed nor run there; builds, fixture builds and Playwright stay in `npm run validate` and CI.
 
 ## Production-like preview
 

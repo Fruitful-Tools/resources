@@ -11,3 +11,6 @@ public
 .astro
 # Byte-identical Chronicle sources
 src/resources/chronicle/data/
+# Hash-locked publishing skills
+.agents/skills/publishing-*/
+.claude/skills/publishing-*/
