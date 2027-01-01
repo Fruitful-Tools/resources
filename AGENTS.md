@@ -22,3 +22,7 @@ Use Node `24.18.0`, npm `11.16.0`, `npm ci` and the single `package-lock.json`. 
 Open a pull request. [CI](.github/workflows/ci.yml) is the only validation, publishing and rollback entry point for Worker `fruitful-tools-resources`. Pull requests run read-only validation without deployment secrets. The owner or an explicitly authorized delegate merges to `main` to release one verified build. Keep the five reusable workflow references pinned together. Leave secrets, branch protection, hostnames and redirects to the owner. Do not deploy directly or add another writer.
 
 See [architecture](docs/architecture.md), [development](docs/development.md), [testing](docs/testing.md) and [publishing](docs/publishing.md).
+
+## Shared practices
+
+Work directly in `Fruitful-Tools/resources`. Use [development](.agents/skills/publishing-development/SKILL.md) for implementation and tests, [Git](.agents/skills/publishing-git/SKILL.md) for commits and PRs, and [release](.agents/skills/publishing-release/SKILL.md) for CI and recovery. Local product rules take precedence. The committed skills work offline. Review upgrades with their links and `skills-lock.json`. `npm run validate` checks them locally before the project checks.
