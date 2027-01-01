@@ -33,7 +33,7 @@ it('serves actual 16, 32 and 48 pixel frames in the browser icon', async () => {
   }
 });
 
-it('pairs the mobile icons and all four share images with their declared dimensions', async () => {
+it('pairs the mobile icons and all six share images with their declared dimensions', async () => {
   const manifest = JSON.parse(text('public/site.webmanifest'));
   expect(manifest).toMatchObject({ theme_color: '#0c4938', background_color: '#fcfaf2' });
   expect(manifest.icons).toHaveLength(3);
@@ -48,10 +48,9 @@ it('pairs the mobile icons and all four share images with their declared dimensi
     width: 180,
     height: 180,
   });
-  const previews = ['public/', 'public/assets/chronicle/'].flatMap((dir) => [
-    dir + 'og-image.png',
-    dir + 'og-image-en.png',
-  ]);
+  const previews = ['public/', 'public/assets/chronicle/', 'public/assets/bible-reading/'].flatMap(
+    (dir) => [dir + 'og-image.png', dir + 'og-image-en.png'],
+  );
   for (const preview of previews) {
     expect(await sharp(preview).metadata()).toMatchObject({
       width: 1200,
@@ -62,7 +61,7 @@ it('pairs the mobile icons and all four share images with their declared dimensi
   expect(
     new Set(previews.map((name) => createHash('sha256').update(readFileSync(name)).digest('hex')))
       .size,
-  ).toBe(4);
+  ).toBe(6);
 });
 
 it('uses flat artwork and the shared directory palette', () => {

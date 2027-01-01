@@ -1,0 +1,12 @@
+schema_version: 1
+id: bible-reading
+type: application
+layout: immersive
+status: published
+locales:
+  zh-TW:
+    title: 讀經計劃
+    description: 每日讀經計劃：按週、按月或按年查看進度，附大齋期默想、靈修指引與研讀資源。
+  en:
+    title: Bible Reading
+    description: A daily Bible reading plan by week, month or year, with Lent meditations, a meditation guide and study resources.

@@ -57,7 +57,9 @@ export async function siteAssets() {
   for (const locale of LOCALES) {
     const name = locale === 'en' ? 'og-image-en.png' : 'og-image.png';
     files.set(name, await png(await social(locale), 1200));
-    files.set('assets/chronicle/' + name, await png(await social(locale, true), 1200));
+    for (const kind of ['chronicle', 'bible-reading']) {
+      files.set(`assets/${kind}/` + name, await png(await social(locale, kind), 1200));
+    }
   }
   return files;
 }

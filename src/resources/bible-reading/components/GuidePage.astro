@@ -1,0 +1,109 @@
+---
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import X from '@lucide/astro/icons/x';
+import type { Locale } from '../../../lib/site';
+import { meditationGuide } from '../data/guide';
+import { copy } from '../data/labels';
+import Segments from './Segments.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = copy[locale];
+const guide = meditationGuide[locale];
+---
+
+<div class="bible-guide">
+  {guide.methods.map((method) => (
+    <details class="bible-method">
+      <summary>
+        <ChevronRight class="bible-method-chevron" size={18} aria-hidden="true" />
+        <span>{method.title}</span>
+      </summary>
+      <div class="bible-method-body">
+        <p class="bible-guide-intro">{method.intro}</p>
+        <h2 class="bible-guide-heading">{method.timeHeading}</h2>
+        <div class="bible-steps">
+          {method.steps.map((step) => {
+            const dialogId = `step-${method.id}-${step.id}`;
+            return (
+              <>
+                <button
+                  type="button"
+                  class="bible-step"
+                  commandfor={dialogId}
+                  command="show-modal"
+                  aria-haspopup="dialog"
+                >
+                  <span class="bible-step-top">
+                    <span class="bible-step-name">{step.name}</span>
+                    <span class="bible-step-time">{step.time}</span>
+                  </span>
+                  <span class="bible-step-action">{step.action}</span>
+                </button>
+                <dialog id={dialogId} class="bible-dialog" aria-labelledby={`${dialogId}-title`}>
+                  <div class="bible-dialog-top">
+                    <header class="bible-dialog-head">
+                      <h2 id={`${dialogId}-title`} class="bible-dialog-title">
+                        {step.name}
+                      </h2>
+                      <span class="bible-dialog-time">{step.time}</span>
+                    </header>
+                    <form method="dialog" class="bible-dialog-close">
+                      <button type="submit" aria-label={text.close} title={text.close}>
+                        <X size={18} aria-hidden="true" />
+                      </button>
+                    </form>
+                  </div>
+                  <div class="bible-dialog-body">
+                    {step.blocks.map((block) =>
+                      block.kind === 'list' ? (
+                        <ul class="bible-guide-list">
+                          {block.items.map((item) => (
+                            <li>
+                              <Segments content={item} />
+                            </li>
+                          ))}
+                        </ul>
+                      ) : block.kind === 'quote' ? (
+                        <blockquote class="bible-guide-quote">
+                          <Segments content={block.content} />
+                        </blockquote>
+                      ) : block.kind === 'note' ? (
+                        <p class="bible-guide-note">
+                          <Segments content={block.content} />
+                        </p>
+                      ) : (
+                        <p>
+                          <Segments content={block.content} />
+                        </p>
+                      ),
+                    )}
+                  </div>
+                </dialog>
+              </>
+            );
+          })}
+        </div>
+        <section class="bible-tips" aria-labelledby={`${method.id}-tips`}>
+          <h2 class="bible-guide-heading" id={`${method.id}-tips`}>
+            {method.tipsHeading}
+          </h2>
+          {method.tips.map((tip) => (
+            <div class="bible-tip">
+              <p class="bible-tip-problem">{tip.problem}</p>
+              <p class="bible-tip-solution">{tip.solution}</p>
+            </div>
+          ))}
+        </section>
+      </div>
+    </details>
+  ))}
+</div>
+
+<script>
+  import { installDialogBehaviors } from '../client/dialogs';
+  installDialogBehaviors();
+</script>

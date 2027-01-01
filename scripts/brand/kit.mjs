@@ -24,7 +24,8 @@ for (const variant of ['color', 'mono', 'reverse']) {
 for (const [name, data] of await siteAssets()) save('web/' + name, data);
 for (const locale of LOCALES) {
   save('social/home-' + locale + '.svg', await social(locale));
-  save('social/chronicle-' + locale + '.svg', await social(locale, true));
+  save('social/chronicle-' + locale + '.svg', await social(locale, 'chronicle'));
+  save('social/bible-reading-' + locale + '.svg', await social(locale, 'bible-reading'));
 }
 for (const name of ['bough', 'prayer', 'nations'])
   save('art/' + name + '.svg', readFileSync('brand/' + name + '.svg'));
