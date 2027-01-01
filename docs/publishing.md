@@ -1,6 +1,6 @@
 # Publishing and recovery
 
-The site is served at [resources.fruitful-tools.com](https://resources.fruitful-tools.com/) by Cloudflare Worker `fruitful-tools-resources`. The production source is this repository. [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) is the only validation, publishing and rollback entry point and calls [publishing-workflows](https://github.com/schwannden/publishing-workflows) at the reviewed commit `ed77b11b8d6599d98079d6de31b417e72bef3b76`. Update all five references together after reviewing the workflow and its fixtures.
+The site is served at [resources.fruitful-tools.com](https://resources.fruitful-tools.com/) by Cloudflare Worker `fruitful-tools-resources`. The production source is this repository. [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) is the only validation, publishing and rollback entry point and calls [publishing-workflows](https://github.com/schwannden/publishing-workflows) at the reviewed commit `aa65d7f45adf708c497954020ac3e61d5b47b790`. Update all five references together after reviewing the workflow and its fixtures.
 
 ## Release
 
