@@ -23,6 +23,11 @@ export default defineConfig({
       url: 'http://127.0.0.1:8791/word-counter/',
       env,
     },
+    {
+      command: 'wrangler dev --local --ip 127.0.0.1 --port 8792 --assets .local/fixtures/ga-dist',
+      url: 'http://127.0.0.1:8792/word-counter/',
+      env,
+    },
   ],
   projects: [
     { name: 'desktop', use: devices['Desktop Chrome'] },

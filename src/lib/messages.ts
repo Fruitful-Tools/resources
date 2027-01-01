@@ -15,6 +15,11 @@ export const messages = {
     pageNotFoundTitle: '找不到頁面',
     pageNotFoundBody: '您要找的頁面不存在。',
     back: '返回首頁',
+    consentRegionLabel: '分析同意',
+    consentBody: '這個網站使用 Google Analytics 了解使用狀況，不會傳送搜尋字詞或頁面內容。',
+    consentAccept: '允許分析',
+    consentDecline: '拒絕',
+    consentSettings: '分析設定',
   },
   en: {
     homeTitle: 'Fruitful Tools | 多果數位 - Fruitful tools for faithful works',
@@ -32,5 +37,11 @@ export const messages = {
     pageNotFoundTitle: 'Page not found',
     pageNotFoundBody: 'The page you are looking for does not exist.',
     back: 'Return to Home',
+    consentRegionLabel: 'Analytics consent',
+    consentBody:
+      'This site uses Google Analytics to understand how the site is used. Search terms and page content are never sent.',
+    consentAccept: 'Allow analytics',
+    consentDecline: 'Decline',
+    consentSettings: 'Analytics settings',
   },
 };
