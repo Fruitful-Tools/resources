@@ -2,10 +2,11 @@
 
 [resources.fruitful-tools.com](https://resources.fruitful-tools.com/) serves static HTML and assets from `dist/` through Cloudflare Workers Static Assets. Astro 7 renders the pages at build time. TypeScript handles small interactions, Tailwind CSS and scoped styles handle layout, and a React 19 island powers the graph.
 
-| Traditional Chinese | English          | Page                                                                                     |
-| ------------------- | ---------------- | ---------------------------------------------------------------------------------------- |
-| `/`                 | `/en/`           | Featured Chronicle, Prayer and SIM Weekly Prayer, followed by the Apostles’ Creed reveal |
-| `/chronicle/`       | `/en/chronicle/` | The same dataset with localized timelines, details, controls and sharing                 |
+| Traditional Chinese   | English                  | Page                                                                                              |
+| --------------------- | ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `/`                   | `/en/`                   | Featured Chronicle, Prayer, Scribal Tradition, SIM Weekly Prayer, then the Apostles’ Creed reveal |
+| `/chronicle/`         | `/en/chronicle/`         | The same dataset with localized timelines, details, controls and sharing                          |
+| `/scribal-tradition/` | `/en/scribal-tradition/` | Bilingual course notes on the transmission of the Greek New Testament                             |
 
 The path determines the language, even if an old `lang` parameter is present. Each page has a self canonical, reciprocal `zh-TW`, `en` and `x-default` links, Open Graph and Twitter metadata, a visible heading and structured data. The base layout retains Google Search Console verification. Analytics stays off. The language link preserves the query and fragment in the browser.
 
@@ -25,6 +26,10 @@ The [Chronicle app](../src/resources/chronicle) uses a full-width parchment layo
 Selecting the graph reveals the `client:visible` island. The canvas module loads once it has a measurable container. The simulation works on copies so it cannot replace stored edge endpoints with objects. Filters update both the graph and its text list. Node names follow the original English labels in both editions. Reduced motion skips the animated layout.
 
 An explicit `?view=graph` or `?view=scroll` takes priority over the saved `chronicle.view` preference. The default is the timeline. Blocked storage leaves the URL controls usable. Shared links specify the view so the recipient's saved preference cannot change it. Position, filters and open dialogs stay local to the page.
+
+## Scribal Tradition
+
+The [Scribal Tradition notes](../src/resources/scribal-tradition) are a standalone document resource. The shared shell supplies breadcrumbs, heading, description, reader controls and the language switch. The entry component renders the six sections and conclusion as static Astro from typed zh-TW and English content modules. Each of the thirteen collapsible sections is a native `<details>`, so reading needs no client script. The resource has no cover or custom social preview and uses the localized directory share card. Its return link goes to the localized `#tools-section`.
 
 ## Account control
 

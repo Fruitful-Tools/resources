@@ -2,14 +2,14 @@
 
 Follow the [local setup](development.md) and run `npm run validate`. Keep ports 8787 and 8791 free. Validation stops at the first failure and runs `lint`, `format:check`, `typecheck`, `build:fixture`, `build`, `test` and `test:e2e` in that order.
 
-| Command                                   | Checks                                                                                                                   |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `npm run lint` and `npm run format:check` | ESLint with warnings treated as errors and a read-only Prettier pass                                                     |
-| `npm run typecheck`                       | Astro check over templates, tests and root TypeScript files with warnings treated as errors                              |
-| `npm test`                                | Catalog, routing, widget language, fallback glyph coverage, account handling, Chronicle parity and release configuration |
-| `npm run build:fixture`                   | Isolated bilingual Word Counter under `.local/fixtures/dist/`                                                            |
-| `npm run build`                           | Production output in `dist/`                                                                                             |
-| `npm run test:e2e`                        | Desktop Chrome and Pixel 5 emulation against the two builds served by local Wrangler                                     |
+| Command                                   | Checks                                                                                                                                                    |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run lint` and `npm run format:check` | ESLint with warnings treated as errors and a read-only Prettier pass                                                                                      |
+| `npm run typecheck`                       | Astro check over templates, tests and root TypeScript files with warnings treated as errors                                                               |
+| `npm test`                                | Catalog, routing, widget language, fallback glyph coverage, account handling, Chronicle parity, Scribal Tradition locale parity and release configuration |
+| `npm run build:fixture`                   | Isolated bilingual Word Counter under `.local/fixtures/dist/`                                                                                             |
+| `npm run build`                           | Production output in `dist/`                                                                                                                              |
+| `npm run test:e2e`                        | Desktop Chrome and Pixel 5 emulation against the two builds served by local Wrangler                                                                      |
 
 `astro check` covers the tests and root TypeScript files, so `tsc --noEmit` is not run separately. Run both builds before invoking Playwright alone. The fixture appears only on port 8791. Its test follows the generated card, uses the sandboxed counter, changes language and checks the translated widget. The production build returns a real 404 for its URL. On CI, Playwright retries a failed test once and keeps a trace for it under `test-results/`.
 
@@ -33,10 +33,10 @@ Run `npm run brand:check` to verify the [brand masters and exports](brand.md), b
 
 ## Browser review
 
-- Check the initial HTML, canonical and alternate links, structured data, search verification, social previews, sitemap, crawler files, release probes, missing paths and slash normalization. With JavaScript disabled, follow all local navigation, inspect the three cards and two direct destinations, open the creed and read the timelines.
+- Check the initial HTML, canonical and alternate links, structured data, search verification, social previews, sitemap, crawler files, release probes, missing paths and slash normalization. With JavaScript disabled, follow all local navigation, inspect the four cards and two direct destinations, open the creed and read the timelines.
 - Exercise keyboard focus at the skip link and `#tools-section`, collapse and expand a timeline, scroll by arrows, drag and swipe, read the three types of dialog, and check focus on close. Switch languages, pan and zoom the graph, change filters, compare the relationship list and share each view. Check clipboard fallback and blocked preference storage.
 - Browser requests to the session API are mocked. Test pending, signed-out, restored, signed-in and unavailable states, safe name rendering, a localized login return with query and fragment, and account navigation. No live sign-in is part of CI.
-- Axe checks the two homes and both views of both Chronicle editions using WCAG A and AA tags through 2.2. Inspect desktop and mobile PNGs under `test-results/` after each run. GitHub retains them separately from the release in the checks artifact for three days.
+- Axe checks the two homes, both views of both Chronicle editions and both Scribal Tradition editions using WCAG A and AA tags through 2.2. Inspect desktop and mobile PNGs under `test-results/` after each run. GitHub retains them separately from the release in the checks artifact for three days.
 - On a cold page load compare the network panel for a directory page, a timeline and a graph. The graph scripts and React client should first load when the graph is selected. Include document, fonts and media when reporting decoded bytes.
 
 Automation cannot establish screen-reader conformance or physical-device behavior. Check focus visibility, zoom, touch, announcement order and contrast during review. Verify live outbound links, the actual login service, the alias and HTTPS responses separately as described in [publishing](publishing.md).
