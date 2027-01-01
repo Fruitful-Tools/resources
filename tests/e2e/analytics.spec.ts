@@ -23,7 +23,9 @@ function trackExternal(page: Page): string[] {
 async function dataLayerEntries(page: Page): Promise<unknown[][]> {
   return page.evaluate(() => {
     const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer ?? [];
-    return dataLayer.map((entry) => Array.from(entry as ArrayLike<unknown>));
+    return dataLayer
+      .filter((entry) => entry !== null && typeof entry === 'object' && 'length' in entry)
+      .map((entry) => Array.from(entry as ArrayLike<unknown>));
   });
 }
 
@@ -67,6 +69,17 @@ test('shows the consent notice, loads only after acceptance and strips query str
   expect(await page.evaluate(() => localStorage.getItem('site-analytics-consent'))).toBe('granted');
   expect(external).toEqual([`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`]);
 
+  expect(
+    await page.evaluate(() => {
+      const dataLayer = (window as unknown as { dataLayer?: unknown[] }).dataLayer ?? [];
+      return dataLayer.find(
+        (entry) => entry !== null && typeof entry === 'object' && !('length' in entry),
+      );
+    }),
+  ).toEqual({
+    site_page_location: `${GA_URL}/en/`,
+    site_page_referrer: `${GA_URL}/`,
+  });
   const entries = await dataLayerEntries(page);
   expect(entries.filter((entry) => entry[0] === 'config')).toEqual([
     [
@@ -77,6 +90,8 @@ test('shows the consent notice, loads only after acceptance and strips query str
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         cookie_flags: 'SameSite=Lax;Secure',
+        page_location: `${GA_URL}/en/`,
+        page_referrer: `${GA_URL}/`,
       },
     ],
   ]);
