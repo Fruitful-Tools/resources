@@ -8,7 +8,7 @@
 | `/chronicle/`         | `/en/chronicle/`         | The same dataset with localized timelines, details, controls and sharing                          |
 | `/scribal-tradition/` | `/en/scribal-tradition/` | Bilingual course notes on the transmission of the Greek New Testament                             |
 
-The path determines the language, even if an old `lang` parameter is present. Each page has a self canonical, reciprocal `zh-TW`, `en` and `x-default` links, Open Graph and Twitter metadata, a visible heading and structured data. The base layout retains Google Search Console verification. Analytics stays off. The language link preserves the query and fragment in the browser.
+The path determines the language, even if an old `lang` parameter is present. Each page has a self canonical, reciprocal `zh-TW`, `en` and `x-default` links, Open Graph and Twitter metadata, a visible heading and structured data. Analytics stays off. The language link preserves the query and fragment in the browser.
 
 ## Resource discovery
 

@@ -48,9 +48,6 @@ test('production HTML, canonical URLs, discovery files, assets and real errors',
     checkIcons(document);
     expect(document.querySelector('html')?.getAttribute('lang')).toBe(locale);
     expect(document.querySelectorAll('h1')).toHaveLength(1);
-    expect(
-      document.querySelector('meta[name="google-site-verification"]')?.getAttribute('content'),
-    ).toBe('lIWCJmR9wVy6hsLBbtUcE1pXPxAB3xsob0KX4dLqKvc');
     expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       SITE_ORIGIN + path,
