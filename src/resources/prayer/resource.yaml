@@ -1,0 +1,13 @@
+schema_version: 1
+id: prayer
+type: external
+status: published
+destination: https://prayer.fruitful-tools.com/
+icon: hand-heart
+locales:
+  zh-TW:
+    title: 禱告
+    description: 每天讀一篇禱文，培養禱告的習慣。
+  en:
+    title: Prayer
+    description: Read a prayer each day and build a steady rhythm of prayer.

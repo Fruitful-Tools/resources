@@ -1,0 +1,88 @@
+---
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import { creed } from '../content/creed';
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { HOME_PATHS, resourceCardData, type Catalog } from '../lib/catalog';
+import { messages } from '../lib/messages';
+import Bough from '../../brand/bough.svg';
+import { socialImage } from '../lib/og-image';
+import { buildSeo } from '../lib/seo';
+import { SITE_INTRO, SITE_TAGLINE, type Locale } from '../lib/site';
+import { websiteJsonLd } from '../lib/structured-data';
+import ResourceCard from './ResourceCard.astro';
+
+interface Props {
+  catalog: Catalog;
+  locale: Locale;
+}
+
+const { catalog, locale } = Astro.props;
+const copy = messages[locale];
+const cards = catalog.resources.map((entry) => resourceCardData(entry, locale));
+const seo = buildSeo({
+  locale,
+  title: copy.homeTitle,
+  description: [SITE_INTRO[locale], cards.map((card) => card.title).join(' · ')].join(' '),
+  canonicalPath: HOME_PATHS[locale],
+  alternates: HOME_PATHS,
+  jsonLd: websiteJsonLd(locale, cards),
+  image: socialImage(locale),
+});
+---
+
+<EditorialLayout {locale} {seo}>
+  <div class="intro">
+    <div class="garden" aria-hidden="true">
+      <Bough />
+      <Bough />
+    </div>
+    <h1>{SITE_TAGLINE[locale]}</h1>
+    <a class="jump" href="#tools-section">
+      {copy.explore} <ArrowDown size={16} aria-hidden="true" />
+    </a>
+  </div>
+  <section id="tools-section" tabindex="-1" aria-label={copy.explore}>
+    {catalog.resources.map((resource) => (
+      <ResourceCard {resource} {locale} />
+    ))}
+  </section>
+  <details class="creed">
+    <summary aria-controls="apostles-creed-content">
+      <span class="cross" aria-hidden="true"></span>
+      {copy.creed}
+      <ChevronDown size={18} aria-hidden="true" />
+    </summary>
+    <div id="apostles-creed-content">
+      {creed[locale].map((line) => (
+        <p>{line}</p>
+      ))}
+    </div>
+  </details>
+</EditorialLayout>
+
+<script>
+  const section = document.getElementById('tools-section')!;
+  if (location.hash === '#tools-section') section.focus({ preventScroll: true });
+
+  const creed = document.querySelector<HTMLDetailsElement>('.creed')!;
+  const summary = creed.querySelector('summary')!;
+  function updateExpanded() {
+    summary.setAttribute('aria-expanded', String(creed.open));
+  }
+  updateExpanded();
+  creed.addEventListener('toggle', updateExpanded);
+
+  const intro = document.querySelector<HTMLElement>('.intro')!;
+  const branches = intro.querySelectorAll<SVGElement>('.garden svg');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  intro.addEventListener('pointermove', (event) => {
+    if (reduced.matches || event.pointerType !== 'mouse') return;
+    const box = intro.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    branches.forEach((branch) => (branch.style.rotate = `${x * 5}deg`));
+  });
+  intro.addEventListener('pointerleave', () => {
+    branches.forEach((branch) => branch.style.removeProperty('rotate'));
+  });
+</script>

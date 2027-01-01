@@ -1,12 +1,17 @@
-# Fruitful Tools Resources
+# Fruitful Tools Resources · 多果數位
 
-Production source for the [Fruitful Tools directory](https://resources.fruitful-tools.com/), a bilingual Chinese and English page linking to eight tools for churches and faith communities.
+[resources.fruitful-tools.com](https://resources.fruitful-tools.com/) is a public, bilingual directory for Bible study and prayer. The featured **先知列王圖解 / Prophets & Kings Chronicle** lets readers explore synchronized timelines and a relationship graph. [Prayer](https://prayer.fruitful-tools.com/) and [SIM Weekly Prayer](https://prayer.simtaiwan.org/) open on their own sites.
 
-The site is a React 18 single-page application built with Vite 8, TypeScript and Tailwind CSS 4. It serves static assets from Cloudflare Workers Static Assets, with a visible pre-hydration `h1`, canonical metadata and a genuine `404.html` response.
+| Edition  | Directory | Chronicle        |
+| -------- | --------- | ---------------- |
+| 繁體中文 | `/`       | `/chronicle/`    |
+| English  | `/en/`    | `/en/chronicle/` |
 
-## Quick start
+Add `?view=graph` to a Chronicle URL for the relationship graph. Both editions work without signing in. The account link uses [Fruitful Login](https://login.fruitful-tools.com/) for sign-in, account management and sign-out.
 
-Use Node.js `24.18.0` and npm `11.16.0` as pinned in `.nvmrc` and `package.json`.
+## Local development
+
+Use Node.js `24.18.0` and npm `11.16.0`.
 
 ```sh
 npm ci
@@ -14,24 +19,17 @@ npx playwright install chromium
 npm run dev
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080).
+Open [localhost:4321](http://localhost:4321/). Run `npm run validate` before committing. It checks the code, builds an isolated sample widget and the production site, and exercises both with Playwright. Run `npm run preview` separately to serve the built `dist/` on [127.0.0.1:8787](http://127.0.0.1:8787/).
 
-```sh
-npm run build
-npm run preview
-npm run validate
-```
+## How the site works
 
-`npm run build` writes production assets to `dist/`. `npm run preview` serves the built output locally with Wrangler at [http://127.0.0.1:8787](http://127.0.0.1:8787), including real `404` responses. `npm run validate` runs linting, formatting, type checks, unit tests, one production build and browser tests on desktop and mobile.
+Astro builds static HTML from [resource manifests](src/resources). The directory and timeline render without waiting for React. The graph loads on demand. The existing GitHub Actions workflow validates pull requests and publishes merged changes on `main` to Cloudflare Workers Static Assets.
 
-## Documentation
+- [Architecture and session behavior](docs/architecture.md)
+- [Visual identity, brand kit and design skills](docs/brand.md)
+- [Development and dependencies](docs/development.md)
+- [Adding a hosted resource or external link](docs/adding-a-resource.md)
+- [Tests, Chronicle data verification and review](docs/testing.md)
+- [Publishing and recovery](docs/publishing.md)
 
-- [Architecture](docs/architecture.md): routes, pre-hydration HTML, content model and Worker configuration.
-- [Development](docs/development.md): local setup, scripts, toolchain pins and dependency updates.
-- [Testing](docs/testing.md): validation matrix, browser coverage and evidence.
-- [Publishing](docs/publishing.md): release workflow, secrets, verification and recovery.
-- [Adding a resource](docs/adding-a-resource.md): checklist for a new tool card and crawler references.
-
-## Licensing
-
-Source code and configuration use the [MIT License](LICENSE). Branding, site copy and linked services have separate boundaries described in [CONTENT-LICENSE.md](CONTENT-LICENSE.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+See the [MIT license](LICENSE), [content and brand boundaries](CONTENT-LICENSE.md) and [third-party notices](THIRD-PARTY-NOTICES.md) before reusing material.

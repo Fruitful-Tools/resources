@@ -37,7 +37,7 @@ jobs:
     with:
       worker: fruitful-tools-resources
       hostname: resources.fruitful-tools.com
-      profile: vite
+      profile: astro
       directory: '.'
 
   publish:
@@ -46,7 +46,7 @@ jobs:
     with:
       worker: fruitful-tools-resources
       hostname: resources.fruitful-tools.com
-      profile: vite
+      profile: astro
       directory: '.'
     secrets:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -76,7 +76,7 @@ jobs:
     with:
       worker: fruitful-tools-resources
       hostname: resources.fruitful-tools.com
-      profile: vite
+      profile: astro
       directory: '.'
       confirm-worker: ${{ inputs.worker }}
       expected-deployment: ${{ inputs.deployment }}

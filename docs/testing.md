@@ -1,48 +1,38 @@
 # Testing
 
-Run `npm run validate` after [setup](development.md). It stops at the first failure and covers linting, formatting, strict types, unit tests, one production build and browser tests on desktop and mobile. CI installs Chromium before running the same command. Never publish output from a failed build.
+Follow the [local setup](development.md) and run `npm run validate`. Keep ports 8787 and 8791 free. Validation stops at the first failure.
 
-| Command                | Purpose                                                          |
-| ---------------------- | ---------------------------------------------------------------- |
-| `npm run lint`         | ESLint over app, tests and config, including accessibility rules |
-| `npm run format:check` | Read-only Prettier check                                         |
-| `npm run typecheck`    | Strict TypeScript over `src/`, `tests/` and config               |
-| `npm test`             | Vitest checks for content, crawler files and deployment contract |
-| `npm run build`        | One deterministic Vite production build into `dist/`             |
-| `npm run test:e2e`     | Playwright against the built `dist/` served by local Wrangler    |
+| Command                                   | Checks                                                                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npm run lint` and `npm run format:check` | ESLint and a read-only Prettier pass                                                                                     |
+| `npm run typecheck`                       | Astro templates and strict TypeScript                                                                                    |
+| `npm test`                                | Catalog, routing, widget language, fallback glyph coverage, account handling, Chronicle parity and release configuration |
+| `npm run build:fixture`                   | Isolated bilingual Word Counter under `.local/fixtures/dist/`                                                            |
+| `npm run build`                           | Production output in `dist/`                                                                                             |
+| `npm run test:e2e`                        | Desktop Chrome and Pixel 5 emulation against the two builds served by local Wrangler                                     |
 
-## Vitest coverage
+Run both builds before invoking Playwright alone. The fixture appears only on port 8791. Its test follows the generated card, uses the sandboxed counter, changes language and checks the translated widget. The production build returns a real 404 for its URL.
 
-`tests/unit/site.test.ts` checks that:
+## Chronicle parity
 
-- the tool catalog has all eight exact HTTPS destinations in order and both languages provide title, description and button text;
-- `index.html` has `<html lang="zh-TW">`, a visible `h1` and one production canonical before the module script, plus matching title, description, Open Graph and Twitter metadata;
-- crawler HTML includes every tool, both languages' descriptions and creed text, and JSON-LD identifies the production origin and all eight tools;
-- `robots.txt`, `sitemap.xml`, `llms.txt` and the standalone `404.html` use the production hostname and avoid plaintext HTTP;
-- `wrangler.json` matches the expected static Worker configuration with no routes or entry point, and `checks.json` stays within the workflow schema;
-- `package.json` pins Node 24.18.0 and npm 11.16.0, exposes the expected scripts and has no second lockfile;
-- `.github/workflows/ci.yml` is the only workflow, pins the reusable suite five times to one reviewed SHA and keeps pull-request validation separate from credentialed publishing;
-- public docs and assets contain no private workspace paths or legacy-origin references.
+The import baseline is Fruitful Tools’ `bible-chronicles` revision `f34d3f185702ce74c7fe09c6d72a1967a6c8047c`. The data and translation declaration match that revision. Fruitful supplies its own icons and social images. Recheck the committed data offline with the following command.
 
-## Playwright coverage
+```sh
+npm test -- tests/unit/chronicle.test.ts
+```
 
-Playwright uses `Desktop Chrome` and `Pixel 5` projects against `npm run preview`, which serves `dist/` through local Wrangler. Requests to origins other than `http://127.0.0.1:8787` are aborted, so fonts and external tool sites are not contacted.
+[The parity tests](../tests/unit/chronicle.test.ts) compare Git blob IDs for `timelineData.ts`, `graphData.ts` and `bible_graph_data_final.json`. They also check the SHA-256 digest of the exact `const translations:` declaration from `LanguageContext.tsx`, excluding only the new module wrapper. The TypeScript files contain records and relationships beyond the JSON. Keep their original whitespace and unused helper intact. Investigate any mismatch against the approved source before changing these expectations.
 
-- Pre-hydration check with JavaScript disabled: `200` HTML, Traditional Chinese language, visible `h1` and canonical, title metadata and all eight visible HTTPS links from the static fallback.
-- Hydrated homepage: one canonical, one description, one `h1`, exact Chinese titles and links, `target="_blank"` with `rel="noopener noreferrer"`, JSON-LD origin and tool list, CSS applied and no local request or page errors.
-- Language switch by keyboard: `zh-TW` to `en` and back updates the document language, title, description, Open Graph locale and tool headings while keeping the canonical and links unchanged.
-- Keyboard journeys: skip link focus, hero button scrolling and focusing `#tools-section`, creed reveal with `Enter` and collapse with `Space`, `aria-expanded`, `aria-controls` and `aria-hidden`.
-- Static files match `public/` byte for byte with correct MIME types, every `checks.json` entry passes, and missing paths including query variants return HTTP `404` with the standalone error page and `noindex, follow`.
+Each edition lays out 43 kings, 33 prophets and 10 periods. With all relationships enabled and isolated nodes visible, the graph includes 99 nodes and 579 relationships. The tests cover row packing, filtering, duplicate edges and simulation copies.
 
-Full-page screenshots are written to `test-results/*/*.png` (including `zh-home.png`, `en-home.png`, `tools-section.png`, `creed-expanded.png` and `pre-hydration.png`). Playwright clears `test-results/` on each run.
+Run `npm run brand:check` to verify the [brand masters and exports](brand.md), browser icon frames, phone icons, artwork, palette and project skills. Playwright also checks the metadata and layout with a long account name at five widths.
 
-## Build reproducibility
+## Browser review
 
-After `npm ci`, run `npm run build` twice and compare the SHA-256 digests of every file under `dist/`; content-addressed asset names and file bytes should be identical. The workflow builds once per validation run and then serves that immutable output.
+- Check the initial HTML, canonical and alternate links, structured data, search verification, social previews, sitemap, crawler files, release probes, missing paths and slash normalization. With JavaScript disabled, follow all local navigation, inspect the three cards and two direct destinations, open the creed and read the timelines.
+- Exercise keyboard focus at the skip link and `#tools-section`, collapse and expand a timeline, scroll by arrows, drag and swipe, read the three types of dialog, and check focus on close. Switch languages, pan and zoom the graph, change filters, compare the relationship list and share each view. Check clipboard fallback and blocked preference storage.
+- Browser requests to the session API are mocked. Test pending, signed-out, restored, signed-in and unavailable states, safe name rendering, a localized login return with query and fragment, and account navigation. No live sign-in is part of CI.
+- Axe checks the two homes and both views of both Chronicle editions using WCAG A and AA tags through 2.2. Inspect desktop and mobile PNGs under `test-results/` after each run. GitHub retains them separately from the release in the checks artifact for three days.
+- On a cold page load compare the network panel for a directory page, a timeline and a graph. The graph scripts and React client should first load when the graph is selected. Include document, fonts and media when reporting decoded bytes.
 
-## Known gaps
-
-- Browser tests block external requests, so live HTTPS reachability of the eight linked tools is not asserted by `npm run validate`. It was checked separately with HTTP requests returning `200` for all eight HTTPS URLs.
-- Automated tests cover keyboard behavior and DOM accessibility semantics but not real screen-reader output, contrast measurement or physical mobile devices.
-- The English view shares the `/` URL because language switching is client-side; no separate English route is tested or indexed.
-- No analytics loader exists to test.
+Automation cannot establish screen-reader conformance or physical-device behavior. Check focus visibility, zoom, touch, announcement order and contrast during review. Verify live outbound links, the actual login service, the alias and HTTPS responses separately as described in [publishing](publishing.md).

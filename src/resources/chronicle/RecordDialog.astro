@@ -1,0 +1,65 @@
+---
+import Crown from '@lucide/astro/icons/crown';
+import Scroll from '@lucide/astro/icons/scroll';
+import Calendar from '@lucide/astro/icons/calendar-days';
+import X from '@lucide/astro/icons/x';
+import type { Locale } from '../../lib/site';
+import type { entryDetails } from './timeline';
+
+interface Props {
+  id: string;
+  kind: string;
+  color: string;
+  locale: Locale;
+  detail: ReturnType<typeof entryDetails>;
+}
+const { id, kind, color, locale, detail } = Astro.props;
+const zh = locale === 'zh-TW';
+const Icon = kind === 'kings' ? Crown : kind === 'prophets' ? Scroll : Calendar;
+---
+
+<dialog
+  id={'record-' + id}
+  class="record"
+  data-tone={color}
+  aria-labelledby={'name-' + id}
+  aria-describedby={'subtitle-' + id}
+>
+  <form method="dialog">
+    <button type="submit" title={zh ? '關閉' : 'Close'} aria-label={zh ? '關閉' : 'Close'}>
+      <X size={18} aria-hidden="true" />
+    </button>
+  </form>
+  <header>
+    <Icon size={23} aria-hidden="true" />
+    <div>
+      <h3 id={'name-' + id}>{detail.name}</h3>
+      <p id={'subtitle-' + id}>{detail.subtitle}</p>
+    </div>
+  </header>
+  {detail.location && (
+    <p>
+      <strong>{zh ? '地點：' : 'Location: '}</strong>
+      {detail.location}
+    </p>
+  )}
+  {detail.reference && (
+    <p>
+      <strong>{zh ? '經文：' : 'Scripture: '}</strong>
+      {detail.reference}
+    </p>
+  )}
+  {detail.prophets && (
+    <p>
+      <strong>{zh ? '同期先知：' : 'Contemporary Prophets: '}</strong>
+      {detail.prophets}
+    </p>
+  )}
+  <p class="description">{detail.text}</p>
+  {detail.explanation && (
+    <details>
+      <summary>{zh ? '📅 為什麼是這些年份？' : '📅 Why these dates?'}</summary>
+      <p>{detail.explanation}</p>
+    </details>
+  )}
+</dialog>

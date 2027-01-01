@@ -1,0 +1,3161 @@
+{
+  "nodes": [
+    {
+      "id": "Saul (United)",
+      "label": "Saul",
+      "group": "King",
+      "subgroup": "United"
+    },
+    {
+      "id": "Ish-bosheth (United)",
+      "label": "Ish-bosheth",
+      "group": "King",
+      "subgroup": "United"
+    },
+    {
+      "id": "David (United)",
+      "label": "David",
+      "group": "King",
+      "subgroup": "United"
+    },
+    {
+      "id": "Solomon (United)",
+      "label": "Solomon",
+      "group": "King",
+      "subgroup": "United"
+    },
+    {
+      "id": "Rehoboam (Judah)",
+      "label": "Rehoboam",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Jeroboam I (Israel)",
+      "label": "Jeroboam I",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Abijam (Judah)",
+      "label": "Abijam",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Nadab (Israel)",
+      "label": "Nadab",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Asa (Judah)",
+      "label": "Asa",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Baasha (Israel)",
+      "label": "Baasha",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Elah (Israel)",
+      "label": "Elah",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Zimri (Israel)",
+      "label": "Zimri",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Omri (Israel)",
+      "label": "Omri",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Ahab (Israel)",
+      "label": "Ahab",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Jehoshaphat (Judah)",
+      "label": "Jehoshaphat",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Ahaziah (Israel)",
+      "label": "Ahaziah",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Joram (Israel)",
+      "label": "Joram",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Jehoram (Judah)",
+      "label": "Jehoram",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Ahaziah (Judah)",
+      "label": "Ahaziah",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Jehu (Israel)",
+      "label": "Jehu",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Athaliah (Judah)",
+      "label": "Athaliah",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Joash (Judah)",
+      "label": "Joash",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Jehoahaz (Israel)",
+      "label": "Jehoahaz",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Jehoash (Israel)",
+      "label": "Jehoash",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Amaziah (Judah)",
+      "label": "Amaziah",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Jeroboam II (Israel)",
+      "label": "Jeroboam II",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Uzziah (Judah)",
+      "label": "Uzziah",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Zechariah (Israel)",
+      "label": "Zechariah",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Shallum (Israel)",
+      "label": "Shallum",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Menahem (Israel)",
+      "label": "Menahem",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Pekahiah (Israel)",
+      "label": "Pekahiah",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Pekah (Israel)",
+      "label": "Pekah",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Jotham (Judah)",
+      "label": "Jotham",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Ahaz (Judah)",
+      "label": "Ahaz",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Hoshea (Israel)",
+      "label": "Hoshea",
+      "group": "King",
+      "subgroup": "Israel"
+    },
+    {
+      "id": "Hezekiah (Judah)",
+      "label": "Hezekiah",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Manasseh (Judah)",
+      "label": "Manasseh",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Amon (Judah)",
+      "label": "Amon",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Josiah (Judah)",
+      "label": "Josiah",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Jehoahaz (Judah)",
+      "label": "Jehoahaz",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Jehoiakim (Judah)",
+      "label": "Jehoiakim",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Jehoiachin (Judah)",
+      "label": "Jehoiachin",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Zedekiah (Judah)",
+      "label": "Zedekiah",
+      "group": "King",
+      "subgroup": "Judah"
+    },
+    {
+      "id": "Samuel",
+      "label": "Samuel",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Nathan",
+      "label": "Nathan",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Gad",
+      "label": "Gad",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Ahijah",
+      "label": "Ahijah",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Shemaiah",
+      "label": "Shemaiah",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Iddo",
+      "label": "Iddo",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Azariah s. Oded",
+      "label": "Azariah s. Oded",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Hanani",
+      "label": "Hanani",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Jehu s. Hanani",
+      "label": "Jehu s. Hanani",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Elijah",
+      "label": "Elijah",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Micaiah",
+      "label": "Micaiah",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Jahaziel",
+      "label": "Jahaziel",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Eliezer",
+      "label": "Eliezer",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Elisha",
+      "label": "Elisha",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Obadiah",
+      "label": "Obadiah",
+      "group": "Prophet",
+      "subgroup": "Minor Prophet"
+    },
+    {
+      "id": "Joel",
+      "label": "Joel",
+      "group": "Prophet",
+      "subgroup": "Minor Prophet"
+    },
+    {
+      "id": "Jonah",
+      "label": "Jonah",
+      "group": "Prophet",
+      "subgroup": "Minor Prophet"
+    },
+    {
+      "id": "Amos",
+      "label": "Amos",
+      "group": "Prophet",
+      "subgroup": "Minor Prophet"
+    },
+    {
+      "id": "Hosea",
+      "label": "Hosea",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Oded",
+      "label": "Oded",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Isaiah",
+      "label": "Isaiah",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Micah",
+      "label": "Micah",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Nahum",
+      "label": "Nahum",
+      "group": "Prophet",
+      "subgroup": "Minor Prophet"
+    },
+    {
+      "id": "Zephaniah",
+      "label": "Zephaniah",
+      "group": "Prophet",
+      "subgroup": "Minor Prophet"
+    },
+    {
+      "id": "Huldah",
+      "label": "Huldah",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Jeremiah",
+      "label": "Jeremiah",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Uriah",
+      "label": "Uriah",
+      "group": "Prophet",
+      "subgroup": "Historical Prophet"
+    },
+    {
+      "id": "Habakkuk",
+      "label": "Habakkuk",
+      "group": "Prophet",
+      "subgroup": "Minor Prophet"
+    },
+    {
+      "id": "Daniel",
+      "label": "Daniel",
+      "group": "Prophet",
+      "subgroup": "Major Prophet"
+    },
+    {
+      "id": "Ezekiel",
+      "label": "Ezekiel",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Haggai",
+      "label": "Haggai",
+      "group": "Prophet",
+      "subgroup": "Minor Prophet"
+    },
+    {
+      "id": "Zechariah",
+      "label": "Zechariah",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Malachi",
+      "label": "Malachi",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "1 Chronicles",
+      "label": "1 Chronicles",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "1 Kings",
+      "label": "1 Kings",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "1 Samuel",
+      "label": "1 Samuel",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "2 Chronicles",
+      "label": "2 Chronicles",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "2 Kings",
+      "label": "2 Kings",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "2 Samuel",
+      "label": "2 Samuel",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Acts",
+      "label": "Acts",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Galatians",
+      "label": "Galatians",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Hebrews",
+      "label": "Hebrews",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "John",
+      "label": "John",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Luke",
+      "label": "Luke",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Matthew",
+      "label": "Matthew",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Revelation",
+      "label": "Revelation",
+      "group": "Book",
+      "subgroup": "Book"
+    },
+    {
+      "id": "Romans",
+      "label": "Romans",
+      "group": "Book",
+      "subgroup": "Book"
+    }
+  ],
+  "links": [
+    {
+      "source": "Samuel",
+      "target": "Saul (United)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Samuel",
+      "target": "David (United)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Nathan",
+      "target": "David (United)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Nathan",
+      "target": "Solomon (United)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Gad",
+      "target": "David (United)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Solomon (United)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Jeroboam I (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Shemaiah",
+      "target": "Rehoboam (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Azariah s. Oded",
+      "target": "Asa (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Hanani",
+      "target": "Asa (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Baasha (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Ahab (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Ahaziah (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Ahaziah (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Jehoram (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Micaiah",
+      "target": "Ahab (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Micaiah",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Jahaziel",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Eliezer",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Joram (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Jehu (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Joash (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Jeroboam II (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Amos",
+      "target": "Jeroboam II (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Amos",
+      "target": "Uzziah (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Oded",
+      "target": "Pekah (Israel)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Zephaniah",
+      "target": "Josiah (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Huldah",
+      "target": "Josiah (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Uriah",
+      "target": "Jehoiakim (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Jehoiakim (Judah)",
+      "type": "Prophet-King (Associated)"
+    },
+    {
+      "source": "Samuel",
+      "target": "Saul (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Samuel",
+      "target": "Ish-bosheth (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Samuel",
+      "target": "David (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nathan",
+      "target": "Saul (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nathan",
+      "target": "Ish-bosheth (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nathan",
+      "target": "David (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nathan",
+      "target": "Solomon (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Gad",
+      "target": "Saul (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Gad",
+      "target": "Ish-bosheth (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Gad",
+      "target": "David (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Gad",
+      "target": "Solomon (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Solomon (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Rehoboam (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Jeroboam I (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Abijam (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Nadab (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Asa (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Shemaiah",
+      "target": "Solomon (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Shemaiah",
+      "target": "Rehoboam (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Shemaiah",
+      "target": "Jeroboam I (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Shemaiah",
+      "target": "Abijam (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Iddo",
+      "target": "Solomon (United)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Iddo",
+      "target": "Rehoboam (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Iddo",
+      "target": "Jeroboam I (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Iddo",
+      "target": "Abijam (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Iddo",
+      "target": "Asa (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Azariah s. Oded",
+      "target": "Asa (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Azariah s. Oded",
+      "target": "Baasha (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hanani",
+      "target": "Asa (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hanani",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hanani",
+      "target": "Ahab (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hanani",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Asa (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Baasha (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Elah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Omri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Ahab (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Ahaziah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Asa (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Omri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Ahab (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Ahaziah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micaiah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micaiah",
+      "target": "Ahab (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micaiah",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micaiah",
+      "target": "Ahaziah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jahaziel",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jahaziel",
+      "target": "Ahab (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jahaziel",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jahaziel",
+      "target": "Ahaziah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Eliezer",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Eliezer",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Eliezer",
+      "target": "Joram (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Jehoshaphat (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Joram (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Jehoram (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Ahaziah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Jehu (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Athaliah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Joash (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Jehoahaz (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Jehoash (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Amaziah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Obadiah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Obadiah",
+      "target": "Joram (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Obadiah",
+      "target": "Jehoram (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Joel",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Joel",
+      "target": "Jehu (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Joel",
+      "target": "Athaliah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Joel",
+      "target": "Joash (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Jehoash (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Amaziah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Jeroboam II (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Uzziah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Amos",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Amos",
+      "target": "Jeroboam II (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Amos",
+      "target": "Uzziah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Jeroboam II (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Uzziah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Menahem (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Pekahiah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Pekah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Jotham (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Ahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Hoshea (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Hezekiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Oded",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Oded",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Oded",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Oded",
+      "target": "Pekah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Oded",
+      "target": "Jotham (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Oded",
+      "target": "Ahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Uzziah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Pekahiah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Pekah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Jotham (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Ahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Hoshea (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Hezekiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Manasseh (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micah",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micah",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micah",
+      "target": "Pekah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micah",
+      "target": "Jotham (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micah",
+      "target": "Ahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micah",
+      "target": "Hoshea (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Micah",
+      "target": "Hezekiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Manasseh (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Amon (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Josiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zephaniah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zephaniah",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zephaniah",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zephaniah",
+      "target": "Josiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Huldah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Huldah",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Huldah",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Huldah",
+      "target": "Josiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Josiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Jehoahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Jehoiakim (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Jehoiachin (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Zedekiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Uriah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Uriah",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Uriah",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Uriah",
+      "target": "Josiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Uriah",
+      "target": "Jehoahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Uriah",
+      "target": "Jehoiakim (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Josiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Jehoahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Jehoiakim (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Daniel",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Daniel",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Daniel",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Daniel",
+      "target": "Jehoahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Daniel",
+      "target": "Jehoiakim (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Daniel",
+      "target": "Jehoiachin (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Daniel",
+      "target": "Zedekiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ezekiel",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ezekiel",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ezekiel",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ezekiel",
+      "target": "Jehoahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ezekiel",
+      "target": "Jehoiachin (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Ezekiel",
+      "target": "Zedekiah (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Haggai",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Haggai",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Haggai",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Haggai",
+      "target": "Jehoahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Haggai",
+      "target": "Jehoiachin (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zechariah",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zechariah",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zechariah",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zechariah",
+      "target": "Jehoahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Zechariah",
+      "target": "Jehoiachin (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Malachi",
+      "target": "Zimri (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Malachi",
+      "target": "Zechariah (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Malachi",
+      "target": "Shallum (Israel)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Malachi",
+      "target": "Jehoahaz (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Malachi",
+      "target": "Jehoiachin (Judah)",
+      "type": "Prophet-King (Overlap)"
+    },
+    {
+      "source": "Samuel",
+      "target": "Nathan",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Samuel",
+      "target": "Gad",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Nathan",
+      "target": "Gad",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Shemaiah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Ahijah",
+      "target": "Iddo",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Shemaiah",
+      "target": "Iddo",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Hanani",
+      "target": "Jehu s. Hanani",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Hanani",
+      "target": "Elijah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Elijah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Micaiah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "Jahaziel",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Micaiah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Elijah",
+      "target": "Jahaziel",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Micaiah",
+      "target": "Jahaziel",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Eliezer",
+      "target": "Elisha",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Obadiah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Elisha",
+      "target": "Joel",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Amos",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jonah",
+      "target": "Hosea",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Oded",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Isaiah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Hosea",
+      "target": "Micah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Oded",
+      "target": "Isaiah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Oded",
+      "target": "Micah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Micah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Zephaniah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Huldah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Nahum",
+      "target": "Jeremiah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Huldah",
+      "target": "Jeremiah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Uriah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Habakkuk",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Daniel",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Ezekiel",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Uriah",
+      "target": "Habakkuk",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Daniel",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Daniel",
+      "target": "Ezekiel",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Haggai",
+      "target": "Zechariah",
+      "type": "Prophet-Prophet (Overlap)"
+    },
+    {
+      "source": "Saul (United)",
+      "target": "Ish-bosheth (United)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Saul (United)",
+      "target": "David (United)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Ish-bosheth (United)",
+      "target": "David (United)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "David (United)",
+      "target": "Solomon (United)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Solomon (United)",
+      "target": "Rehoboam (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Solomon (United)",
+      "target": "Jeroboam I (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Rehoboam (Judah)",
+      "target": "Jeroboam I (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Rehoboam (Judah)",
+      "target": "Abijam (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jeroboam I (Israel)",
+      "target": "Abijam (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jeroboam I (Israel)",
+      "target": "Nadab (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jeroboam I (Israel)",
+      "target": "Asa (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Abijam (Judah)",
+      "target": "Asa (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Nadab (Israel)",
+      "target": "Asa (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Nadab (Israel)",
+      "target": "Baasha (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Asa (Judah)",
+      "target": "Baasha (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Asa (Judah)",
+      "target": "Elah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Asa (Judah)",
+      "target": "Zimri (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Asa (Judah)",
+      "target": "Omri (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Asa (Judah)",
+      "target": "Ahab (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Asa (Judah)",
+      "target": "Jehoshaphat (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Baasha (Israel)",
+      "target": "Elah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Elah (Israel)",
+      "target": "Zimri (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Elah (Israel)",
+      "target": "Omri (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Omri (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Ahab (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jehoshaphat (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Ahaziah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Joram (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jehoram (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Ahaziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jehu (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Athaliah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Joash (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jehoahaz (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jehoash (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Amaziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jeroboam II (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Uzziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Zechariah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Shallum (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Menahem (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Pekahiah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Pekah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jotham (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Ahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Hoshea (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Hezekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Manasseh (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Amon (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Josiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jehoahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jehoiakim (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Jehoiachin (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "Zedekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Omri (Israel)",
+      "target": "Ahab (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Ahab (Israel)",
+      "target": "Jehoshaphat (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Ahab (Israel)",
+      "target": "Ahaziah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoshaphat (Judah)",
+      "target": "Ahaziah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoshaphat (Judah)",
+      "target": "Joram (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoshaphat (Judah)",
+      "target": "Jehoram (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Ahaziah (Israel)",
+      "target": "Joram (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Joram (Israel)",
+      "target": "Jehoram (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Joram (Israel)",
+      "target": "Ahaziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Joram (Israel)",
+      "target": "Jehu (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Joram (Israel)",
+      "target": "Athaliah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoram (Judah)",
+      "target": "Ahaziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoram (Judah)",
+      "target": "Jehu (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoram (Judah)",
+      "target": "Athaliah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Ahaziah (Judah)",
+      "target": "Jehu (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Ahaziah (Judah)",
+      "target": "Athaliah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehu (Israel)",
+      "target": "Athaliah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehu (Israel)",
+      "target": "Joash (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehu (Israel)",
+      "target": "Jehoahaz (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Athaliah (Judah)",
+      "target": "Joash (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Joash (Judah)",
+      "target": "Jehoahaz (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Joash (Judah)",
+      "target": "Jehoash (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Joash (Judah)",
+      "target": "Amaziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoahaz (Israel)",
+      "target": "Jehoash (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoash (Israel)",
+      "target": "Amaziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoash (Israel)",
+      "target": "Jeroboam II (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoash (Israel)",
+      "target": "Uzziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Amaziah (Judah)",
+      "target": "Jeroboam II (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Amaziah (Judah)",
+      "target": "Uzziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jeroboam II (Israel)",
+      "target": "Uzziah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jeroboam II (Israel)",
+      "target": "Zechariah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Uzziah (Judah)",
+      "target": "Zechariah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Uzziah (Judah)",
+      "target": "Shallum (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Uzziah (Judah)",
+      "target": "Menahem (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Uzziah (Judah)",
+      "target": "Pekahiah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Uzziah (Judah)",
+      "target": "Pekah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Uzziah (Judah)",
+      "target": "Jotham (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Shallum (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Menahem (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Pekahiah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Pekah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Jotham (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Ahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Hoshea (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Hezekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Manasseh (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Amon (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Josiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Jehoahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Jehoiakim (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Jehoiachin (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "Zedekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Menahem (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Pekahiah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Pekah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Jotham (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Ahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Hoshea (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Hezekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Manasseh (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Amon (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Josiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Jehoahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Jehoiakim (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Jehoiachin (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "Zedekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Menahem (Israel)",
+      "target": "Pekahiah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Menahem (Israel)",
+      "target": "Pekah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Menahem (Israel)",
+      "target": "Jotham (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Pekahiah (Israel)",
+      "target": "Pekah (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Pekahiah (Israel)",
+      "target": "Jotham (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Pekah (Israel)",
+      "target": "Jotham (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Pekah (Israel)",
+      "target": "Ahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Pekah (Israel)",
+      "target": "Hoshea (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jotham (Judah)",
+      "target": "Ahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jotham (Judah)",
+      "target": "Hoshea (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Ahaz (Judah)",
+      "target": "Hoshea (Israel)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Ahaz (Judah)",
+      "target": "Hezekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Hezekiah (Judah)",
+      "target": "Manasseh (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Manasseh (Judah)",
+      "target": "Amon (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Amon (Judah)",
+      "target": "Josiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Josiah (Judah)",
+      "target": "Jehoahaz (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Josiah (Judah)",
+      "target": "Jehoiakim (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoahaz (Judah)",
+      "target": "Jehoiakim (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoahaz (Judah)",
+      "target": "Jehoiachin (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoahaz (Judah)",
+      "target": "Zedekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Jehoiachin (Judah)",
+      "target": "Zedekiah (Judah)",
+      "type": "King-King (Overlap)"
+    },
+    {
+      "source": "Samuel",
+      "target": "1 Samuel",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Samuel",
+      "target": "Acts",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Samuel",
+      "target": "Hebrews",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Nathan",
+      "target": "2 Samuel",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Nathan",
+      "target": "1 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Nathan",
+      "target": "1 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Nathan",
+      "target": "Luke",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Gad",
+      "target": "1 Samuel",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Gad",
+      "target": "2 Samuel",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Gad",
+      "target": "1 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Gad",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Ahijah",
+      "target": "1 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Ahijah",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Shemaiah",
+      "target": "1 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Shemaiah",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Iddo",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Iddo",
+      "target": "Zechariah",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Azariah s. Oded",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Hanani",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "1 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Jehu s. Hanani",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Elijah",
+      "target": "1 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Elijah",
+      "target": "Malachi",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Elijah",
+      "target": "Matthew",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Micaiah",
+      "target": "1 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Micaiah",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Jahaziel",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Eliezer",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Elisha",
+      "target": "2 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Elisha",
+      "target": "Luke",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Obadiah",
+      "target": "Romans",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Joel",
+      "target": "Acts",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Jonah",
+      "target": "Matthew",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Jonah",
+      "target": "2 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Amos",
+      "target": "Acts",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Hosea",
+      "target": "Romans",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Hosea",
+      "target": "Matthew",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Oded",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Matthew",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Isaiah",
+      "target": "Acts",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Micah",
+      "target": "Matthew",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Micah",
+      "target": "Jeremiah",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Nahum",
+      "target": "Romans",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Huldah",
+      "target": "2 Kings",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Huldah",
+      "target": "2 Chronicles",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Matthew",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Jeremiah",
+      "target": "Hebrews",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Uriah",
+      "target": "Jeremiah",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Romans",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Habakkuk",
+      "target": "Galatians",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Daniel",
+      "target": "Matthew",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Ezekiel",
+      "target": "Revelation",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Ezekiel",
+      "target": "John",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Haggai",
+      "target": "Hebrews",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Zechariah",
+      "target": "Matthew",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Malachi",
+      "target": "Luke",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Malachi",
+      "target": "Romans",
+      "type": "Prophet-Book"
+    },
+    {
+      "source": "Saul (United)",
+      "target": "1 Samuel",
+      "type": "King-Book"
+    },
+    {
+      "source": "Saul (United)",
+      "target": "1 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Saul (United)",
+      "target": "Acts",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ish-bosheth (United)",
+      "target": "2 Samuel",
+      "type": "King-Book"
+    },
+    {
+      "source": "David (United)",
+      "target": "1 Samuel",
+      "type": "King-Book"
+    },
+    {
+      "source": "David (United)",
+      "target": "2 Samuel",
+      "type": "King-Book"
+    },
+    {
+      "source": "David (United)",
+      "target": "1 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Solomon (United)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Solomon (United)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Rehoboam (Judah)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Rehoboam (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jeroboam I (Israel)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jeroboam I (Israel)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Abijam (Judah)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Abijam (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Nadab (Israel)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Asa (Judah)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Asa (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Baasha (Israel)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Baasha (Israel)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Elah (Israel)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Zimri (Israel)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Omri (Israel)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Omri (Israel)",
+      "target": "Micah",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ahab (Israel)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ahab (Israel)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoshaphat (Judah)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoshaphat (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ahaziah (Israel)",
+      "target": "1 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Joram (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoram (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoram (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ahaziah (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ahaziah (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehu (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehu (Israel)",
+      "target": "Hosea",
+      "type": "King-Book"
+    },
+    {
+      "source": "Athaliah (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Athaliah (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Joash (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Joash (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoahaz (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoash (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Amaziah (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Amaziah (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jeroboam II (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Uzziah (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Uzziah (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Zechariah (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Shallum (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Menahem (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Pekahiah (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Pekah (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jotham (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jotham (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ahaz (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ahaz (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Ahaz (Judah)",
+      "target": "Isaiah",
+      "type": "King-Book"
+    },
+    {
+      "source": "Hoshea (Israel)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Hezekiah (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Hezekiah (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Manasseh (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Manasseh (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Amon (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Amon (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Josiah (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Josiah (Judah)",
+      "target": "2 Chronicles",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoahaz (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoahaz (Judah)",
+      "target": "Jeremiah",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoiakim (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoiakim (Judah)",
+      "target": "Jeremiah",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoiachin (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Jehoiachin (Judah)",
+      "target": "Ezekiel",
+      "type": "King-Book"
+    },
+    {
+      "source": "Zedekiah (Judah)",
+      "target": "2 Kings",
+      "type": "King-Book"
+    },
+    {
+      "source": "Zedekiah (Judah)",
+      "target": "Jeremiah",
+      "type": "King-Book"
+    }
+  ]
+}

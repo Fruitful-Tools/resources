@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Fruitful Resources design'
+  short_description: 'Build a bilingual Fruitful page or resource'
+  default_prompt: 'Use $fruitful-design to implement and verify this Fruitful Resources UI change.'

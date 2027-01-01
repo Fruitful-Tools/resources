@@ -1,0 +1,20 @@
+/* Devices with a Traditional Chinese system font need neither subset. */
+:root {
+  --chinese-fonts:
+    'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', 'Fruitful Chinese';
+}
+@font-face {
+  font-family: 'Fruitful Chinese';
+  src: url('./fonts/interface.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+/* On English pages only the language link needs Chinese characters. */
+@font-face {
+  font-family: 'Fruitful Chinese';
+  src: url('./fonts/locale.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+4E2D, U+6587;
+}

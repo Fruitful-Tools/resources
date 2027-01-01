@@ -1,0 +1,2 @@
+# Preserve the upstream content and its original spacing.
+src/resources/chronicle/data/* -text -whitespace

@@ -1,7 +1,87 @@
 [
-  { "path": "/robots.txt", "status": 200, "mime": "text/plain" },
-  { "path": "/sitemap.xml", "status": 200, "mime": "application/xml" },
-  { "path": "/llms.txt", "status": 200, "mime": "text/plain" },
-  { "path": "/og-image.png", "status": 200, "mime": "image/png" },
-  { "path": "/favicon.ico", "status": 200, "mime": "image/vnd.microsoft.icon" }
+  {
+    "path": "/en/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/chronicle/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/en/chronicle/",
+    "status": 200,
+    "mime": "text/html"
+  },
+  {
+    "path": "/robots.txt",
+    "status": 200,
+    "mime": "text/plain"
+  },
+  {
+    "path": "/sitemap.xml",
+    "status": 200,
+    "mime": "application/xml"
+  },
+  {
+    "path": "/llms.txt",
+    "status": 200,
+    "mime": "text/plain"
+  },
+  {
+    "path": "/og-image.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/favicon.ico",
+    "status": 200,
+    "mime": "image/vnd.microsoft.icon"
+  },
+  {
+    "path": "/favicon.svg",
+    "status": 200,
+    "mime": "image/svg+xml"
+  },
+  {
+    "path": "/apple-touch-icon.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/site.webmanifest",
+    "status": 200,
+    "mime": "application/manifest+json"
+  },
+  {
+    "path": "/brand/icon-192.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/brand/icon-512.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/brand/maskable-512.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/og-image-en.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/chronicle/og-image.png",
+    "status": 200,
+    "mime": "image/png"
+  },
+  {
+    "path": "/assets/chronicle/og-image-en.png",
+    "status": 200,
+    "mime": "image/png"
+  }
 ]

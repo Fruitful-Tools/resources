@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Fruitful Tools brand kit'
+  short_description: 'Export Fruitful logos, icons and sharing cards'
+  default_prompt: 'Use $fruitful-brand to export the Fruitful Tools brand kit and verify its visual assets.'

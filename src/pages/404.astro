@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { messages } from '../lib/messages';
+import { buildSeo, pageTitle } from '../lib/seo';
+import { DEFAULT_LOCALE, LOCALES } from '../lib/site';
+import { localizePath } from '../lib/urls';
+import '../styles/site.css';
+import Mark from '../../brand/mark.svg';
+
+const seo = buildSeo({
+  locale: DEFAULT_LOCALE,
+  title: pageTitle(messages[DEFAULT_LOCALE].pageNotFoundTitle, DEFAULT_LOCALE),
+  description: messages[DEFAULT_LOCALE].pageNotFoundBody,
+  alternates: {},
+  noindex: true,
+});
+---
+
+<BaseLayout {seo} bodyClass="site-body">
+  <main class="site-root error-page">
+    <Mark aria-hidden="true" width={64} height={64} />
+    <h1>404</h1>
+    {LOCALES.map((locale) => (
+      <section lang={locale}>
+        <h2>{messages[locale].pageNotFoundTitle}</h2>
+        <p>{messages[locale].pageNotFoundBody}</p>
+        <a href={localizePath(locale, '')}>{messages[locale].back}</a>
+      </section>
+    ))}
+  </main>
+</BaseLayout>

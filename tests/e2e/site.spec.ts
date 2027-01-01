@@ -1,317 +1,331 @@
-import { readFile } from 'node:fs/promises';
-import { expect, test, type Page } from '@playwright/test';
-import { SITE_CANONICAL, SITE_OG_IMAGE, SITE_ORIGIN, siteMetadata } from '../../src/content/site';
-import { TOOLS } from '../../src/content/tools';
-import { resources } from '../../src/i18n';
+import { readFileSync } from 'node:fs';
+import { AxeBuilder } from '@axe-core/playwright';
+import { JSDOM } from 'jsdom';
+import { test, expect } from './public';
+import { creed } from '../../src/content/creed';
+import { SITE_ORIGIN, LOCALES, SITE_TAGLINE } from '../../src/lib/site';
 
-const localOrigin = 'http://127.0.0.1:8787';
+const external = ['https://prayer.fruitful-tools.com/', 'https://prayer.simtaiwan.org/'];
+const routes = ['/', '/en/', '/chronicle/', '/en/chronicle/'];
 
-test.beforeEach(async ({ context }) => {
-  await context.route('**/*', (route) =>
-    new URL(route.request().url()).origin === localOrigin ? route.continue() : route.abort()
+function checkIcons(document: Document) {
+  const icons = document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]');
+  expect(Array.from(icons, (icon) => [icon.href, icon.type, icon.getAttribute('sizes')])).toEqual([
+    ['/favicon.ico', 'image/vnd.microsoft.icon', '16x16 32x32 48x48'],
+    ['/favicon.svg', 'image/svg+xml', 'any'],
+  ]);
+  expect(document.querySelector('[rel="apple-touch-icon"]')?.getAttribute('href')).toBe(
+    '/apple-touch-icon.png',
   );
-});
-
-async function gotoHydrated(page: Page, path = '/') {
-  const response = await page.goto(path);
-  await page.waitForFunction(() => !document.querySelector('[data-prerender]'));
-  return response;
+  expect(document.querySelector('[rel="manifest"]')?.getAttribute('href')).toBe(
+    '/site.webmanifest',
+  );
+  expect(document.querySelector('[name="theme-color"]')?.getAttribute('content')).toBe('#0c4938');
 }
 
-test('pre-hydration HTML is visible with h1, canonical and eight HTTPS links', async ({
-  browser,
-  isMobile,
-}, testInfo) => {
-  const context = await browser.newContext({
-    javaScriptEnabled: false,
-    colorScheme: 'light',
-    viewport: isMobile ? { width: 393, height: 851 } : { width: 1440, height: 900 },
-  });
-  await context.route('**/*', (route) =>
-    new URL(route.request().url()).origin === localOrigin ? route.continue() : route.abort()
-  );
-  const page = await context.newPage();
-  const response = await page.goto(localOrigin + '/');
-  expect(response?.status()).toBe(200);
-  expect(response?.headers()['content-type']).toContain('text/html');
-
-  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
-  expect(await page.title()).toBe(siteMetadata['zh-TW'].title);
-  await expect(page.locator('h1')).toBeVisible();
-  await expect(page.locator('h1')).toContainText('多果數位');
-  await expect(page.locator('h1')).toContainText('多果數位，忠心敬畏');
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', SITE_CANONICAL);
-  const links = page.locator('#tools-section a[href]');
-  await expect(links).toHaveCount(TOOLS.length);
-  expect(await links.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual(
-    TOOLS.map((tool) => tool.url)
-  );
-  const heading = await page.locator('h1').boundingBox();
-  expect(heading?.height ?? 0).toBeGreaterThan(0);
-  await page.screenshot({ path: testInfo.outputPath('pre-hydration.png'), fullPage: true });
-  const fragmentLink = page.locator('a[href="#tools-section"]');
-  await expect(fragmentLink).toHaveCount(1);
-  await fragmentLink.click();
-  const toolsTarget = await page.locator('#tools-section').boundingBox();
-  expect(Math.abs(toolsTarget?.y ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(1);
-  await context.close();
-});
-
-test('homepage keeps one canonical, visible h1, metadata and eight HTTPS tool links', async ({
-  page,
-}, testInfo) => {
-  const errors: string[] = [];
-  const failed: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  page.on('response', (response) => {
-    if (response.url().startsWith(localOrigin) && response.status() >= 400) {
-      failed.push(`${response.status()} ${response.url()}`);
-    }
-  });
-
-  const response = await gotoHydrated(page);
-  expect(response?.status()).toBe(200);
-  const zh = siteMetadata['zh-TW'];
-
-  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
-  expect(await page.title()).toBe(zh.title);
-  await expect(page.locator('meta[name="description"]')).toHaveCount(1);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', zh.description);
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', SITE_CANONICAL);
-  await expect(page.locator('meta[property="og:url"]')).toHaveCount(1);
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', SITE_CANONICAL);
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', SITE_OG_IMAGE);
-  await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toBeVisible();
-  await expect(page.locator('h1')).toContainText(resources['zh-TW'].translation.companyName);
-  await expect(page.locator('main#main-content')).toHaveCount(1);
-  await expect(page.locator('#tools-section')).toBeVisible();
-
-  const headings = page.locator('#tools-section h3');
-  await expect(headings).toHaveCount(TOOLS.length);
-  expect(await headings.allTextContents()).toEqual(
-    TOOLS.map((tool) => resources['zh-TW'].translation.tools[tool.id].title)
-  );
-
-  const cardLinks = page.locator('#tools-section a[href]');
-  await expect(cardLinks).toHaveCount(TOOLS.length);
-  const attributes = await cardLinks.evaluateAll((els) =>
-    els.map((el) => ({
-      href: el.getAttribute('href'),
-      target: el.getAttribute('target'),
-      rel: el.getAttribute('rel'),
-    }))
-  );
-  expect(attributes.map((link) => link.href)).toEqual(TOOLS.map((tool) => tool.url));
-  for (const link of attributes) {
-    expect(link.href).toMatch(/^https:\/\//);
-    expect(link.target).toBe('_blank');
-    expect(link.rel).toBe('noopener noreferrer');
-  }
-
-  const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
-  const graph = JSON.parse(jsonLd ?? '{}')['@graph'] as Array<Record<string, unknown>>;
-  expect(graph.find((entry) => entry['@type'] === 'Organization')).toMatchObject({
-    '@id': `${SITE_ORIGIN}/#organization`,
-    url: SITE_CANONICAL,
-  });
-  expect(
-    graph.filter((entry) => entry['@type'] === 'SoftwareApplication').map((entry) => entry.url)
-  ).toEqual(TOOLS.map((tool) => tool.url));
-
-  expect(
-    await page.evaluate(() => getComputedStyle(document.querySelector('h1')!).fontWeight)
-  ).toBe('700');
-  await page.waitForTimeout(1100);
-  await page.screenshot({ path: testInfo.outputPath('zh-home.png'), fullPage: true });
-  expect(errors).toEqual([]);
-  expect(failed).toEqual([]);
-});
-
-test('direct #tools-section fragment aligns and focuses after hydration', async ({ page }) => {
-  const response = await gotoHydrated(page, '/?source=review#tools-section');
-  expect(response?.status()).toBe(200);
-  await page.evaluate(async () => {
-    await document.fonts.ready;
-  });
-
-  await expect(page.locator('#tools-section')).toBeFocused();
-  const position = await page.evaluate(() => {
-    const section = document.getElementById('tools-section')!;
-    return {
-      search: window.location.search,
-      hash: window.location.hash,
-      scrollY: window.scrollY,
-      top: section.getBoundingClientRect().top,
-    };
-  });
-  expect(position.search).toBe('?source=review');
-  expect(position.hash).toBe('#tools-section');
-  expect(position.scrollY).toBeGreaterThan(0);
-  expect(Math.abs(position.top)).toBeLessThanOrEqual(1);
-});
-
-test('language switch updates h1, document language and metadata in both languages', async ({
-  page,
-}, testInfo) => {
-  await gotoHydrated(page);
-
-  const switcher = page.getByRole('button', {
-    name: resources['zh-TW'].translation.switchLanguage,
-  });
-  await expect(switcher).toBeVisible();
-  await expect(switcher).toHaveText(/EN/);
-  await switcher.focus();
-  await page.keyboard.press('Enter');
-
-  const en = siteMetadata.en;
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  expect(await page.title()).toBe(en.title);
-  await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('h1')).toContainText(resources.en.translation.companyName);
-  await expect(page.locator('h1')).toContainText(resources.en.translation.tagline);
-  await expect(page.locator('meta[name="description"]')).toHaveCount(1);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', en.description);
-  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', en.ogLocale);
-  await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveAttribute(
-    'content',
-    'zh_TW'
-  );
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', en.ogTitle);
-  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', SITE_CANONICAL);
-
-  const headings = page.locator('#tools-section h3');
-  expect(await headings.allTextContents()).toEqual(
-    TOOLS.map((tool) => resources.en.translation.tools[tool.id].title)
-  );
-  const cardLinks = page.locator('#tools-section a[href]');
-  expect(await cardLinks.evaluateAll((els) => els.map((el) => el.getAttribute('href')))).toEqual(
-    TOOLS.map((tool) => tool.url)
-  );
-
-  const enSwitcher = page.getByRole('button', {
-    name: resources.en.translation.switchLanguage,
-  });
-  await expect(enSwitcher).toHaveText(/中文/);
-  await expect(enSwitcher.locator('span')).toHaveAttribute('lang', 'zh-TW');
-  await page.waitForTimeout(1100);
-  await page.screenshot({ path: testInfo.outputPath('en-home.png'), fullPage: true });
-
-  await enSwitcher.click();
-  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
-  expect(await page.title()).toBe(siteMetadata['zh-TW'].title);
-  await expect(page.locator('h1')).toContainText(resources['zh-TW'].translation.companyName);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
-    'content',
-    siteMetadata['zh-TW'].description
-  );
-  await expect(page.locator('meta[property="og:locale:alternate"]')).toHaveAttribute(
-    'content',
-    'en_US'
-  );
-});
-
-test('skip link, hero scroll and creed reveal work by keyboard with #tools-section', async ({
-  page,
-}, testInfo) => {
-  await gotoHydrated(page);
-
-  await page.keyboard.press('Tab');
-  const skip = page.getByRole('link', {
-    name: resources['zh-TW'].translation.skipToMainContent,
-  });
-  await expect(skip).toBeFocused();
-  await expect(skip).toBeVisible();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#main-content$/);
-  await expect(page.locator('#main-content')).toBeFocused();
-
-  const heroButton = page.getByRole('button', {
-    name: new RegExp(resources['zh-TW'].translation.exploreTools),
-  });
-  await heroButton.focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#tools-section')).toBeFocused();
-  await expect
-    .poll(async () =>
-      page
-        .locator('#tools-section')
-        .evaluate((element) => Math.round(element.getBoundingClientRect().top))
-    )
-    .toBeLessThan(10);
-  await page.screenshot({ path: testInfo.outputPath('tools-section.png') });
-
-  const creedButton = page.getByRole('button', {
-    name: resources['zh-TW'].translation.clickToSeeOurFaith,
-  });
-  const creedContent = page.locator('#apostles-creed-content');
-  await expect(creedButton).toHaveAttribute('aria-expanded', 'false');
-  await expect(creedContent).toHaveAttribute('aria-hidden', 'true');
-  await creedButton.scrollIntoViewIfNeeded();
-  await creedButton.focus();
-  await expect(creedButton).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(creedButton).toHaveAttribute('aria-expanded', 'true');
-  await expect(creedContent).toHaveAttribute('aria-hidden', 'false');
-  await expect(creedContent).toContainText('我信上帝');
-  await expect(creedContent.locator('p').first()).toBeVisible();
-  await page.waitForTimeout(2300);
-  await page.screenshot({ path: testInfo.outputPath('creed-expanded.png'), fullPage: true });
-
-  await page.keyboard.press('Space');
-  await expect(creedButton).toHaveAttribute('aria-expanded', 'false');
-  await expect(creedContent).toHaveAttribute('aria-hidden', 'true');
-  await creedButton.click();
-  await expect(creedButton).toHaveAttribute('aria-expanded', 'true');
-  await expect(page.locator('#apostles-creed-content p')).toHaveCount(
-    resources['zh-TW'].translation.apostlesCreed.lines.length
-  );
-});
-
-test('serves static metadata files and genuine 404 responses', async ({ page, request }) => {
-  for (const [path, file, mime] of [
-    ['/robots.txt', 'public/robots.txt', 'text/plain'],
-    ['/sitemap.xml', 'public/sitemap.xml', 'application/xml'],
-    ['/llms.txt', 'public/llms.txt', 'text/plain'],
-    ['/og-image.png', 'public/og-image.png', 'image/png'],
-    ['/favicon.ico', 'public/favicon.ico', 'image/vnd.microsoft.icon'],
-  ] as const) {
+test('production HTML, canonical URLs, discovery files, assets and real errors', async ({
+  request,
+}) => {
+  for (const path of routes) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status(), path).toBe(200);
-    expect(response.headers()['content-type']?.split(';')[0].trim(), path).toBe(mime);
-    expect((await response.body()).equals(await readFile(file)), path).toBe(true);
+    const html = await response.text();
+    const { document } = new JSDOM(html).window;
+    const locale = path.startsWith('/en/') ? 'en' : 'zh-TW';
+    const base = path.includes('chronicle') ? '/chronicle/' : '/';
+    checkIcons(document);
+    expect(document.querySelector('html')?.getAttribute('lang')).toBe(locale);
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
+    expect(
+      document.querySelector('meta[name="google-site-verification"]')?.getAttribute('content'),
+    ).toBe('lIWCJmR9wVy6hsLBbtUcE1pXPxAB3xsob0KX4dLqKvc');
+    expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      SITE_ORIGIN + path,
+    );
+    expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(
+      SITE_ORIGIN + path,
+    );
+    expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
+      document.title,
+    );
+    const folder = base === '/' ? '' : '/assets/chronicle';
+    const preview = SITE_ORIGIN + folder + (locale === 'en' ? '/og-image-en.png' : '/og-image.png');
+    expect(document.querySelector('[property="og:image"]')?.getAttribute('content')).toBe(preview);
+    expect(document.querySelector('[property="og:image:width"]')?.getAttribute('content')).toBe(
+      '1200',
+    );
+    expect(document.querySelector('[property="og:image:height"]')?.getAttribute('content')).toBe(
+      '630',
+    );
+    expect(document.querySelector('[name="twitter:image"]')?.getAttribute('content')).toBe(preview);
+    expect(document.querySelector('meta[property="og:locale"]')?.getAttribute('content')).toBe(
+      locale === 'en' ? 'en_US' : 'zh_TW',
+    );
+    for (const lang of ['zh-TW', 'en', 'x-default']) {
+      expect(document.querySelector('link[hreflang="' + lang + '"]')?.getAttribute('href')).toBe(
+        SITE_ORIGIN + (lang === 'en' ? '/en' : '') + base,
+      );
+    }
+    expect(document.querySelectorAll('link[rel="alternate"]')).toHaveLength(3);
+    const json = JSON.parse(
+      document.querySelector('script[type="application/ld+json"]')!.textContent!,
+    );
+    expect(html).not.toMatch(
+      /googletagmanager|google-analytics|chronicle\.fruitful-tools\.com|home\.fruitful-tools\.com/,
+    );
+    if (base === '/') {
+      const graph = json[0]['@graph'];
+      expect(graph[0]).toMatchObject({
+        '@type': 'Organization',
+        url: SITE_ORIGIN + '/',
+        logo: SITE_ORIGIN + '/brand/icon-512.png',
+      });
+      expect(graph[1]).toMatchObject({
+        '@type': 'WebSite',
+        url: SITE_ORIGIN + path,
+        inLanguage: locale,
+      });
+      expect(graph[2].itemListElement.map((item: { url: string }) => item.url)).toEqual([
+        SITE_ORIGIN + path + 'chronicle/',
+        ...external,
+      ]);
+      expect(
+        Array.from(document.querySelectorAll('#apostles-creed-content p'), (p) => p.textContent),
+      ).toEqual([...creed[locale]]);
+    } else {
+      expect(json[0]).toMatchObject({
+        '@type': 'WebApplication',
+        url: SITE_ORIGIN + path,
+        inLanguage: locale,
+      });
+      expect(json[0].name).toBe(locale === 'en' ? 'Prophets & Kings Chronicle' : '先知列王圖解');
+      expect(document.querySelectorAll('.timeline-bar')).toHaveLength(86);
+      expect(document.querySelectorAll('#record-solomon')).toHaveLength(1);
+    }
   }
-
-  const checks = JSON.parse(await readFile('checks.json', 'utf8')) as Array<{
+  const checks = JSON.parse(readFileSync('checks.json', 'utf8')) as Array<{
     path: string;
     status: number;
-    mime?: string;
+    mime: string;
   }>;
-  for (const entry of checks) {
-    const response = await request.get(entry.path, { maxRedirects: 0 });
-    expect(response.status(), entry.path).toBe(entry.status);
-    if (entry.mime) {
-      expect(response.headers()['content-type']?.split(';')[0].trim(), entry.path).toBe(entry.mime);
-    }
-    expect((await response.body()).length).toBeGreaterThan(0);
+  for (const { path, status, mime } of checks) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(status);
+    expect(response.headers()['content-type'].split(';')[0], path).toBe(mime);
   }
-
-  for (const path of ['/missing-page', '/missing-page/', '/deep/path?q=1', '/en/']) {
+  const map = new JSDOM(await (await request.get('/sitemap.xml')).text(), {
+    contentType: 'application/xml',
+  }).window.document;
+  expect(Array.from(map.querySelectorAll('loc'), (node) => node.textContent).sort()).toEqual(
+    routes.map((path) => SITE_ORIGIN + path).sort(),
+  );
+  const llms = await (await request.get('/llms.txt')).text();
+  for (const url of [SITE_ORIGIN + '/chronicle/', SITE_ORIGIN + '/en/chronicle/', ...external])
+    expect(llms).toContain(url);
+  expect(await (await request.get('/robots.txt')).text()).toContain(
+    'Sitemap: ' + SITE_ORIGIN + '/sitemap.xml',
+  );
+  const bare = await request.get('/chronicle?view=graph', { maxRedirects: 0 });
+  expect([301, 302, 307, 308]).toContain(bare.status());
+  expect(bare.headers().location).toBe('/chronicle/?view=graph');
+  for (const path of [
+    '/prayer/',
+    '/en/sim-prayer/',
+    '/word-counter/',
+    '/deep/missing?q=1',
+    '/chronicle/missing/',
+  ]) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status(), path).toBe(404);
-    expect(response.headers()['content-type']?.split(';')[0].trim(), path).toBe('text/html');
-    const body = await response.text();
-    expect(body, path).toContain('找不到頁面');
-    expect(body, path).toContain('noindex, follow');
-    expect(body, path).not.toContain('data-prerender');
+    const { document } = new JSDOM(await response.text()).window;
+    checkIcons(document);
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toContain(
+      'noindex',
+    );
+    expect(document.querySelectorAll('link[rel="canonical"]')).toHaveLength(0);
+    expect(document.querySelector('h1')?.textContent).toBe('404');
   }
+});
 
-  const missing = await page.goto('/deep/missing/');
-  expect(missing?.status()).toBe(404);
-  await expect(page.locator('h1')).toBeVisible();
-  await expect(page.locator('h1')).toContainText('找不到頁面');
-  await expect(page.getByRole('link', { name: /返回首頁/ })).toHaveAttribute('href', '/');
+test('directory identity and controls fit a long name without covering either language', async ({
+  page,
+}) => {
+  await page.route('https://login.fruitful-tools.com/api/v1/me', (route) =>
+    route.fulfill({
+      json: { account: { display_name: 'Alexandria'.repeat(12) } },
+      headers: {
+        'Access-Control-Allow-Origin': route.request().headers().origin,
+        'Access-Control-Allow-Credentials': 'true',
+      },
+    }),
+  );
+  for (const href of ['/', '/en/']) {
+    await page.goto(href);
+    await expect(page.locator('[data-account]')).toHaveText('Alexandria'.repeat(12));
+    for (const width of [320, 390, 641, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const layout = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const get = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+        const rect = (selector: string) => get(selector).getBoundingClientRect();
+        const box = rect('.brand');
+        const card = rect('.featured .tool-copy');
+        const art = rect('.tool-window');
+        const range = document.createRange();
+        range.selectNodeContents(get('.intro h1'));
+        const heading = range.getBoundingClientRect();
+        const branch = rect('.garden svg');
+        return {
+          screen: document.documentElement.scrollWidth,
+          brandFits: box.right <= rect('.reader-controls').left && rect('.brand svg').width >= 24,
+          coverFits: card.right <= art.left || card.bottom <= art.top,
+          titleFits: heading.bottom <= branch.top || branch.right <= heading.left,
+          paper: getComputedStyle(document.body).backgroundColor,
+          forest: getComputedStyle(get('.featured')).backgroundColor,
+          citrus: getComputedStyle(get('.tool-action')).backgroundColor,
+          display: getComputedStyle(get('h1')).fontFamily,
+        };
+      });
+      expect(layout, href + ' at ' + width).toMatchObject({
+        screen: width,
+        brandFits: true,
+        coverFits: true,
+        titleFits: true,
+        paper: 'rgb(252, 250, 242)',
+        forest: 'rgb(12, 73, 56)',
+        citrus: 'rgb(242, 169, 30)',
+        display: expect.stringContaining('Fraunces Variable'),
+      });
+    }
+  }
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const locale of LOCALES) {
+    test(locale + ' directory, language, prayer links and readable timeline', async ({ page }) => {
+      const zh = locale === 'zh-TW';
+      const home = zh ? '/' : '/en/';
+      await page.goto(home);
+      await expect(page.locator('h1')).toHaveText(SITE_TAGLINE[locale]);
+      await expect(page.locator('[data-locale-switch]')).toHaveAttribute('href', zh ? '/en/' : '/');
+      await expect(page.locator('[data-account]')).toHaveText(zh ? '帳號' : 'Account');
+      await expect(page.locator('[data-account]')).toHaveAttribute(
+        'href',
+        'https://login.fruitful-tools.com/login?return_to=' +
+          encodeURIComponent(SITE_ORIGIN + home),
+      );
+      await page.locator('a[href="#tools-section"]').click();
+      await expect(page.locator('#tools-section')).toBeInViewport();
+      const cards = page.locator('#tools-section a');
+      await expect(cards).toHaveCount(3);
+      await expect(cards.locator('h2')).toHaveText(
+        zh
+          ? ['先知列王圖解', '禱告', 'SIM每週為萬國禱告']
+          : ['Prophets & Kings Chronicle', 'Prayer', 'SIM Weekly Prayer'],
+      );
+      await expect(cards.first()).toHaveClass(/featured/);
+      await expect(cards.first()).toHaveAttribute('href', home + 'chronicle/');
+      for (const [index, href] of external.entries()) {
+        const card = cards.nth(index + 1);
+        await expect(card).toHaveAttribute('href', href);
+        await expect(card).toHaveAttribute('target', '_blank');
+        await expect(card).toHaveAttribute('rel', 'noopener noreferrer');
+      }
+      await page.locator('.creed summary').click();
+      await expect(page.locator('#apostles-creed-content p').last()).toBeVisible();
+      await cards.first().click();
+      await expect(page.locator('h1')).toHaveText(zh ? '聖經年代表' : 'Biblical Timeline');
+      await expect(page.locator('.timeline-bar')).toHaveCount(86);
+      await page.locator('[commandfor="record-solomon"]').click();
+      await expect(page.getByRole('dialog')).toHaveAccessibleName(zh ? '所羅門' : 'Solomon');
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.directory')).toHaveAttribute('href', home + '#tools-section');
+      await expect(page.locator('[data-account]')).toHaveAttribute(
+        'href',
+        'https://login.fruitful-tools.com/login?return_to=' +
+          encodeURIComponent(SITE_ORIGIN + home + 'chronicle/'),
+      );
+      await page.locator('[data-locale-switch]').click();
+      await expect(page).toHaveURL(zh ? '/en/chronicle/' : '/chronicle/');
+    });
+  }
+});
+
+test('direct fragment, keyboard access, creed, and bilingual navigation', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/?from=alias#tools-section');
+  const section = page.locator('#tools-section');
+  await expect(section).toBeFocused();
+  await expect(section).toBeInViewport();
+  await page.locator('[data-locale-switch]').click();
+  await expect(page).toHaveURL('/en/?from=alias#tools-section');
+  await expect(section).toBeFocused();
+  await page.goto('/en/');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.site-skip')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(section).toBeFocused();
+  const summary = page.locator('.creed summary');
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  await expect(summary).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#apostles-creed-content')).toContainText('I believe in God');
+  await page.screenshot({ path: testInfo.outputPath('en-creed.png'), fullPage: true });
+  await page.keyboard.press('Space');
+  await expect(summary).toHaveAttribute('aria-expanded', 'false');
+});
+
+for (const path of [
+  '/',
+  '/en/',
+  '/chronicle/',
+  '/en/chronicle/',
+  '/chronicle/?view=graph',
+  '/en/chronicle/?view=graph',
+]) {
+  test(
+    'checks layout, initial requests and accessibility at ' + path,
+    async ({ page }, testInfo) => {
+      const scripts: string[] = [];
+      page.on('request', (r) => {
+        if (r.resourceType() === 'script') scripts.push(r.url());
+      });
+      await page.goto(path);
+      if (path.includes('graph')) await expect(page.locator('canvas')).toBeVisible();
+      else expect(scripts.join(' ')).not.toMatch(/GraphCanvas|GraphView|client\./);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        await page.evaluate(() => innerWidth),
+      );
+      await page.screenshot({ path: testInfo.outputPath('page.png'), fullPage: true });
+      const result = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
+    },
+  );
+}
+
+test('a second local resource is discovered and works in the isolated fixture', async ({
+  page,
+}) => {
+  const fixture = 'http://127.0.0.1:8791';
+  await page.goto(fixture + '/en/');
+  const tool = page.locator('#tools-section a');
+  await expect(tool).toHaveCount(1);
+  await expect(tool).toHaveAttribute('href', '/en/word-counter/');
+  await tool.click();
+  await expect(page.locator('h1')).toHaveText('Word Counter');
+  const frame = page.frameLocator('iframe');
+  await frame.getByLabel('Text to count').fill('one two');
+  await expect(frame.locator('#word-count')).toHaveText('2');
+  await page.locator('[data-locale-switch]').click();
+  await expect(page).toHaveURL(fixture + '/word-counter/');
+  await expect(frame.getByLabel('要統計的文字')).toBeVisible();
 });

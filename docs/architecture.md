@@ -1,46 +1,39 @@
 # Architecture
 
-The directory at [resources.fruitful-tools.com](https://resources.fruitful-tools.com/) is a static React application built by Vite and served from Cloudflare Workers Static Assets. There is no Worker script, server-side rendering, database or runtime secret.
+[resources.fruitful-tools.com](https://resources.fruitful-tools.com/) serves static HTML and assets from `dist/` through Cloudflare Workers Static Assets. Astro 7 renders the pages at build time. TypeScript handles small interactions, Tailwind CSS and scoped styles handle layout, and a React 19 island powers the graph.
 
-## Routes and responses
+| Traditional Chinese | English          | Page                                                                                     |
+| ------------------- | ---------------- | ---------------------------------------------------------------------------------------- |
+| `/`                 | `/en/`           | Featured Chronicle, Prayer and SIM Weekly Prayer, followed by the Apostles’ Creed reveal |
+| `/chronicle/`       | `/en/chronicle/` | The same dataset with localized timelines, details, controls and sharing                 |
 
-| Path                                       | Response                                                                                                                           |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                        | Static `dist/index.html` with metadata, a visible pre-hydration `h1` and the directory content, then the React app after hydration |
-| Unknown paths                              | Static `dist/404.html` with HTTP `404` and `noindex, follow`; no SPA 200 fallback                                                  |
-| `/robots.txt`, `/sitemap.xml`, `/llms.txt` | Static crawler files from `public/`                                                                                                |
-| `/favicon.ico`, `/og-image.png`            | Static brand assets from `public/`                                                                                                 |
-| `/assets/*`                                | Fingerprinted Vite CSS and JavaScript bundles                                                                                      |
+The path determines the language, even if an old `lang` parameter is present. Each page has a self canonical, reciprocal `zh-TW`, `en` and `x-default` links, Open Graph and Twitter metadata, a visible heading and structured data. The base layout retains Google Search Console verification. Analytics stays off. The language link preserves the query and fragment in the browser.
 
-Wrangler serves `dist/` with `html_handling: "auto-trailing-slash"` and `not_found_handling: "404-page"`. `workers_dev` and `preview_urls` are disabled and the configuration defines no routes or Worker entry point. DNS and custom-domain binding remain operator tasks outside this repository.
+## Resource discovery
 
-## Pre-hydration HTML and identity
+1. [The collection](../src/content.config.ts) loads one `resource.yaml` per folder. [The schema](../src/lib/manifest.ts) validates fields and locale completeness. [The catalog](../src/lib/catalog.ts) checks IDs, routes, feature placement and destinations.
+2. [The Astro integration](../src/integrations/resource-pipeline.ts) resolves local entry components, optional route modules and covers. It creates isolated page entry points for each published hosted resource and locale. Drafts stay out of the catalog, routes and deployed asset directories. Public Git history remains visible.
+3. The home views, JSON-LD and `/llms.txt` use the same localized cards. Only the homes and hosted pages appear in `/sitemap.xml`. `/robots.txt` points to the canonical sitemap. External cards use HTTPS links in new tabs with `noopener noreferrer`. They have no local landing page.
+4. Embedded and standalone resources share the directory shell. Immersive resources receive shared metadata, own their navigation and link back to the appropriate directory. See [adding a resource](adding-a-resource.md).
 
-`index.html` holds the default Traditional Chinese metadata, the production canonical `https://resources.fruitful-tools.com/`, Open Graph and Twitter tags, Google Search Console verification and a JSON-LD graph. The graph identifies the organization and website by absolute production URLs and lists all eight tools as `SoftwareApplication` entries.
+Wrangler uses `auto-trailing-slash` and `404-page` handling. Unknown routes return HTTP 404 with bilingual navigation and `noindex`. There is no server handler, SPA fallback or runtime secret. Hostnames and redirects are managed separately.
 
-Inside `#root`, a visible `data-prerender` fallback renders the hero, all eight HTTPS tool links, the creed text and the footer in both languages. It uses the built stylesheet so it is readable when JavaScript is slow or unavailable. React mounts into the same root with `createRoot`, which replaces the fallback with the interactive app. The fallback therefore carries no hydration contract; tests guard its copy, links and branding.
+## Chronicle
 
-The app keeps a single canonical link and a single metadata set. `useDocumentMetadata` updates `document.documentElement.lang`, the title, description and social text when the visitor switches between Traditional Chinese (`zh-TW`, the default) and English (`en`). English is a client-side language view on `/`; there is no separate `/en/` URL, so the canonical remains the homepage for both views.
+The [Chronicle app](../src/resources/chronicle) uses a full-width parchment layout. Astro renders three horizontally scrollable timelines and record dialogs in the initial HTML. Native dialog commands work in supporting browsers, with a script fallback on older browsers. Small scripts collapse sections and keep the date scale aligned during mouse drag, keyboard, touch and arrow navigation. The back arrow returns to the localized `#tools-section`.
 
-## Content and interactions
+Selecting the graph reveals the `client:visible` island. The canvas module loads once it has a measurable container. The simulation works on copies so it cannot replace stored edge endpoints with objects. Filters update both the graph and its text list. Node names follow the original English labels in both editions. Reduced motion skips the animated layout.
 
-- `src/content/tools.ts` is the ordered catalog of eight tools. Each entry holds its icon, HTTPS destination and color scheme. `src/components/ToolsSection.tsx` renders them with copy from `src/i18n/index.ts`, and `ToolCard.tsx` renders a real anchor with `target="_blank"` and `rel="noopener noreferrer"`.
-- `src/content/site.ts` holds the production origin, canonical URL, social image URL and per-language metadata shared with the app.
-- `HeroSection` exposes a keyboard-operable button that scrolls to `#tools-section` and moves focus there, honoring `prefers-reduced-motion`. `InteractiveDots` provides decorative pointer-responsive dots marked `aria-hidden`.
-- `ApostlesCreedSection` uses a single labelled button with `aria-expanded` and `aria-controls` to reveal or hide the creed. The revealed text is marked `aria-hidden` while collapsed.
-- A skip link precedes the app chrome, the language switcher has a localized `aria-label`, and the creed and language controls keep visible focus styles. A global reduced-motion rule shortens animations and transitions.
+An explicit `?view=graph` or `?view=scroll` takes priority over the saved `chronicle.view` preference. The default is the timeline. Blocked storage leaves the URL controls usable. Shared links specify the view so the recipient's saved preference cannot change it. Position, filters and open dialogs stay local to the page.
 
-The site is bilingual in both directions, but crawler-visible copy at the default URL is Traditional Chinese with English text marked by `lang="en"`.
+## Account control
 
-## SEO and metadata
+Each directory and Chronicle page starts with a usable link to [Fruitful Login](https://login.fruitful-tools.com/login). [AccountLink](../src/components/AccountLink.astro) calls [the session helper](../src/lib/account.ts) on load and when restored from the browser's back-forward cache. The browser sends `GET https://login.fruitful-tools.com/api/v1/me` with `credentials: 'include'`. Login owns the session cookie.
 
-- `public/robots.txt` allows crawlers and points to `https://resources.fruitful-tools.com/sitemap.xml`.
-- `public/sitemap.xml` lists only the canonical homepage.
-- `public/llms.txt` summarizes the directory and lists the homepage and all eight tools with HTTPS URLs.
-- `public/og-image.png` is the 1920×964 social image referenced by Open Graph and Twitter tags.
-- `public/404.html` is standalone with inline styles, a visible `h1`, a home link and `noindex, follow`.
-- No analytics or measurement script is configured. If one is added, keep it off for test and preview builds and avoid sending personal data.
+| Result                                                                     | Visible label                                                  | Destination on the login service |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------- |
+| Pending, five-second timeout, invalid response, service or network failure | 帳號 / Account                                                 | `/login`                         |
+| HTTP 401                                                                   | 登入 / Sign in                                                 | `/login`                         |
+| HTTP 200 with an account                                                   | Display name as plain text, falling back to 已登入 / Signed in | `/account`, including sign-out   |
 
-## Dependencies and build
-
-Vite 8, `@vitejs/plugin-react-swc` and `@tailwindcss/vite` build the client bundle. Tailwind CSS 4 reads `src/index.css`; there is no PostCSS config or Tailwind config file. The dependency set is limited to the React runtime and the tooling used by lint, format, type check, unit tests, browser tests and local Wrangler. See [development](development.md) for version pins and update rules.
+The static login link returns to the production locale path. JavaScript includes the current query and fragment in the encoded `return_to` and refreshes it after view or hash changes. The return origin is always `https://resources.fruitful-tools.com`. Local preview may lack cross-origin access. The hint never gates reading, uses no local login backend and stores no account data.

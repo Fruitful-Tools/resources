@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Nations from '../../brand/nations.svg';
+import Prayer from '../../brand/prayer.svg';
+import BookOpen from '@lucide/astro/icons/book-open';
+import { isFeatured, resourceCardData, type CatalogResource } from '../lib/catalog';
+import { messages } from '../lib/messages';
+import { getCoverImage } from '../lib/registry';
+import type { Locale } from '../lib/site';
+
+interface Props {
+  resource: CatalogResource;
+  locale: Locale;
+}
+const { resource, locale } = Astro.props;
+const { manifest, id } = resource;
+const { title, description, href, action } = resourceCardData(resource, locale);
+const featured = isFeatured(resource);
+const external = manifest.type === 'external';
+const cover = getCoverImage(id);
+const icon = external ? manifest.icon : undefined;
+const Icon = icon === 'hand-heart' ? Prayer : icon === 'globe' ? Nations : BookOpen;
+---
+
+<a
+  class:list={['tool', { featured }]}
+  data-resource={id}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  {featured && cover && (
+    <div class="tool-window" aria-hidden="true">
+      <Image
+        class="illustration"
+        src={cover}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        widths={[480, 800, 1100]}
+        sizes="(max-width: 640px) 90vw, 480px"
+      />
+    </div>
+  )}
+  {!featured && (
+    <span class="tool-icon" data-icon={icon}>
+      <Icon width={56} height={56} aria-hidden="true" />
+    </span>
+  )}
+  <div class="tool-copy">
+    <h2>{title}</h2>
+    <p>{description}</p>
+    {featured && (
+      <span class="tool-action">
+        {action ?? messages[locale].open} <ArrowRight size={18} aria-hidden="true" />
+      </span>
+    )}
+  </div>
+  {external ? (
+    <>
+      <ArrowUpRight class="tool-link" size={22} aria-hidden="true" />
+      <span class="sr-only">{messages[locale].newTab}</span>
+    </>
+  ) : (
+    !featured && <ArrowRight class="tool-link" size={22} aria-hidden="true" />
+  )}
+</a>

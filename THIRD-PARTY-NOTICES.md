@@ -1,11 +1,17 @@
 # Third-party notices
 
-The built site includes or uses the following third-party material. Each remains subject to its upstream license.
+## Catalog and artwork
 
-- [Inter](https://rsms.me/inter/) is requested from Google Fonts under the SIL Open Font License 1.1.
-- [Lucide React](https://lucide.dev/license) icons are used under the ISC license, including Feather-derived icons under the MIT license.
-- [React](https://github.com/facebook/react/blob/main/LICENSE), [React DOM](https://github.com/facebook/react/blob/main/LICENSE), [React Router](https://github.com/remix-run/react-router/blob/main/LICENSE.md), [i18next](https://github.com/i18next/i18next/blob/master/LICENSE), [react-i18next](https://github.com/i18next/react-i18next/blob/master/LICENSE), [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE), [Radix UI Slot](https://github.com/radix-ui/primitives/blob/main/LICENSE), [clsx](https://github.com/lukeed/clsx/blob/master/license) and [tailwind-merge](https://github.com/dcastil/tailwind-merge/blob/main/LICENSE.md) are used under the MIT license.
-- [class-variance-authority](https://github.com/joe-bell/cva/blob/main/LICENSE.md) is used under the Apache License 2.0.
-- Build and verification tooling includes [Vite](https://github.com/vitejs/vite/blob/main/LICENSE), [Vitest](https://github.com/vitest-dev/vitest/blob/main/LICENSE), [Playwright](https://github.com/microsoft/playwright/blob/main/LICENSE), [TypeScript](https://github.com/microsoft/TypeScript/blob/main/LICENSE.txt), [ESLint](https://github.com/eslint/eslint/blob/main/LICENSE), [Prettier](https://github.com/prettier/prettier/blob/main/LICENSE), [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE), [Wrangler](https://github.com/cloudflare/workers-sdk/blob/main/LICENSE) and their transitive dependencies.
+- The static Astro catalog, routing, layouts and Word Counter test fixture adapt the [resources framework](https://github.com/schwannden/resources/tree/44e326346ce9dae31a80f4c8e4817c8ea7d22a2f) by schwannden, copyright 2026. The [MIT license](LICENSE) includes the original notice.
+- The Chronicle card and social previews use an optimized crop of David Roberts, [_Citadel of Jerusalem, without the Walls, Tower of David_](https://www.clevelandart.org/art/1927.96), The Cleveland Museum of Art, accession 1927.96. The museum makes the image available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- See the [content boundaries](CONTENT-LICENSE.md) for Chronicle's data, translations and Fruitful’s original brand artwork.
 
-See [package-lock.json](package-lock.json) for pinned versions and the installed packages for complete license texts. Linked external services are not distributed with this repository and remain governed by their own terms.
+## Fonts and icons
+
+Fontsource supplies [Fraunces](public/licenses/fraunces.txt), [Inter](public/licenses/inter.txt), [Cinzel](public/licenses/cinzel.txt) and [Crimson Text](public/licenses/crimson-text.txt) under the SIL Open Font License 1.1. [Lucide](public/licenses/lucide.txt) icons use the ISC license, with the MIT license for Feather-derived icons.
+
+The Noto fonts in `src/styles/fonts/` are local subsets of [Noto Sans TC](https://github.com/google/fonts/tree/3be1884c48c3e45b52ecc725676a08f87776373e/ofl/notosanstc), [Noto Serif TC](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notoseriftc) and [Noto Emoji](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notoemoji). All three are distributed under the SIL Open Font License 1.1. See the [Noto Sans TC license](public/licenses/noto-sans-tc.txt), [Noto Serif TC license](public/licenses/noto-serif-tc.txt) and [Noto Emoji license](public/licenses/noto-emoji.txt).
+
+## Software
+
+The [Astro](https://github.com/withastro/astro) site uses Tailwind CSS, React, React DOM, [react-force-graph-2d](https://github.com/vasturiano/react-force-graph) and [force-graph](https://github.com/vasturiano/force-graph). The production build emits dependency notices at `/licenses/bundled.txt`. [package-lock.json](package-lock.json) records exact versions, including build and test dependencies. See the installed packages for their full license terms.

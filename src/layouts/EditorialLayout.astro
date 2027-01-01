@@ -1,0 +1,13 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+import EditorialShell from './EditorialShell.astro';
+
+type Props = ComponentProps<typeof EditorialShell>;
+---
+
+<BaseLayout seo={Astro.props.seo} bodyClass="site-body">
+  <EditorialShell {...Astro.props}>
+    <slot />
+  </EditorialShell>
+</BaseLayout>
