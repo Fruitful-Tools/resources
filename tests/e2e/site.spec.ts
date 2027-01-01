@@ -265,6 +265,7 @@ test.describe('without JavaScript', () => {
       await expect(cards.first()).toHaveAttribute('href', home + 'chronicle/');
       await expect(cards.nth(2)).toHaveAttribute('href', home + 'scribal-tradition/');
       await expect(cards.nth(2)).not.toHaveAttribute('target', '_blank');
+      await expect(cards.nth(2)).toHaveCSS('background-color', 'rgb(12, 73, 56)');
       const externalCards: Array<[number, string]> = [
         [1, external[0]],
         [3, external[1]],
@@ -274,6 +275,7 @@ test.describe('without JavaScript', () => {
         await expect(card).toHaveAttribute('href', href);
         await expect(card).toHaveAttribute('target', '_blank');
         await expect(card).toHaveAttribute('rel', 'noopener noreferrer');
+        await expect(card).not.toHaveCSS('background-color', 'rgb(12, 73, 56)');
       }
       await page.locator('.creed summary').click();
       await expect(page.locator('#apostles-creed-content p').last()).toBeVisible();
