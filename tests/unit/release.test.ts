@@ -79,14 +79,16 @@ describe('deployment contract', () => {
       dev: 'astro dev',
       build: 'astro build',
       preview: 'wrangler dev --local --ip 127.0.0.1 --port 8787',
-      lint: 'eslint .',
+      lint: 'eslint . --max-warnings 0',
       'format:check': 'prettier --check .',
-      typecheck: 'astro check && tsc --noEmit',
+      'hooks:install': 'lefthook install',
+      'hooks:run': 'lefthook run pre-commit',
+      typecheck: 'astro check --minimumFailingSeverity warning',
       test: 'vitest run',
       'test:e2e': 'playwright test',
     });
     expect(pkg.scripts.validate).toBe(
-      'npm run lint && npm run format:check && npm run typecheck && npm test && npm run build:fixture && npm run build && npm run test:e2e',
+      'npm run lint && npm run format:check && npm run typecheck && npm run build:fixture && npm run build && npm test && npm run test:e2e',
     );
     for (const [name, version] of Object.entries({
       ...pkg.dependencies,
@@ -103,7 +105,7 @@ describe('deployment contract', () => {
     const workflowFiles = readdirSync(new URL('.github/workflows', root));
     expect(workflowFiles).toEqual(['ci.yml']);
     const workflow = read('.github/workflows/ci.yml');
-    const pin = 'ed77b11b8d6599d98079d6de31b417e72bef3b76';
+    const pin = '13b4e31d2174bdd7fa22aca65d45f10e049f7336';
     expect(workflow.match(new RegExp(`@${pin}\\b`, 'g'))).toHaveLength(5);
     expect(workflow.match(/worker: fruitful-tools-resources/g)).toHaveLength(5);
     expect(workflow.match(/hostname: resources\.fruitful-tools\.com/g)).toHaveLength(5);

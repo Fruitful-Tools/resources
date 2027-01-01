@@ -13,6 +13,7 @@ export default defineConfig({
   },
   output: 'static',
   trailingSlash: 'always',
+  prerenderConflictBehavior: 'error',
   build: { format: 'directory' },
   outDir: process.env.ASTRO_OUT_DIR ?? './dist',
   publicDir: process.env.ASTRO_PUBLIC_DIR ?? './public',

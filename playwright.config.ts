@@ -7,7 +7,15 @@ export default defineConfig({
   testDir: './tests/e2e',
   outputDir: './test-results',
   reporter: 'list',
-  use: { baseURL, serviceWorkers: 'block', colorScheme: 'light' },
+  forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 1 : 0,
+  globalTimeout: process.env.CI ? 15 * 60_000 : 0,
+  use: {
+    baseURL,
+    serviceWorkers: 'block',
+    colorScheme: 'light',
+    trace: 'retain-on-failure',
+  },
   webServer: [
     { command: 'npm run preview', url: baseURL, env },
     {
