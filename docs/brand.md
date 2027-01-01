@@ -20,7 +20,7 @@ Use [the shared tokens](../src/styles/brand.css). Set headings in Fraunces and N
 | `--ft-ink`    | `#1B382F` | Body and button text                                |
 | `--ft-sage`   | `#DDE9D8` | Secondary text on forest and small fills            |
 
-[The home](../src/components/HomeView.astro) centers a single tagline between illustrated boughs. The [featured card](../src/components/ResourceCard.astro) uses one gold action and an arched painting. Place the other cards below it. Keep icons decorative beside descriptive labels. Preserve the separate warm manuscript palette, Cinzel, Crimson Text and timeline legends inside Chronicle. Its return link uses the shared mark where space permits.
+[The home](../src/components/HomeView.astro) centers a single tagline between illustrated boughs. The [featured card](../src/components/ResourceCard.astro) uses one gold action and an arched painting. Place the other cards below it. Other hosted apps use forest cards with a citrus icon and a right arrow; external links stay on paper with an up-right arrow. Keep icons decorative beside descriptive labels. Preserve the separate warm manuscript palette, Cinzel, Crimson Text and timeline legends inside Chronicle. Its return link uses the shared mark where space permits.
 
 ## Reuse the kit
 

@@ -25,7 +25,7 @@ const Icon = icon === 'hand-heart' ? Prayer : icon === 'globe' ? Nations : BookO
 ---
 
 <a
-  class:list={['tool', { featured }]}
+  class:list={['tool', { featured, hosted: !external }]}
   data-resource={id}
   href={href}
   target={external ? '_blank' : undefined}

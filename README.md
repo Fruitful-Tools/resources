@@ -1,11 +1,11 @@
 # Fruitful Tools Resources · 多果數位
 
-[resources.fruitful-tools.com](https://resources.fruitful-tools.com/) is a public, bilingual directory for Bible study and prayer. The featured **先知列王圖解 / Prophets & Kings Chronicle** lets readers explore synchronized timelines and a relationship graph. [Prayer](https://prayer.fruitful-tools.com/) and [SIM Weekly Prayer](https://prayer.simtaiwan.org/) open on their own sites.
+[resources.fruitful-tools.com](https://resources.fruitful-tools.com/) is a public, bilingual directory for Bible study and prayer. The featured **先知列王圖解 / Prophets & Kings Chronicle** lets readers explore synchronized timelines and a relationship graph. The hosted course notes **新約希臘文聖經的變遷 / Transmission of the Greek New Testament** explain the history of the Greek New Testament text in collapsible sections. [Prayer](https://prayer.fruitful-tools.com/) and [SIM Weekly Prayer](https://prayer.simtaiwan.org/) open on their own sites.
 
-| Edition  | Directory | Chronicle        |
-| -------- | --------- | ---------------- |
-| 繁體中文 | `/`       | `/chronicle/`    |
-| English  | `/en/`    | `/en/chronicle/` |
+| Edition  | Directory | Chronicle        | Scribal Tradition        |
+| -------- | --------- | ---------------- | ------------------------ |
+| 繁體中文 | `/`       | `/chronicle/`    | `/scribal-tradition/`    |
+| English  | `/en/`    | `/en/chronicle/` | `/en/scribal-tradition/` |
 
 Add `?view=graph` to a Chronicle URL for the relationship graph. Both editions work without signing in. The account link uses [Fruitful Login](https://login.fruitful-tools.com/) for sign-in, account management and sign-out.
 

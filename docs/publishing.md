@@ -16,7 +16,7 @@ Inspect the Actions summary for the source commit, workflow commit, manifest dig
 
 After the owner's release, verify the following on HTTPS.
 
-1. Compare `/_release.json` with the Actions result. Check both homepages, both Chronicle pages, the sitemap, `robots.txt`, `llms.txt`, the favicon, social images and a missing path. Confirm the two prayer links reach the intended services.
+1. Compare `/_release.json` with the Actions result. Check both homepages, both Chronicle pages, both Scribal Tradition pages, the sitemap, `robots.txt`, `llms.txt`, the favicon, social images and a missing path. Confirm the two prayer links reach the intended services.
 2. Test Chronicle at `/chronicle/` and `/en/chronicle/?view=graph`. Follow the language switcher and return to `#tools-section`. Confirm the existing home redirect preserves the path and query and the browser lands on the requested fragment.
 3. In a signed-out browser, follow **Sign in** from `/en/chronicle/?view=graph#main-content`. Use an approved account. Confirm the localized return URL, graph view, display name or fallback and hosted account link. Sign out on the account page and revisit Resources. Check the status in both languages. Keep session responses, cookies and identifying information out of screenshots and logs.
 

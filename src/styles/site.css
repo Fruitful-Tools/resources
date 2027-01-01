@@ -151,9 +151,17 @@
     border-color 200ms,
     background-color 200ms;
 }
-.tool:not(.featured):hover {
+.tool:not(.featured):not(.hosted):hover {
   border-color: var(--ft-leaf);
   background: var(--ft-white);
+}
+.tool.hosted:not(.featured) {
+  background: var(--ft-forest);
+  border-color: var(--ft-forest);
+  color: var(--ft-paper);
+}
+.tool.hosted:not(.featured):hover {
+  border-color: var(--ft-citrus);
 }
 .tool h2 {
   font: 720 1.45rem/1.35 var(--ft-display);
@@ -172,6 +180,9 @@
 .tool p:lang(zh-TW) {
   text-wrap: balance;
 }
+.tool.hosted:not(.featured) p {
+  color: var(--ft-sage);
+}
 .tool-icon {
   flex: none;
   width: 3.25rem;
@@ -181,6 +192,9 @@
   width: 100%;
   height: 100%;
 }
+.tool.hosted:not(.featured) .tool-icon {
+  color: var(--ft-citrus);
+}
 .tool-link {
   margin-left: auto;
   flex: none;
@@ -188,6 +202,12 @@
 }
 .tool:hover .tool-link {
   transform: translate(2px, -2px);
+}
+.tool.hosted:not(.featured) .tool-link {
+  color: var(--ft-citrus);
+}
+.tool.hosted:hover .tool-link {
+  transform: translateX(3px);
 }
 .featured {
   grid-column: 1 / -1;
