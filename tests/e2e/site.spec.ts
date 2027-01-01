@@ -7,7 +7,13 @@ import { books } from '../../src/resources/bible-reading/data/books';
 import { SITE_ORIGIN, LOCALES, SITE_TAGLINE } from '../../src/lib/site';
 
 const external = ['https://prayer.fruitful-tools.com/', 'https://prayer.simtaiwan.org/'];
-const biblePages = ['', 'meditation-guide', 'books', ...books.map((book) => `books/${book.slug}`)];
+const biblePages = [
+  '',
+  '2025',
+  'meditation-guide',
+  'books',
+  ...books.map((book) => `books/${book.slug}`),
+];
 const bibleRoutes = biblePages.flatMap((page) => {
   const suffix = 'bible-reading/' + (page ? page + '/' : '');
   return ['/' + suffix, '/en/' + suffix];
@@ -371,6 +377,10 @@ for (const path of [
   '/en/bible-reading/?view=week&date=2026-03-04',
   '/bible-reading/?view=month&date=2026-02-01',
   '/en/bible-reading/?view=month&date=2026-02-01',
+  '/bible-reading/2025/',
+  '/en/bible-reading/2025/',
+  '/bible-reading/2025/?view=month&date=2025-02-01',
+  '/en/bible-reading/2025/?view=month&date=2025-02-01',
   '/bible-reading/meditation-guide/',
   '/en/bible-reading/meditation-guide/',
   '/bible-reading/books/',

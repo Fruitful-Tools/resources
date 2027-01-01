@@ -3,6 +3,19 @@ import { books } from './data/books';
 
 export const pages: RoutePage[] = [
   {
+    path: '2025',
+    locales: {
+      'zh-TW': {
+        title: '2025 讀經計劃',
+        description: '2025 年讀經計劃的月曆與設計圖。',
+      },
+      en: {
+        title: '2025 Reading Plan',
+        description: 'The 2025 reading plan calendars and designs.',
+      },
+    },
+  },
+  {
     path: 'meditation-guide',
     locales: {
       'zh-TW': {
