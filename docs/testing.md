@@ -2,14 +2,14 @@
 
 Follow the [local setup](development.md) and run `npm run validate`. Keep ports 8787 and 8791 free. Validation stops at the first failure.
 
-| Command                                   | Checks                                                                                          |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `npm run lint` and `npm run format:check` | ESLint and a read-only Prettier pass                                                            |
-| `npm run typecheck`                       | Astro templates and strict TypeScript                                                           |
-| `npm test`                                | Catalog, routing, widget language, account handling, Chronicle parity and release configuration |
-| `npm run build:fixture`                   | Isolated bilingual Word Counter under `.local/fixtures/dist/`                                   |
-| `npm run build`                           | Production output in `dist/`                                                                    |
-| `npm run test:e2e`                        | Desktop Chrome and Pixel 5 emulation against the two builds served by local Wrangler            |
+| Command                                   | Checks                                                                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `npm run lint` and `npm run format:check` | ESLint and a read-only Prettier pass                                                                                     |
+| `npm run typecheck`                       | Astro templates and strict TypeScript                                                                                    |
+| `npm test`                                | Catalog, routing, widget language, fallback glyph coverage, account handling, Chronicle parity and release configuration |
+| `npm run build:fixture`                   | Isolated bilingual Word Counter under `.local/fixtures/dist/`                                                            |
+| `npm run build`                           | Production output in `dist/`                                                                                             |
+| `npm run test:e2e`                        | Desktop Chrome and Pixel 5 emulation against the two builds served by local Wrangler                                     |
 
 Run both builds before invoking Playwright alone. The fixture appears only on port 8791. Its test follows the generated card, uses the sandboxed counter, changes language and checks the translated widget. The production build returns a real 404 for its URL.
 

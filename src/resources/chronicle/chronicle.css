@@ -1,4 +1,18 @@
 /* Only the immersive edition loads the manuscript palette and fonts. */
+@font-face {
+  font-family: 'Chronicle Records';
+  src: url('../../styles/fonts/records.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'Chronicle Symbols';
+  src: url('../../styles/fonts/symbols.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+1F4C5, U+1F4D6, U+1F4DC;
+}
 body:has(.chronicle) {
   margin: 0;
   background: #ebe4d6;
@@ -10,15 +24,17 @@ body:has(.chronicle) {
   --paper: #f1ece1;
   --line: #c8b69f;
   --soft-line: #c8b69f80;
-  --heading: 'Cinzel', Georgia, 'PingFang TC', serif;
+  --fallback:
+    var(--chinese-fonts), 'Chronicle Records', 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Noto Color Emoji', 'Chronicle Symbols', serif;
+  --heading: 'Cinzel', Georgia, var(--fallback);
   --control-radius: 6px;
   min-height: 100svh;
   color: var(--ink);
   font:
     1rem/1.45 'Crimson Text',
     Georgia,
-    'PingFang TC',
-    serif;
+    var(--fallback);
   background: radial-gradient(ellipse at top, #f2ede3, transparent 65%);
   -webkit-text-size-adjust: 100%;
 }
@@ -438,8 +454,7 @@ body:has(.chronicle) {
   font:
     600 0.8rem/1.4 'Crimson Text',
     Georgia,
-    'PingFang TC',
-    serif;
+    var(--fallback);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }

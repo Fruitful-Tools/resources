@@ -8,7 +8,9 @@
 
 ## Fonts and icons
 
-Fontsource supplies the locally served fonts. [Inter](public/licenses/inter.txt), [Cinzel](public/licenses/cinzel.txt) and [Crimson Text](public/licenses/crimson-text.txt) each use the SIL Open Font License 1.1. [Lucide](public/licenses/lucide.txt) icons use the ISC license, with the MIT license for Feather-derived icons.
+Fontsource supplies [Inter](public/licenses/inter.txt), [Cinzel](public/licenses/cinzel.txt) and [Crimson Text](public/licenses/crimson-text.txt) under the SIL Open Font License 1.1. [Lucide](public/licenses/lucide.txt) icons use the ISC license, with the MIT license for Feather-derived icons.
+
+The fallback fonts in `src/styles/fonts/` are local subsets of [Noto Sans TC](https://github.com/google/fonts/tree/3be1884c48c3e45b52ecc725676a08f87776373e/ofl/notosanstc) and [Noto Emoji](https://github.com/google/fonts/tree/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notoemoji). Both are distributed under the SIL Open Font License 1.1. See the [Noto Sans TC license](public/licenses/noto-sans-tc.txt) and [Noto Emoji license](public/licenses/noto-emoji.txt).
 
 ## Software
 

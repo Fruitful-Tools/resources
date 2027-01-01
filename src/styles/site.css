@@ -14,7 +14,7 @@
   --gutter: clamp(1rem, 4vw, 3rem);
   min-height: 100svh;
   padding-inline: var(--gutter);
-  font-family: 'Inter Variable', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  font-family: 'Inter Variable', var(--chinese-fonts), system-ui, sans-serif;
   background:
     radial-gradient(ellipse 48rem 33rem at 20% 0, #d7f6e6, transparent),
     radial-gradient(ellipse 52rem 34rem at 92% 9%, #e2f4f5, transparent),

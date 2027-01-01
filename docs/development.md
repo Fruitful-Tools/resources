@@ -28,3 +28,9 @@ Stop preview servers to free ports 8787 and 8791. Run `npm run format`, inspect 
 ## Dependencies
 
 Use npm and keep exact versions and one lockfile. Review `package.json`, the lockfile and applicable license notices together. Run `npm ci`, `npm audit` and `npm run validate` after a change. Keep grouped routine updates separate from major upgrades and security fixes. Update Astro and its integrations together when their peer requirements change.
+
+## Traditional Chinese fallback fonts
+
+The site prefers installed Chinese fonts. Small local Noto subsets supply missing glyphs on other devices. The language link, interface, Chronicle descriptions and three timeline symbols have separate files. The browser loads only what it needs.
+
+When copy introduces new characters, run `npm run build`, then `npm run fonts:subset` and review the changed assets. This optional command downloads two pinned, digest-checked fonts from Google Fonts on GitHub. It processes the text locally. Ordinary builds use the checked-in subsets offline. Rebuild and inspect the Chinese screenshots on a machine without system CJK fonts, such as the GitHub validation runner.
