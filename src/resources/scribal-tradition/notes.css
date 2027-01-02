@@ -263,6 +263,11 @@
 .notes-link {
   margin-top: 0.45rem;
 }
+.notes-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
 .notes-scholar {
   margin-top: 1rem;
   color: var(--ft-muted);

@@ -242,6 +242,9 @@ body:has(.chronicle) {
   margin-bottom: 0.5rem;
 }
 .chronicle footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
   text-underline-offset: 3px;
   color: var(--gold);
 }
@@ -627,6 +630,9 @@ body:has(.chronicle) {
 }
 .chronicle .graph-list {
   color: var(--muted);
+}
+.chronicle .graph-list summary {
+  min-height: 1.5rem;
 }
 .chronicle .graph-list ul {
   padding: 1rem;

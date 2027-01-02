@@ -180,6 +180,32 @@ test('never loads after decline and reopens settings to change the decision', as
   expect(external).toHaveLength(1);
 });
 
+test('reopened consent notice focuses Accept and dismisses on Escape', async ({ page }) => {
+  const external = trackExternal(page);
+  await page.goto(`${GA_URL}/`);
+  const notice = page.locator('[data-analytics-consent]');
+  const settings = page.locator('[data-analytics-settings]');
+  await expect(notice).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(notice).toBeVisible();
+  await expect(settings).toBeHidden();
+
+  await notice.getByRole('button', { name: '拒絕', exact: true }).click();
+  await expect(notice).toBeHidden();
+  await expect(settings).toBeVisible();
+  await settings.click();
+  await expect(notice).toBeVisible();
+  await expect(notice.getByRole('button', { name: '允許分析' })).toBeFocused();
+
+  await page.keyboard.press('Escape');
+  await expect(notice).toBeHidden();
+  await expect(settings).toBeVisible();
+  await expect(settings).toBeFocused();
+  expect(await page.evaluate(() => localStorage.getItem('site-analytics-consent'))).toBe('denied');
+  await page.waitForTimeout(200);
+  expect(external).toEqual([]);
+});
+
 test('suppresses the notice and analytics for GPC and DNT', async ({ browser }) => {
   const scripts: (() => void)[] = [
     () => {
