@@ -4,7 +4,7 @@ This repository serves the bilingual Fruitful Tools directory, Chronicle, Bible 
 
 ## Design work
 
-- For pages, cards, readers or navigation use [fruitful-design](.claude/skills/fruitful-design/SKILL.md). For icons, logos, social previews or brand exports use [fruitful-brand](.claude/skills/fruitful-brand/SKILL.md). Codex discovers both under `.agents/skills/`. Edit their canonical files in `.claude/skills/`.
+- Use the project's [design skill](.agents/skills/fruitful-design/SKILL.md) for UI work on pages, cards, readers or navigation, and [brand skill](.agents/skills/fruitful-brand/SKILL.md) for artwork, icons, logos, social previews or brand exports. Keep both skills in `.agents/skills/` and use the existing `.claude/skills/` links for other clients.
 - Follow [the visual guide](docs/brand.md). Reuse the cross in the open vine, shared colors and type. Use solid fills throughout, including artwork and masks. Run `npm run brand:check` and inspect desktop and mobile samples before handing off a visual change.
 
 ## Making changes
@@ -25,4 +25,4 @@ See [architecture](docs/architecture.md), [development](docs/development.md), [t
 
 ## Shared practices
 
-Work directly in `Fruitful-Tools/resources`. Use [development](.agents/skills/publishing-development/SKILL.md) for implementation and tests, [Git](.agents/skills/publishing-git/SKILL.md) for commits and PRs, [release](.agents/skills/publishing-release/SKILL.md) for CI and recovery, and [analytics](.agents/skills/publishing-analytics/SKILL.md) for Search Console, GA4 and consent verification. Local product rules take precedence. The committed skills work offline. Review upgrades with their links and `skills-lock.json`. `npm run validate` checks them locally before the project checks.
+Follow the installed [publishing-development](.agents/skills/publishing-development/SKILL.md), [publishing-git](.agents/skills/publishing-git/SKILL.md), [publishing-release](.agents/skills/publishing-release/SKILL.md) and [publishing-analytics](.agents/skills/publishing-analytics/SKILL.md) skills.

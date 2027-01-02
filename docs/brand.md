@@ -28,4 +28,4 @@ After [setup](development.md), run `npm run brand:kit` to produce an offline gui
 
 Edit sources in [brand/](../brand/) and [the exporter](../scripts/brand/). Run `npm run brand:generate` to update browser and mobile icons, the web manifest and the site, Chronicle and Bible Reading pairs of 1200 × 630 share cards. Run `npm run brand:check` for a read-only comparison with the source artwork. Keep all pages on the shared icon links in [BaseLayout](../src/layouts/BaseLayout.astro). Check the production build with `npm run validate`.
 
-For page changes follow [fruitful-design](../.claude/skills/fruitful-design/SKILL.md). For artwork and exports follow [fruitful-brand](../.claude/skills/fruitful-brand/SKILL.md).
+For page changes follow [fruitful-design](../.agents/skills/fruitful-design/SKILL.md). For artwork and exports follow [fruitful-brand](../.agents/skills/fruitful-brand/SKILL.md).

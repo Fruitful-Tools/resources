@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { globSync, readFileSync, realpathSync } from 'node:fs';
+import { globSync, readFileSync, readlinkSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import sharp from 'sharp';
 import { expect, it } from 'vitest';
@@ -81,8 +81,9 @@ it('uses flat artwork and the shared directory palette', () => {
 
 it('exposes the same working design instructions in both project skill locations', () => {
   for (const name of ['fruitful-design', 'fruitful-brand']) {
-    const skill = '.claude/skills/' + name + '/SKILL.md';
-    expect(realpathSync('.agents/skills/' + name + '/SKILL.md')).toBe(resolve(skill));
+    const skill = '.agents/skills/' + name + '/SKILL.md';
+    expect(readlinkSync('.claude/skills/' + name)).toBe('../../.agents/skills/' + name);
+    expect(realpathSync('.claude/skills/' + name + '/SKILL.md')).toBe(resolve(skill));
     const [, frontmatter, body] = text(skill).split(/^---$/m);
     expect(parse(frontmatter)).toMatchObject({ name, description: expect.any(String) });
     const commands = JSON.parse(text('package.json')).scripts;
