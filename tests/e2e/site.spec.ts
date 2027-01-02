@@ -406,7 +406,7 @@ for (const path of [
       );
       await page.screenshot({ path: testInfo.outputPath('page.png'), fullPage: true });
       const result = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
         .analyze();
       expect(result.violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
     },

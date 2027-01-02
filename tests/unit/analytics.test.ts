@@ -29,6 +29,8 @@ function makeEnv(options: FakeOptions = {}) {
     decline?: () => void;
     settingsClick?: () => void;
     focused?: boolean;
+    settingsFocused?: boolean;
+    keydown?: (key: string) => void;
   } = {
     storage: new Map(),
     appended: [],
@@ -52,6 +54,9 @@ function makeEnv(options: FakeOptions = {}) {
   };
   const settings = {
     hidden: true,
+    focus: () => {
+      state.settingsFocused = true;
+    },
     addEventListener: (_type: string, listener: () => void) => {
       state.settingsClick = listener;
     },
@@ -61,6 +66,10 @@ function makeEnv(options: FakeOptions = {}) {
     dataset: { gaId: options.gaId ?? 'G-TEST1234' },
     querySelector: (selector: string) =>
       selector === '[data-analytics-accept]' ? accept : decline,
+  };
+  const listeners = new Map<string, ((event: { key: string }) => void)[]>();
+  state.keydown = (key) => {
+    for (const listener of listeners.get('keydown') ?? []) listener({ key });
   };
 
   const doc = {
@@ -72,6 +81,9 @@ function makeEnv(options: FakeOptions = {}) {
         : selector === '[data-analytics-settings]'
           ? settings
           : null,
+    addEventListener: (type: string, listener: (event: { key: string }) => void) => {
+      listeners.set(type, [...(listeners.get(type) ?? []), listener]);
+    },
     createElement: () => ({}),
     head: { appendChild: (element: unknown) => state.appended.push(element as never) },
   } as unknown as Document;
@@ -234,6 +246,35 @@ describe('initAnalyticsConsent', () => {
     expect(env.state.storage.get(ANALYTICS_CONSENT_KEY)).toBe('denied');
     expect(env.state.appended).toHaveLength(1);
     expect((env.win as unknown as Record<string, unknown>)['ga-disable-G-TEST1234']).toBe(true);
+  });
+
+  test('reopened notice takes focus and only Escape on a reopen dismisses it', () => {
+    const env = makeEnv();
+    initAnalyticsConsent(env.doc, env.win);
+    env.state.keydown?.('Escape');
+    expect(env.banner.hidden).toBe(false);
+    expect(env.settings.hidden).toBe(true);
+    expect(env.state.settingsFocused).toBeUndefined();
+
+    env.state.decline?.();
+    env.state.settingsClick?.();
+    expect(env.banner.hidden).toBe(false);
+    expect(env.settings.hidden).toBe(true);
+    expect(env.state.focused).toBe(true);
+
+    env.state.keydown?.('Enter');
+    expect(env.banner.hidden).toBe(false);
+
+    env.state.keydown?.('Escape');
+    expect(env.banner.hidden).toBe(true);
+    expect(env.settings.hidden).toBe(false);
+    expect(env.state.settingsFocused).toBe(true);
+    expect(env.state.storage.get(ANALYTICS_CONSENT_KEY)).toBe('denied');
+    expect(env.state.appended).toEqual([]);
+
+    env.state.keydown?.('Escape');
+    expect(env.banner.hidden).toBe(true);
+    expect(env.settings.hidden).toBe(false);
   });
 
   test('honours a stored decision on later page views', () => {
